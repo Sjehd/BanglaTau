@@ -78,6 +78,22 @@ def test_main_score_missing(capsys, tmp_path):
     assert rc == 2
 
 
+def test_main_score_invalid_json(capsys, tmp_path):
+    bad = tmp_path / "bad.json"
+    bad.write_text("not json", encoding="utf-8")
+    rc = main(["score", str(bad)])
+    assert rc == 2
+    assert "invalid result file" in capsys.readouterr().err
+
+
+def test_main_score_non_object_json(capsys, tmp_path):
+    bad = tmp_path / "list.json"
+    bad.write_text("[]", encoding="utf-8")
+    rc = main(["score", str(bad)])
+    assert rc == 2
+    assert "must contain a JSON object" in capsys.readouterr().err
+
+
 def test_main_score_per_task(capsys, tmp_path):
     out = tmp_path / "r.json"
     main(["run", "--domain", "mfs", "--trials", "1", "--dry-run", "--out", str(out)])

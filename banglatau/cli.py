@@ -96,7 +96,14 @@ def cmd_score(args: argparse.Namespace) -> int:
     if not path.exists():
         print(f"error: no such result file: {path}", file=sys.stderr)
         return 2
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print(f"error: invalid result file {path}: {exc}", file=sys.stderr)
+        return 2
+    if not isinstance(data, dict):
+        print(f"error: result file {path} must contain a JSON object", file=sys.stderr)
+        return 2
     summary = summarize_result(data)
     if args.per_task:
         summary["tasks"] = data.get("tasks", {})
