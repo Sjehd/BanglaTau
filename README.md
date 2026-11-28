@@ -19,6 +19,8 @@ uv venv --python 3.12 .venv && uv pip install -e ".[dev]"
 uv run banglatau oracle --all
 ```
 
+**Demo:** a leaderboard screenshot will be added here once the first validated run lands.
+
 **Example result:** oracle replay passes **251/251** tasks locally. Model scores: **not measured yet**.
 
 ## Why BanglaTau?
