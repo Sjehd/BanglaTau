@@ -80,21 +80,26 @@ def _entry_from_result(data: dict[str, Any]) -> LeaderboardEntry | None:
     agg = data.get("aggregate") or {}
     if not isinstance(agg, dict):
         return None
-    return LeaderboardEntry(
-        model=str(data["agent_model"]),
-        user_model=str(data.get("user_model", "")),
-        condition=str(data.get("condition_id") or data["condition"]),
-        domain=str(data["domain"]),
-        pass_hat={str(k): float(v) for k, v in (agg.get("pass_hat") or {}).items()},
-        mean_reward=float(agg.get("mean_reward", 0.0)),
-        fidelity=dict(agg.get("fidelity") or {}),
-        failures=dict(agg.get("failures") or {}),
-        trials=int(data.get("trials", 1)),
-        n_tasks=int(agg.get("n_tasks", 0)),
-        run_id=str(data["run_id"]),
-        created_at=str(data["created_at"]),
-        cost_usd=float(data.get("cost_usd", 0.0)),
-    )
+    try:
+        pass_hat = {str(k): float(v) for k, v in (agg.get("pass_hat") or {}).items()}
+        return LeaderboardEntry(
+            model=str(data["agent_model"]),
+            user_model=str(data.get("user_model", "")),
+            condition=str(data.get("condition_id") or data["condition"]),
+            domain=str(data["domain"]),
+            pass_hat=pass_hat,
+            mean_reward=float(agg.get("mean_reward", 0.0)),
+            fidelity=dict(agg.get("fidelity") or {}),
+            failures=dict(agg.get("failures") or {}),
+            trials=int(data.get("trials", 1)),
+            n_tasks=int(agg.get("n_tasks", 0)),
+            run_id=str(data["run_id"]),
+            created_at=str(data["created_at"]),
+            cost_usd=float(data.get("cost_usd", 0.0)),
+        )
+    except (TypeError, ValueError, AttributeError):
+        # One malformed artifact must not break the whole leaderboard build.
+        return None
 
 
 def collect_results(directory: Path | None = None) -> list[LeaderboardEntry]:
