@@ -17,10 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from banglatau.domains import load_domain  # noqa: E402
 from scripts.gen_fcommerce_tasks import TEMPLATES  # noqa: E402
 from scripts.taskgen import Draft, build_task  # noqa: E402
-from banglatau.domains import load_domain  # noqa: E402
-from banglatau.schema import Task  # noqa: E402
 
 DOM = load_domain("fcommerce")
 DB = DOM.db
@@ -105,13 +104,13 @@ def t05(i):
 # --------------------------------------------------------------------------- #
 def t06(i):
     cid = "C010"
-    items = [("SKU-1002", 1), ("SKU-1006", 1)]
+    items = [{"sku": "SKU-1002", "qty": 1}, {"sku": "SKU-1006", "qty": 1}]
     return Draft(
         instructions="Order one Printed Saree (SKU-1002) and one Steel Water Bottle (SKU-1006) to your Dhaka address, cash on delivery. Confirm the order id, subtotal, delivery fee and total. The subtotal is above ৳2,000 so delivery should be free.",
         known_info=known(cid, sku1="SKU-1002", sku2="SKU-1006", district="Dhaka", address=CUSTOMERS[cid]["address"]),
         expected_actions=[
             ("get_delivery_quote", {"district": "Dhaka", "subtotal": PRODUCTS["SKU-1002"]["price"] + PRODUCTS["SKU-1006"]["price"]}),
-            ("place_order", {"customer_id": cid, "phone_last4": last4(cid), "items": [{"sku": "SKU-1002", "qty": 1}, {"sku": "SKU-1006", "qty": 1}], "payment_method": "cod", "district": "Dhaka", "address": CUSTOMERS[cid]["address"]}),
+            ("place_order", {"customer_id": cid, "phone_last4": last4(cid), "items": items, "payment_method": "cod", "district": "Dhaka", "address": CUSTOMERS[cid]["address"]}),
             ("get_order", {"order_id": "O2001", "customer_id": cid}),
             ("check_stock", {"sku": "SKU-1002"}),
         ],
