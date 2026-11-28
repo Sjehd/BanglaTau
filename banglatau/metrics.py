@@ -35,6 +35,8 @@ def pass_hat_k(successes: int, trials: int, k: int) -> float:
     """Unbiased pass^k estimate (0.0 when there are fewer than ``k`` successes)."""
     if trials <= 0 or k <= 0:
         raise ValueError("trials and k must be positive")
+    if successes < 0 or successes > trials:
+        raise ValueError("successes must be between 0 and trials")
     if k > trials:
         raise ValueError("k cannot exceed the number of trials")
     if successes < k:
