@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from banglatau.conditions import get_condition
 from banglatau.domains import load_domain
 from banglatau.runner import (
@@ -51,6 +53,24 @@ def test_run_experiment_mock(tmp_path):
     assert result["aggregate"]["n_tasks"] == 57
     assert result["cost_usd"] == 0.0
     assert result["dry_run"] is True
+
+
+def test_mock_run_is_always_marked_dry_run(tmp_path):
+    from banglatau.leaderboard import collect_results
+
+    config = RunConfig(
+        domain="mfs",
+        condition="C2",
+        agent="mock/perfect",
+        user="mock/user",
+        trials=1,
+        dry_run=False,
+    )
+    out = tmp_path / "mock_result.json"
+    result = run_experiment(config, out=out)
+    assert result["dry_run"] is True
+    assert json.loads(out.read_text(encoding="utf-8"))["dry_run"] is True
+    assert collect_results(tmp_path) == []
 
 
 def test_make_agent_lazy():

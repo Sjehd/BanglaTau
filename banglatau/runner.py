@@ -43,6 +43,8 @@ __all__ = [
     "BudgetGuard",
     "LLMAgentAdapter",
     "RunConfig",
+    "is_mock_agent",
+    "is_mock_simulator",
     "make_agent",
     "make_simulator",
     "run_episode",
@@ -83,6 +85,19 @@ class SimulatorLike(Protocol):
     def respond(self, history: list[dict[str, str]]) -> str: ...
 
 
+# Mock specs are deterministic helpers, never leaderboard-eligible runs.
+MOCK_AGENT_SPECS = frozenset({"mock/perfect", "mock", "perfect", "mock/lazy", "lazy"})
+MOCK_SIMULATOR_SPECS = frozenset({"mock/user", "mock", "user"})
+
+
+def is_mock_agent(spec: str) -> bool:
+    return spec in MOCK_AGENT_SPECS
+
+
+def is_mock_simulator(spec: str) -> bool:
+    return spec in MOCK_SIMULATOR_SPECS
+
+
 @dataclass
 class LLMAgentAdapter:
     """Adapt a ChatModel + strategy to the simple ``act(history)`` interface."""
@@ -115,10 +130,10 @@ class LLMAgentAdapter:
 
 def make_agent(spec: str, domain: Domain, condition: Condition) -> AgentLike:
     """Build an agent from a CLI spec: ``mock/perfect`` or ``<provider>/<model>``."""
-    if spec in {"mock/perfect", "mock", "perfect"}:
-        return MockAgent(mode="perfect", language=condition.user_dialogue)
     if spec in {"mock/lazy", "lazy"}:
         return MockAgent(mode="lazy", language=condition.user_dialogue)
+    if is_mock_agent(spec):
+        return MockAgent(mode="perfect", language=condition.user_dialogue)
     strategy = "native"
     if spec.startswith("react:"):
         strategy = "react"
@@ -134,7 +149,7 @@ def make_agent(spec: str, domain: Domain, condition: Condition) -> AgentLike:
 
 def make_simulator(spec: str, engine: BanglaRealismEngine | None = None) -> SimulatorLike:
     engine = engine or BanglaRealismEngine()
-    if spec in {"mock/user", "mock", "user"}:
+    if is_mock_simulator(spec):
         return MockUserSimulator(engine=engine)
     return LLMUserSimulator(model=CachedChatModel(LiteLLMModel(spec)), engine=engine)
 
@@ -307,7 +322,10 @@ def run_experiment(config: RunConfig, out: Path | None = None) -> dict[str, Any]
         "user_model": config.user,
         "seed": config.seed,
         "trials": config.trials,
-        "dry_run": config.dry_run,
+        # Mock specs are deterministic scaffolding; marking them here keeps
+        # collect_results() from promoting a perfect mock score to the
+        # verified leaderboard.
+        "dry_run": config.dry_run or is_mock_agent(config.agent) or is_mock_simulator(config.user),
         "prompt_hashes": {
             "policy_en": _prompt_hash(domain.policy_en),
             "policy_bn": _prompt_hash(domain.policy_bn),
