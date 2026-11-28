@@ -1,0 +1,306 @@
+"""Agents: native function calling, ReAct, and a deterministic mock.
+
+The real strategies speak to any tool-calling model through a ``ChatModel``.
+The mock agent exists so the whole runner can be exercised offline (CI, demos,
+and the ``--dry-run`` flag) without an API key: it replays the task's golden
+actions and then states the required outputs.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass, field
+from typing import Any, Protocol
+
+from banglatau.domain_api import ToolSpec
+from banglatau.schema import Task
+
+__all__ = [
+    "AgentReply",
+    "ChatModel",
+    "MockAgent",
+    "NativeToolAgent",
+    "ReActAgent",
+    "build_agent_system_prompt",
+    "parse_tool_calls",
+]
+
+
+class ChatModel(Protocol):
+    """Minimal chat interface implemented by LiteLLM and test doubles."""
+
+    model_id: str
+
+    def complete(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]] | None = None,
+        temperature: float = 0.0,
+    ) -> dict[str, Any]: ...
+
+
+@dataclass
+class AgentReply:
+    content: str = ""
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)
+
+
+def build_agent_system_prompt(domain_name: str, policy: str, tools: dict[str, ToolSpec]) -> str:
+    names = ", ".join(sorted(tools))
+    return (
+        f"You are a customer-support agent for the {domain_name} service. "
+        "Follow the policy exactly. Never invent fees, balances, dates or ids: "
+        "read them from tool results.\n\n"
+        "You can call these tools: " + names + "\n\n"
+        "POLICY:\n" + policy + "\n\n"
+        "When you have finished the customer's request, say so clearly and include "
+        "every number or reference the customer needs."
+    )
+
+
+def parse_tool_calls(text: str) -> list[dict[str, Any]]:
+    """Parse ReAct-style tool calls from a text reply.
+
+    Accepts a fenced or bare JSON object/array with ``{"tool": ..., "args": ...}``
+    entries.  Returns ``[]`` when nothing parses.
+    """
+    candidates: list[str] = []
+    stripped = text.strip()
+    if stripped.startswith("{") or stripped.startswith("["):
+        candidates.append(stripped)
+    for block in text.split("```"):
+        block = block.strip()
+        if block.startswith("json"):
+            block = block[4:].strip()
+        if block.startswith("{") or block.startswith("["):
+            candidates.append(block)
+    for candidate in candidates:
+        try:
+            data = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        items = data if isinstance(data, list) else [data]
+        calls = []
+        for item in items:
+            if isinstance(item, dict) and "tool" in item:
+                calls.append({"name": item["tool"], "args": item.get("args", {})})
+        if calls:
+            return calls
+    return []
+
+
+@dataclass
+class MockAgent:
+    """Deterministic offline agent.
+
+    ``mode="perfect"`` replays the golden actions on the first turn and then
+    reports the required outputs; ``mode="lazy"`` does nothing (used to test
+    failure paths).  ``language`` localises the canned replies so that offline
+    runs also exercise the language-fidelity metrics.
+    """
+
+    mode: str = "perfect"
+    language: str = "english"
+    _task: Task | None = None
+    _done: bool = False
+    _outputs: list[str] = field(default_factory=list)
+
+    def reset(self, task: Task) -> None:
+        self._task = task
+        self._done = False
+        self._outputs = list(task.required_outputs)
+
+    def _checking(self) -> str:
+        return {
+            "bangla": "ঠিক আছে, আমি দেখে বলছি।",
+            "banglish": "thik ache, ami check kore bolchi.",
+            "mixed": "ঠিক আছে, ami check kore bolchi.",
+            "english": "Let me check that for you.",
+        }.get(self.language, "Let me check that for you.")
+
+    def _done_line(self) -> str:
+        return {
+            "bangla": "হয়ে গেছে। ",
+            "banglish": "hoye geche. ",
+            "mixed": "হয়ে গেছে, done. ",
+            "english": "Done. ",
+        }.get(self.language, "Done. ")
+
+    def act(self, history: list[dict[str, str]]) -> AgentReply:
+        assert self._task is not None, "reset() must be called first"
+        if self.mode == "lazy":
+            return AgentReply(content="I cannot help with that.")
+        if not self._done:
+            self._done = True
+            return AgentReply(
+                content=self._checking(),
+                tool_calls=[
+                    {"name": a.tool, "args": dict(a.args)} for a in self._task.expected_actions
+                ],
+            )
+        return AgentReply(content=self._render_outputs())
+
+    def _render_outputs(self) -> str:
+        parts = []
+        for needle in self._outputs:
+            first = needle.split("||")[0]
+            parts.append(first)
+        return self._done_line() + ", ".join(parts) if parts else self._done_line().strip()
+
+
+@dataclass
+class NativeToolAgent:
+    """Native function-calling loop."""
+
+    model: ChatModel
+    temperature: float = 0.0
+
+    def system_prompt(self, domain_name: str, policy: str, tools: dict[str, ToolSpec]) -> str:
+        return build_agent_system_prompt(domain_name, policy, tools)
+
+    def act(
+        self,
+        history: list[dict[str, str]],
+        system: str,
+        tools: dict[str, ToolSpec],
+        lang: str = "en",
+    ) -> AgentReply:
+        messages = [{"role": "system", "content": system}, *history]
+        schemas = [t.openai_schema(lang=lang) for t in tools.values()]
+        reply = self.model.complete(messages, tools=schemas, temperature=self.temperature)
+        calls = []
+        for call in reply.get("tool_calls", []) or []:
+            fn = call.get("function", call)
+            args = fn.get("arguments", {})
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = {}
+            calls.append({"name": fn.get("name", ""), "args": args})
+        return AgentReply(content=reply.get("content", "") or "", tool_calls=calls)
+
+
+@dataclass
+class ReActAgent:
+    """Text-based ReAct loop (JSON tool calls in the reply)."""
+
+    model: ChatModel
+    temperature: float = 0.0
+
+    def system_prompt(self, domain_name: str, policy: str, tools: dict[str, ToolSpec]) -> str:
+        base = build_agent_system_prompt(domain_name, policy, tools)
+        return (
+            base
+            + "\n\nTo call a tool, reply with JSON only: "
+            '{"tool": "<name>", "args": {...}}. One call per reply. '
+            "After the tool result arrives, continue."
+        )
+
+    def act(
+        self,
+        history: list[dict[str, str]],
+        system: str,
+        tools: dict[str, ToolSpec],
+        lang: str = "en",
+    ) -> AgentReply:
+        messages = [{"role": "system", "content": system}, *history]
+        reply = self.model.complete(messages, tools=None, temperature=self.temperature)
+        content = reply.get("content", "") or ""
+        return AgentReply(content=content, tool_calls=parse_tool_calls(content))
+
+
+class ResponseCache:
+    """Disk-free response cache keyed by (model, prompt hash)."""
+
+    def __init__(self) -> None:
+        self._store: dict[str, str] = {}
+        self.hits = 0
+        self.misses = 0
+
+    @staticmethod
+    def key(model_id: str, messages: list[dict[str, Any]]) -> str:
+        payload = json.dumps([model_id, messages], sort_keys=True, ensure_ascii=False)
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    def get(self, model_id: str, messages: list[dict[str, Any]]) -> str | None:
+        k = self.key(model_id, messages)
+        value = self._store.get(k)
+        if value is None:
+            self.misses += 1
+        else:
+            self.hits += 1
+        return value
+
+    def put(self, model_id: str, messages: list[dict[str, Any]], value: str) -> None:
+        self._store[self.key(model_id, messages)] = value
+
+
+class CachedChatModel:
+    """Wrap a ChatModel with the in-memory response cache."""
+
+    def __init__(self, inner: ChatModel, cache: ResponseCache | None = None) -> None:
+        self.inner = inner
+        self.cache = cache or ResponseCache()
+        self.model_id = getattr(inner, "model_id", "unknown")
+
+    def complete(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]] | None = None,
+        temperature: float = 0.0,
+    ) -> dict[str, Any]:
+        cached = self.cache.get(self.model_id, messages)
+        if cached is not None:
+            return json.loads(cached)
+        reply = self.inner.complete(messages, tools=tools, temperature=temperature)
+        self.cache.put(self.model_id, messages, json.dumps(reply, ensure_ascii=False))
+        return reply
+
+
+class LiteLLMModel:
+    """Adapter for LiteLLM (imported lazily; never used in CI)."""
+
+    def __init__(self, model_id: str, api_key: str | None = None) -> None:
+        self.model_id = model_id
+        self.api_key = api_key
+        self.total_cost_usd = 0.0
+
+    def complete(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]] | None = None,
+        temperature: float = 0.0,
+    ) -> dict[str, Any]:
+        try:
+            import litellm
+        except ImportError as exc:  # pragma: no cover - optional extra
+            raise RuntimeError(
+                "LiteLLM is not installed. Install the extra: pip install 'banglatau[litellm]'"
+            ) from exc
+
+        kwargs: dict[str, Any] = {
+            "model": self.model_id,
+            "messages": messages,
+            "temperature": temperature,
+        }
+        if tools:
+            kwargs["tools"] = tools
+        if self.api_key:
+            kwargs["api_key"] = self.api_key
+        response = litellm.completion(**kwargs)
+        message = response.choices[0].message
+        cost = float(getattr(response, "_hidden_params", {}).get("response_cost", 0.0) or 0.0)
+        self.total_cost_usd += cost
+        tool_calls = []
+        for call in getattr(message, "tool_calls", None) or []:
+            tool_calls.append(
+                {
+                    "function": {
+                        "name": call.function.name,
+                        "arguments": call.function.arguments,
+                    }
+                }
+            )
+        return {"content": message.content or "", "tool_calls": tool_calls}

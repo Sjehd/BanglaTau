@@ -1,0 +1,123 @@
+from __future__ import annotations
+
+from banglatau.realism import (
+    BanglaRealismEngine,
+    RealismProfile,
+    address_form_of,
+    bangla_digits,
+    detect_script,
+    script_ratio,
+    to_ascii_digits,
+    variant_count,
+    variants_for,
+)
+
+
+def test_detect_script_bangla():
+    assert detect_script("আমার ব্যালেন্স কত") == "bangla"
+
+
+def test_detect_script_english():
+    assert detect_script("hello world") == "english"
+
+
+def test_detect_script_banglish():
+    assert detect_script("bhai amar balance koto") == "banglish"
+
+
+def test_detect_script_mixed():
+    assert detect_script("আমার balance koto taka") == "mixed"
+
+
+def test_address_form_of():
+    assert address_form_of("আপনি কেমন আছেন") == "apni"
+    assert address_form_of("তুমি কেমন আছ") == "tumi"
+    assert address_form_of("তুই কি করছিস") == "tui"
+    assert address_form_of("hello there") is None
+
+
+def test_address_form_tui_priority():
+    # tui beats tumi
+    assert address_form_of("তুই আর তুমি") == "tui"
+
+
+def test_script_ratio():
+    assert script_ratio("আমি") > 0.5
+    assert script_ratio("hello") == 0.0
+
+
+def test_bangla_digits():
+    assert bangla_digits("123") == "১২৩"
+    assert to_ascii_digits("১২৩") == "123"
+
+
+def test_variants_for():
+    vs = variants_for("taka")
+    assert isinstance(vs, list)
+
+
+def test_variant_count():
+    assert isinstance(variant_count(), int)
+    assert variant_count() > 0
+
+
+def test_realism_profile_validation():
+    import pytest
+    with pytest.raises(ValueError):
+        RealismProfile(script="nope")
+    with pytest.raises(ValueError):
+        RealismProfile(address_form="nope")
+    with pytest.raises(ValueError):
+        RealismProfile(noise="nope")
+
+
+def test_engine_opening_deterministic():
+    eng = BanglaRealismEngine()
+    p = RealismProfile(script="banglish", address_form="tumi", noise="med", seed="x")
+    a = eng.opening("balance", p)
+    b = eng.opening("balance", p)
+    assert a == b
+
+
+def test_engine_add_noise_deterministic():
+    eng = BanglaRealismEngine()
+    a = eng.add_noise("hello world", "high", seed="s")
+    b = eng.add_noise("hello world", "high", seed="s")
+    assert a == b
+
+
+def test_engine_low_noise_no_seed_returns_text():
+    eng = BanglaRealismEngine()
+    assert eng.add_noise("hello", "low") == "hello"
+
+
+def test_engine_prompt_constraints():
+    eng = BanglaRealismEngine()
+    p = RealismProfile(script="bangla", address_form="apni", noise="low", seed="s")
+    text = eng.prompt_constraints(p)
+    assert "Bangla script" in text
+    assert "আপনি" in text
+
+
+def test_engine_format_money():
+    assert BanglaRealismEngine.format_money(100, "tk") == "৳100"
+    assert BanglaRealismEngine.format_money(100, "taka") == "100 taka"
+
+
+def test_respell():
+    eng = BanglaRealismEngine()
+    rng = __import__("random").Random(1)
+    out = eng.respell("taka ami", 1.0, rng)
+    assert isinstance(out, str)
+
+
+def test_variants_for_unknown():
+    from banglatau.realism.lexicon import variants_for
+    assert variants_for("zzzznotaword") == ["zzzznotaword"]
+
+
+def test_entries():
+    from banglatau.realism.lexicon import entries
+    lst = list(entries())
+    assert len(lst) > 0
+    assert all(isinstance(b, str) and isinstance(v, list) for b, v in lst)

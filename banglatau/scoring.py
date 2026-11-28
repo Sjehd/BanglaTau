@@ -1,0 +1,155 @@
+"""Episode scoring: database state, required outputs, forbidden actions.
+
+The reward is the τ-bench-style conjunction::
+
+    reward = db_match AND outputs_ok AND NOT forbidden_called
+
+plus a failure taxonomy that names *why* an episode failed, which the paper
+reports and the leaderboard shows as a breakdown.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from banglatau.hashing import db_hash
+from banglatau.schema import Task
+
+__all__ = [
+    "Episode",
+    "ScoreResult",
+    "ToolCall",
+    "failure_taxonomy",
+    "match_required_outputs",
+    "score_episode",
+]
+
+_BANGLA_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
+@dataclass
+class ToolCall:
+    name: str
+    args: dict[str, Any] = field(default_factory=dict)
+    result: dict[str, Any] | None = None
+    error: str | None = None
+
+
+@dataclass
+class Episode:
+    """One simulated conversation plus the state it left behind."""
+
+    task: Task
+    transcript: list[dict[str, str]] = field(default_factory=list)
+    tool_calls: list[ToolCall] = field(default_factory=list)
+    final_db: dict[str, Any] = field(default_factory=dict)
+
+    def agent_text(self) -> str:
+        return "\n".join(m["content"] for m in self.transcript if m.get("role") == "assistant")
+
+    def user_text(self) -> str:
+        return "\n".join(m["content"] for m in self.transcript if m.get("role") == "user")
+
+
+@dataclass
+class ScoreResult:
+    task_id: str
+    reward: int
+    db_match: bool
+    outputs_ok: bool
+    forbidden_called: list[str]
+    missing_outputs: list[str]
+    failure_labels: list[str]
+    detail: dict[str, Any] = field(default_factory=dict)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "task_id": self.task_id,
+            "reward": self.reward,
+            "db_match": self.db_match,
+            "outputs_ok": self.outputs_ok,
+            "forbidden_called": self.forbidden_called,
+            "missing_outputs": self.missing_outputs,
+            "failure_labels": self.failure_labels,
+            "detail": self.detail,
+        }
+
+
+def _normalise(text: str) -> str:
+    """Lowercase, normalise Bangla digits and collapse whitespace."""
+    return re.sub(r"\s+", " ", text.translate(_BANGLA_DIGITS).lower()).strip()
+
+
+def match_required_outputs(required: list[str], agent_text: str) -> list[str]:
+    """Return the required outputs that are *missing* from ``agent_text``.
+
+    A required output may list alternatives with ``||`` (e.g.
+    ``"completed||সম্পন্ন"``).  Matching is case-insensitive and digit-normalised.
+    """
+    haystack = _normalise(agent_text)
+    missing: list[str] = []
+    for needle in required:
+        alternatives = [a for a in needle.split("||") if a.strip()]
+        if not any(_normalise(alt) in haystack for alt in alternatives):
+            missing.append(needle)
+    return missing
+
+
+def _called_names(episode: Episode) -> list[str]:
+    return [c.name for c in episode.tool_calls]
+
+
+def failure_taxonomy(episode: Episode, score: ScoreResult) -> list[str]:
+    """Label *why* an episode failed (best-effort, rule-based).
+
+    The labels are deliberately coarse; the paper spot-checks them against
+    human labels.  A passing episode gets no labels.
+    """
+    if score.reward == 1:
+        return []
+    labels: list[str] = []
+    if score.forbidden_called:
+        labels.append("policy_violation")
+    if not score.db_match:
+        write_calls = [c for c in episode.tool_calls if c.error is None]
+        expected = {a.tool for a in episode.task.expected_actions}
+        called = {c.name for c in write_calls}
+        if expected and not (expected & called):
+            labels.append("wrong_tool")
+        elif expected & called:
+            labels.append("wrong_args")
+        else:
+            labels.append("premature_end")
+    if not score.outputs_ok:
+        labels.append("missing_output")
+    if not episode.transcript:
+        labels.append("premature_end")
+    return sorted(set(labels))
+
+
+def score_episode(task: Task, episode: Episode) -> ScoreResult:
+    """Score one episode against the task's ground truth."""
+    db_match = db_hash(episode.final_db) == task.final_db_hash
+    agent_text = episode.agent_text()
+    missing = match_required_outputs(task.required_outputs, agent_text)
+    outputs_ok = not missing
+
+    forbidden = set(task.forbidden_actions)
+    called = _called_names(episode)
+    forbidden_called = sorted({name for name in called if name in forbidden})
+
+    reward = int(db_match and outputs_ok and not forbidden_called)
+    score = ScoreResult(
+        task_id=task.id,
+        reward=reward,
+        db_match=db_match,
+        outputs_ok=outputs_ok,
+        forbidden_called=forbidden_called,
+        missing_outputs=missing,
+        failure_labels=[],
+        detail={"tool_calls": called, "n_turns": len(episode.transcript)},
+    )
+    score.failure_labels = failure_taxonomy(episode, score)
+    return score

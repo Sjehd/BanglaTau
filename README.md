@@ -1,0 +1,137 @@
+# BanglaTau 🇧🇩
+
+**The first fully localized, executable Tool-Agent-User benchmark for Bangla and Banglish customer-service agents.**
+
+[![CI](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/ci.yml/badge.svg)](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/ci.yml)
+[![coverage](https://img.shields.io/badge/coverage-%E2%89%A585%25-brightgreen)](https://github.com/nurunnobejisan/BanglaTau)
+[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](https://www.python.org/)
+[![code: MIT](https://img.shields.io/badge/code-MIT-yellow)](LICENSE)
+[![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSE-DATA)
+
+**🇧🇩 বাংলায় পড়ুন → [README.bn.md](README.bn.md)**
+
+## Why BanglaTau?
+
+- **A real gap.** τ-bench and its relatives (τ²-bench, τ-bench-LILT, SEATauBench, J-tau) evaluate agents that follow a policy document, call domain tools, and are scored on the **final database state** — but they are English-centric or cover other languages. **No executable, policy-bound, DB-state benchmark exists for Bangla.**
+- **Real language, not translated language.** Bangla customers don't speak textbook Bangla: they type `kmn`, `taka`/`tk`/`টাকা`, mix scripts mid-sentence, and address agents as **তুই / তুমি / আপনি** depending on mood and class. BanglaTau's realism engine makes that messiness part of the benchmark, with four language conditions (C0–C3) that ablate *where* Bangla appears: user dialogue only, or policy + tool schemas too.
+- **Executable and auditable.** Every task ships with an oracle replay: a CI job re-executes the golden tool calls and checks the database hash, so an unsolvable task can never reach `main`. No fabricated numbers, ever — every figure in the paper and leaderboard is generated from `results/`.
+
+## Leaderboard
+
+> ⚠️ **No results yet.** The static leaderboard renders an honest empty state until the first validated runs land in [`results/`](results/). Nothing on this page is fabricated.
+
+Build it yourself:
+
+```bash
+banglatau leaderboard build          # -> leaderboard/site/index.html
+```
+
+Live site (once published): `https://nurunnobejisan.github.io/BanglaTau/`
+
+## Quickstart — run one task in 3 commands
+
+```bash
+git clone https://github.com/nurunnobejisan/BanglaTau.git && cd BanglaTau
+uv venv --python 3.12 .venv && uv pip install -e ".[dev]"
+uv run banglatau oracle --all        # verify every task is solvable
+```
+
+Run a full episode offline (no API keys, deterministic mocks):
+
+```bash
+uv run banglatau run --domain mfs --agent mock/perfect --user mock/user \
+  --condition banglish-user --trials 4 --dry-run --out results/mock-mfs.json
+uv run banglatau score results/mock-mfs.json
+```
+
+Run against real models (LiteLLM ids; costs are metered against `BANGLATAU_BUDGET_USD`):
+
+```bash
+uv run banglatau run --domain mfs --agent openai/<model> --user anthropic/<model> \
+  --condition banglish-user --trials 4
+```
+
+## Domains
+
+All brands, people, accounts and transactions are **synthetic and fictional**.
+Phone numbers use the reserved fake pattern **`01000000xxx`** — see
+[Data statement](#ethics--data-statement).
+
+| Domain | Fictional brand | Example tasks | Key policy traps |
+|---|---|---|---|
+| `mfs` | **Shapla Pay** (mobile wallet) | send money, cash-out with tiered fees, add money from bank, PIN reset, wrong-number transfer dispute, limit queries | never ask for PIN/OTP; identity check via NID last 4 + DOB; exact fee arithmetic in ৳ |
+| `fcommerce` | **KenaBazaar** (Facebook-page shop) | order with size/colour, COD, delivery charge inside vs outside Dhaka, address to district/thana, exchange within N days, cancel before dispatch, courier tracking | no cancellation after dispatch; exchange only for defects or wrong size; confirm total before placing order |
+| `bank` | **Kodom Bank PLC** | card block/unblock, cheque-book request, statement, EMI question, complaint ticket, branch/ATM lookup | strict KYC before any account action; never reveal another customer's data; escalate fraud |
+| `telecom` | **Megh Telecom** | recharge, buy internet pack, balance, emergency balance eligibility, SIM replacement, roaming activation | eligibility rules; no pack switch mid-validity unless allowed |
+
+## Language conditions
+
+| Condition | User dialogue | Policy + DB text | Tool schemas |
+|---|---|---|---|
+| **C0** `en` | English | English | English |
+| **C1** `bn-user` | Bangla | English | English |
+| **C2** `banglish-user` | Banglish (noisy) | English | English |
+| **C3** `bn-full` | Bangla / mixed | Bangla | Bangla descriptions |
+
+C0–C2 isolate the *user-side* language load; C3 localizes the whole stack. Every metric is reported per condition.
+
+## Metrics
+
+- **Task reward (primary):** `1` iff (a) the final database hashes to the task's `final_db_hash`, (b) every `required_outputs` phrase was actually communicated to the user, and (c) no `forbidden_actions` were triggered.
+- **pass^k:** probability that all *k* independent trials succeed (τ-bench), reported for k = 1…4.
+- **Language fidelity (novel):** rule-based detectors for **script match** (does the agent reply in the user's script), **address-form match** (mirrors আপনি/তুমি appropriately, never তুই to a customer), and **numeral/currency consistency** (১২৩ vs 123, ৳/Tk/taka). LLM judge only as fallback, calibrated against human labels.
+- **Failure taxonomy:** wrong tool · wrong args · policy violation · hallucinated fee/number · premature end · language mismatch.
+
+## How to contribute
+
+**Add a model** → put its LiteLLM id in [`config/models.json`](config/models.json), run it under each condition, and open a [model-submission issue](.github/ISSUE_TEMPLATE/model-results.md) with your `results/*.json`.
+
+**Add tasks** → read the [task-authoring guide](docs/task-authoring.md), then either hand-write JSONL lines or copy a template in [`scripts/`](scripts/). Every task must pass `banglatau oracle --all` — CI enforces it. Good first issue: *“write 5 tasks for a domain”*.
+
+**Add a domain** → copy `domains/mfs/`, swap in `db.json` + `tools.py` + `policy.{en,bn}.md`, generate ≥ 50 tasks. Full checklist in [docs/adding-a-domain.md](docs/adding-a-domain.md).
+
+**Add spelling variants** → append to the lexicon in [`banglatau/realism/lexicon.py`](banglatau/realism/lexicon.py). Good first issue: *“add 10 spelling variants”*.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) (English) / [CONTRIBUTING.bn.md](CONTRIBUTING.bn.md) (বাংলা).
+
+## Citation
+
+```bibtex
+@misc{banglatau2026,
+  title        = {BanglaTau: A Tool-Agent-User Benchmark for Bangla and Banglish Customer-Service Agents},
+  author       = {Jisan, Nurunnobe},
+  year         = {2026},
+  howpublished = {\url{https://github.com/nurunnobejisan/BanglaTau}},
+  note         = {Code and data}
+}
+```
+
+## Related work
+
+- **τ-bench** (Yao et al., 2024; [arXiv:2406.12045](https://arxiv.org/abs/2406.12045), ICLR 2025) — LLM user simulator + domain tools + policy document, scored on final DB state, introduces pass^k. English-centric; the template BanglaTau follows.
+- **τ²-bench** (Barres et al., 2025; [arXiv:2506.07982](https://arxiv.org/abs/2506.07982)) — dual-control telecom domain; τ-i18n extends it to Spanish, Portuguese, Hindi, Chinese, Korean.
+- **τ-bench-LILT** (Uhlig et al., 2026; [arXiv:2611.07203](https://arxiv.org/abs/2611.07203)) — native localization for German, Korean, Turkish, Farsi.
+- **SEATauBench** (Nguyen et al., 2026; [arXiv:2606.28715](https://arxiv.org/abs/2606.28715)) — Mandarin, Vietnamese, Thai, Indonesian, Filipino.
+- **J-tau** (Yano et al., 2026; [arXiv:2610.19638](https://arxiv.org/abs/2610.19638)) — Japanese localization of τ-bench with task/scoring fixes.
+- **ResolveBench** (ResolveBench Research Team, 2026; [whitepaper](https://resolvebench.com/resolvebench-whitepaper-v1.pdf)) — 100 audited support cases, DB end-state grading, prohibited-tool hard-fails, pass^k.
+- **Thinkingbox** (Li et al., 2026; [arXiv:2608.19741](https://arxiv.org/abs/2608.19741)) — 507 policy-conditioned stateful workflows with executable checks.
+- **TauIndianBankBench** (Adhikary & Devadiga, 2026; [arXiv:2610.30161](https://arxiv.org/abs/2610.30161)) — procedure-aware Indian retail banking; checks required steps, not just end state.
+- **HANDBOOK.md** (Panavas et al., 2026; [arXiv:2607.25398](https://arxiv.org/abs/2607.25398)) — 65 tasks governed by 20–124-page SOPs, fully deterministic rubrics.
+- **BanglaTOD** (Lamia et al., 2026; [arXiv:2610.18060](https://arxiv.org/abs/2610.18060)) — 209 tri-lingual task-oriented dialogues with intent/slot labels: a dialogue-understanding corpus, **not** an executable agent benchmark.
+- **Jontro 2.0** ([github](https://github.com/abubakarsiddik31/jontro) · [HF](https://huggingface.co/abubakar-siddik/Jontro)) — 2,000 multi-turn Bangla/Banglish conversations over 16 domains with tui/tumi/apni registers, scored against gold trajectories. It has **no policy documents the agent must obey, no final-DB-state reward, no pass^k, no language-condition ablation, no language-fidelity metrics** — and its own authors note its Banglish is far more orthographically regular than real Banglish. Training/eval corpus, not a policy-bound executable benchmark.
+
+Full discussion: [paper/](paper/) and [PLAN.md](PLAN.md).
+
+## Ethics & data statement
+
+- **Everything is synthetic.** No real company, brand, client, employer code, customer conversation, bank/telco/MFS policy, or real person appears in this repository. All four brands are fictional; all names are generated; all phone numbers use the reserved fake range `01000000xxx`; all balances, transactions and NID fragments are invented.
+- **No personal data.** The NID “last 4 digits” fields are fabricated four-digit strings, not data about anyone.
+- **Intended use:** research on multilingual agent evaluation and safety. **Not intended for** training customer-service systems on the fictional policies, or for claiming real-world Bangladeshi company behavior.
+- **Honest reporting:** figures are generated from `results/` by scripts; placeholder outputs are explicitly marked *“no results yet”*. The repository contains no fabricated benchmark numbers.
+- Licenses: code [MIT](LICENSE), data [CC BY 4.0](LICENSE-DATA).
+
+---
+
+**Built with ❤️ in Dhaka, Bangladesh 🇧🇩 · by [Nurunnobe Jisan](https://github.com/nurunnobejisan) · part of the _Bangla AI Stack_ series.**
+
+Contact: [LinkedIn](https://www.linkedin.com/in/nurunnobe/) · [X](https://twitter.com/nurunnobejisan) · [Facebook](https://www.facebook.com/nurunnobejisan) · [Instagram](https://www.instagram.com/nurunnobejisan/) · [Fiverr](https://www.fiverr.com/nurunnobejisan)
