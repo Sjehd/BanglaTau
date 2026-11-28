@@ -97,11 +97,11 @@ C0–C2 isolate the *user-side* language load; C3 localizes the whole stack. Eve
 
 ## How to contribute
 
-**Add a model** → put its LiteLLM id in [`config/models.json`](config/models.json), run it under each condition, and open a [model-submission issue](.github/ISSUE_TEMPLATE/model-results.md) with your `results/*.json`.
+**Add a model** → put its LiteLLM id in [`docs/models.md`](docs/models.md), run it under each condition, and open a [model results issue](.github/ISSUE_TEMPLATE/model-results.md) with your `results/*.json`.
 
-**Add tasks** → read the [task-authoring guide](docs/task-authoring.md), then either hand-write JSONL lines or copy a template in [`scripts/`](scripts/). Every task must pass `banglatau oracle --all` — CI enforces it. Good first issue: *“write 5 tasks for a domain”*.
+**Add tasks** → read the [task authoring guide](docs/task-authoring.md), then either hand-write JSONL lines or copy a template in [`scripts/`](scripts/). Every task must pass `banglatau oracle --all` — CI enforces it. Good first issue: *“write 5 tasks for a domain”*.
 
-**Add a domain** → copy `domains/mfs/`, swap in `db.json` + `tools.py` + `policy.{en,bn}.md`, generate ≥ 50 tasks. Full checklist in [docs/adding-a-domain.md](docs/adding-a-domain.md).
+**Add a domain** → copy `domains/mfs/`, swap in `db.json` + `tools.py` + `policy.{en,bn}.md`, generate ≥ 50 tasks. Full checklist in [domain checklist](docs/adding-a-domain.md).
 
 **Add spelling variants** → append to the lexicon in [`banglatau/realism/lexicon.py`](banglatau/realism/lexicon.py). Good first issue: *“add 10 spelling variants”*.
 
@@ -133,7 +133,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) (English) / [CONTRIBUTING.bn.md](CONTRIBU
 - **BanglaTOD** (Lamia et al., 2026; [arXiv:2610.18060](https://arxiv.org/abs/2610.18060)) — 209 tri-lingual task-oriented dialogues with intent/slot labels: a dialogue-understanding corpus, **not** an executable agent benchmark.
 - **Jontro 2.0** ([github](https://github.com/abubakarsiddik31/jontro) · [HF](https://huggingface.co/abubakar-siddik/Jontro)) — 2,000 multi-turn Bangla/Banglish conversations over 16 domains with tui/tumi/apni registers, scored against gold trajectories. It has **no policy documents the agent must obey, no final-DB-state reward, no pass^k, no language-condition ablation, no language-fidelity metrics** — and its own authors note its Banglish is far more orthographically regular than real Banglish. Training/eval corpus, not a policy-bound executable benchmark.
 
-Full discussion: [paper/](paper/) and [PLAN.md](PLAN.md).
+Full discussion: [paper/](paper/) and [documentation index](docs/index.md).
 
 ## Ethics & data statement
 
