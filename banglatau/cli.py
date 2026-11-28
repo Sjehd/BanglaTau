@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,7 +27,7 @@ from typing import Any
 
 from banglatau import __version__
 from banglatau.conditions import conditions_as_json
-from banglatau.domains import list_domains
+from banglatau.domains import list_domains, load_domain
 from banglatau.leaderboard import build_leaderboard, render_markdown, write_leaderboard
 from banglatau.oracle import run_oracle, run_oracle_all, summarize
 from banglatau.paths import results_dir
@@ -130,6 +131,28 @@ def cmd_tasks(args: argparse.Namespace) -> int:
             "total": len(tasks),
             "by_difficulty": by_difficulty,
             "ids": [t.id for t in tasks] if args.ids else None,
+        }
+    _print_json(payload)
+    return 0
+
+
+def cmd_inventory(args: argparse.Namespace) -> int:
+    """Print deterministic dataset counts for the whole benchmark."""
+    names = [args.domain] if args.domain else list_domains()
+    payload: dict[str, Any] = {}
+    for name in names:
+        domain = load_domain(name)
+        db_records = {
+            key: len(value) for key, value in domain.db.items() if isinstance(value, (list, dict))
+        }
+        payload[name] = {
+            "tasks": len(domain.tasks),
+            "read_tools": len(domain.read_tools),
+            "write_tools": len(domain.write_tools),
+            "db_records": db_records,
+            "policy_chars": {"en": len(domain.policy_en), "bn": len(domain.policy_bn)},
+            "by_script": dict(sorted(Counter(t.user.script for t in domain.tasks).items())),
+            "by_difficulty": dict(sorted(Counter(t.difficulty for t in domain.tasks).items())),
         }
     _print_json(payload)
     return 0
@@ -239,6 +262,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_hf = sub.add_parser("export-hf", help="write a Hugging Face dataset export")
     p_hf.add_argument("--out", default="hf/data")
     p_hf.set_defaults(func=cmd_export_hf)
+
+    p_inv = sub.add_parser("inventory", help="print task, tool and DB counts per domain")
+    p_inv.add_argument("--domain", choices=list_domains(), help="one domain (default: all)")
+    p_inv.set_defaults(func=cmd_inventory)
 
     return parser
 
