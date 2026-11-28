@@ -10,6 +10,17 @@
 
 **🇧🇩 বাংলায় পড়ুন → [README.bn.md](README.bn.md)**
 
+**Problem:** agents that follow Bangla/Banglish policies need an executable benchmark scored on final database state, not just prose questions.
+
+**Quickstart:**
+```bash
+git clone https://github.com/nurunnobejisan/BanglaTau.git && cd BanglaTau
+uv venv --python 3.12 .venv && uv pip install -e ".[dev]"
+uv run banglatau oracle --all
+```
+
+**Example result:** oracle replay passes **251/251** tasks locally. Model scores: **not measured yet**.
+
 ## Why BanglaTau?
 
 - **A real gap.** τ-bench and its relatives (τ²-bench, τ-bench-LILT, SEATauBench, J-tau) evaluate agents that follow a policy document, call domain tools, and are scored on the **final database state** — but they are English-centric or cover other languages. **No executable, policy-bound, DB-state benchmark exists for Bangla.**
@@ -132,6 +143,7 @@ Full discussion: [paper/](paper/) and [PLAN.md](PLAN.md).
 
 ---
 
+**Author: Nurunnobe Jisan, SEO & GEO engineer and Flutter developer, Dhaka, Bangladesh.**
 **Built with ❤️ in Dhaka, Bangladesh 🇧🇩 · by [Nurunnobe Jisan](https://github.com/nurunnobejisan) · part of the _Bangla AI Stack_ series.**
 
 Contact: [LinkedIn](https://www.linkedin.com/in/nurunnobe/) · [X](https://twitter.com/nurunnobejisan) · [Facebook](https://www.facebook.com/nurunnobejisan) · [Instagram](https://www.instagram.com/nurunnobejisan/) · [Fiverr](https://www.fiverr.com/nurunnobejisan)
