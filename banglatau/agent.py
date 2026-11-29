@@ -12,7 +12,10 @@ import hashlib
 import json
 import os
 import random
+import shutil
+import subprocess
 import time
+import warnings
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -426,6 +429,66 @@ def default_max_total_wait_s() -> float:
     return float(raw) if raw else 300.0
 
 
+DEFAULT_OLLAMA_NUM_CTX = 16384
+
+
+def is_ollama_model(model_id: str) -> bool:
+    """Return True when ``model_id`` targets a local Ollama endpoint via LiteLLM."""
+    return model_id.startswith(("ollama/", "ollama_chat/"))
+
+
+def default_ollama_num_ctx() -> int:
+    """Default Ollama context window, overridable via ``BANGLATAU_OLLAMA_NUM_CTX``."""
+    raw = os.environ.get("BANGLATAU_OLLAMA_NUM_CTX")
+    if not raw:
+        return DEFAULT_OLLAMA_NUM_CTX
+    value = int(raw)
+    if value < DEFAULT_OLLAMA_NUM_CTX:
+        raise ValueError(
+            f"BANGLATAU_OLLAMA_NUM_CTX must be >= {DEFAULT_OLLAMA_NUM_CTX}, got {value}"
+        )
+    return value
+
+
+def estimate_prompt_tokens(
+    messages: list[dict[str, Any]],
+    tools: list[dict[str, Any]] | None = None,
+) -> int:
+    """Conservative offline estimate of prompt tokens for context-overflow warnings."""
+    payload = json.dumps({"messages": messages, "tools": tools or []}, ensure_ascii=False)
+    return max(1, len(payload) // 3)
+
+
+def ollama_model_digest(model_id: str) -> str | None:
+    """Return the local Ollama model digest (ID) from ``ollama list``, or None."""
+    if not is_ollama_model(model_id):
+        return None
+    tag = model_id.split("/", 1)[1]
+    ollama_bin = shutil.which("ollama") or os.path.expanduser("~/.local/bin/ollama")
+    if not ollama_bin or not os.path.exists(ollama_bin):
+        return None
+    try:
+        proc = subprocess.run(
+            [ollama_bin, "list"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0:
+        return None
+    candidates = {tag}
+    if ":" not in tag:
+        candidates.add(f"{tag}:latest")
+    for line in proc.stdout.splitlines()[1:]:
+        parts = line.split()
+        if len(parts) >= 2 and parts[0] in candidates:
+            return parts[1]
+    return None
+
+
 class LiteLLMModel:
     """Adapter for LiteLLM (imported lazily; never used in CI)."""
 
@@ -439,6 +502,8 @@ class LiteLLMModel:
         max_total_wait_s: float | None = None,
         sleep_fn: Callable[[float], None] = time.sleep,
         seed: int = 0,
+        num_ctx: int | None = None,
+        thinking_mode: str = "off",
     ) -> None:
         self.model_id = model_id
         self.api_key = api_key
@@ -451,6 +516,14 @@ class LiteLLMModel:
         self._rng = random.Random(seed)
         self.total_cost_usd = 0.0
         self.rate_limit_count = 0
+        self.num_ctx = default_ollama_num_ctx() if num_ctx is None else num_ctx
+        if is_ollama_model(model_id) and self.num_ctx < DEFAULT_OLLAMA_NUM_CTX:
+            raise ValueError(
+                f"Ollama num_ctx must be >= {DEFAULT_OLLAMA_NUM_CTX}, got {self.num_ctx}"
+            )
+        if thinking_mode not in ("off", "on"):
+            raise ValueError(f"thinking_mode must be 'off' or 'on', got {thinking_mode!r}")
+        self.thinking_mode = thinking_mode
 
     def complete(
         self,
@@ -474,6 +547,17 @@ class LiteLLMModel:
             kwargs["tools"] = tools
         if self.api_key:
             kwargs["api_key"] = self.api_key
+        if is_ollama_model(self.model_id):
+            estimated_tokens = estimate_prompt_tokens(messages, tools)
+            if estimated_tokens > self.num_ctx:
+                warnings.warn(
+                    f"Estimated prompt tokens ({estimated_tokens}) exceed Ollama num_ctx "
+                    f"({self.num_ctx}) for {self.model_id}; policy or tool schemas may be truncated.",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
+            kwargs["num_ctx"] = self.num_ctx
+            kwargs["reasoning_effort"] = "none" if self.thinking_mode == "off" else "medium"
 
         response: Any = None
         waited = 0.0

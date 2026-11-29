@@ -420,3 +420,83 @@ def test_leaderboard_rejects_infra_errors_and_suite_stops_on_daily_quota(
     assert (suite_dir / "bank_C0.json").exists()
     captured = capsys.readouterr().out
     assert "Daily quota exhausted" in captured
+
+
+def test_ollama_num_ctx_thinking_mode_and_token_warning(monkeypatch: Any) -> None:
+    import types
+    import warnings
+
+    from banglatau.agent import LiteLLMModel
+
+    try:
+        LiteLLMModel("ollama_chat/qwen3.5:9b", num_ctx=4096)
+    except ValueError as exc:
+        assert "16384" in str(exc)
+    else:
+        raise AssertionError("Expected ValueError for num_ctx < 16384")
+
+    seen_kwargs: list[dict[str, Any]] = []
+
+    def _fake_completion(**kwargs: Any) -> Any:
+        seen_kwargs.append(kwargs)
+        msg = types.SimpleNamespace(content="ok", tool_calls=[])
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], _hidden_params={})
+
+    monkeypatch.setitem(__import__("sys").modules, "litellm", types.SimpleNamespace(completion=_fake_completion))
+
+    m = LiteLLMModel("ollama_chat/qwen3.5:9b")
+    assert m.num_ctx == 16384
+    assert m.thinking_mode == "off"
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        m.complete([{"role": "user", "content": "hello"}])
+    assert not caught
+    assert seen_kwargs[-1]["num_ctx"] == 16384
+    assert seen_kwargs[-1]["reasoning_effort"] == "none"
+
+    big_text = "x" * (16384 * 4)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        m.complete([{"role": "user", "content": big_text}])
+    assert any("exceed Ollama num_ctx" in str(w.message) for w in caught)
+
+
+def test_ollama_model_digest_and_runner_provenance(monkeypatch: Any, tmp_path: Path) -> None:
+    import types
+
+    from banglatau.agent import ollama_model_digest
+
+    fake_stdout = (
+        "NAME              ID              SIZE      MODIFIED\n"
+        "qwen3.5:9b        abc123def456    6.6 GB    2 minutes ago\n"
+    )
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/local/bin/ollama")
+    monkeypatch.setattr("os.path.exists", lambda path: True)
+    monkeypatch.setattr(
+        "subprocess.run",
+        lambda *a, **kw: types.SimpleNamespace(returncode=0, stdout=fake_stdout),
+    )
+
+    assert ollama_model_digest("ollama_chat/qwen3.5:9b") == "abc123def456"
+    assert ollama_model_digest("gemini/gemini-2.5-flash") is None
+
+    def _fake_completion(**kwargs: Any) -> Any:
+        msg = types.SimpleNamespace(content="Done.", tool_calls=[])
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], _hidden_params={})
+
+    monkeypatch.setitem(__import__("sys").modules, "litellm", types.SimpleNamespace(completion=_fake_completion))
+    res = run_experiment(
+        RunConfig(
+            domain="mfs",
+            condition="C0",
+            agent="ollama_chat/qwen3.5:9b",
+            user="mock/user",
+            limit=1,
+            max_steps=2,
+        ),
+        out=tmp_path / "ollama_res.json",
+    )
+    assert res["agent_model_digest"] == "abc123def456"
+    assert res["thinking_mode"] == "off"
+
