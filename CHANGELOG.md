@@ -2,6 +2,9 @@
 
 ## 2.0.0 (2026-11-29)
 
+> **Task set:** unchanged — still taskset **v1.0** (192 scenarios, same manifest/fingerprint hashes).
+> v2.0.0 is a tooling + result-schema release, so v2 results report `banglatau_version: 2.0.0` with `taskset_version: v1.0`.
+
 Stage 3 evaluation suite & breaking result-schema/provenance release (`192` unique scenarios; oracle replay **192/192**; **286** tests passing, **92.85%** coverage).
 
 ### Breaking changes
