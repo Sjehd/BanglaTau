@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from banglatau import __version__
+from banglatau.cmi import CMIStats, compute_cmi, load_cmi_config
 from banglatau.conditions import conditions_as_json
 from banglatau.domains import list_domains, load_domain
 from banglatau.leaderboard import build_leaderboard, render_markdown, write_leaderboard
@@ -165,6 +166,75 @@ def cmd_inventory(args: argparse.Namespace) -> int:
     return 0
 
 
+def _percentile(sorted_vals: list[float], p: float) -> float:
+    if not sorted_vals:
+        return 0.0
+    idx = (len(sorted_vals) - 1) * p
+    lo = int(idx)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    frac = idx - lo
+    return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
+
+
+def _resolve_dotted_field(obj: Any, dotted: str) -> str:
+    cur = obj
+    for part in dotted.split("."):
+        cur = cur[part] if isinstance(cur, dict) else getattr(cur, part)
+    return str(cur)
+
+
+def _cmi_summary_row(label: str, stats_list: list[CMIStats]) -> dict[str, Any]:
+    cmis = sorted(float(s.cmi) for s in stats_list)
+    switches = [int(s.switch_points) for s in stats_list]
+    total_toks = sum(int(s.n_tokens) for s in stats_list)
+    total_unk = sum(int(s.n_unknown) for s in stats_list)
+    total_amb = sum(int(s.n_ambiguous) for s in stats_list)
+    n = len(stats_list)
+    return {
+        "group": label,
+        "n": n,
+        "mean_cmi": round(sum(cmis) / n, 2) if n else 0.0,
+        "median_cmi": round(_percentile(cmis, 0.50), 2),
+        "p90_cmi": round(_percentile(cmis, 0.90), 2),
+        "mean_switch_points": round(sum(switches) / n, 2) if n else 0.0,
+        "unk_rate": round(total_unk / total_toks, 4) if total_toks else 0.0,
+        "ambig_rate": round(total_amb / total_toks, 4) if total_toks else 0.0,
+    }
+
+
+def cmd_cmi(args: argparse.Namespace) -> int:
+    names = [args.domain] if args.domain else list_domains()
+    cfg = load_cmi_config()
+    field = args.field or cfg.default_field
+
+    all_stats: list[CMIStats] = []
+    by_domain_script: list[dict[str, Any]] = []
+    for name in names:
+        tasks = load_tasks(name)
+        task_stats = [compute_cmi(_resolve_dotted_field(t, field), field=field) for t in tasks]
+        all_stats.extend(task_stats)
+        for script in ("bangla", "banglish", "mixed"):
+            subset = [s for t, s in zip(tasks, task_stats, strict=True) if t.user.script == script]
+            if subset:
+                by_domain_script.append(_cmi_summary_row(f"{name}/{script}", subset))
+
+    overall = _cmi_summary_row("overall", all_stats)
+    if args.report:
+        print(f"{'Group':<20} {'N':>4} {'Mean':>6} {'Med':>6} {'P90':>6} {'SwPt':>6} {'Unk%':>7} {'Amb%':>7}")
+        print("-" * 68)
+        for row in [*by_domain_script, overall]:
+            print(
+                f"{row['group']:<20} {row['n']:>4} {row['mean_cmi']:>6.2f} "
+                f"{row['median_cmi']:>6.2f} {row['p90_cmi']:>6.2f} "
+                f"{row['mean_switch_points']:>6.2f} {row['unk_rate']*100:>6.2f}% "
+                f"{row['ambig_rate']*100:>6.2f}%"
+            )
+        return 0
+
+    _print_json({"field": field, "rows": by_domain_script, "overall": overall})
+    return 0
+
+
 def cmd_export_hf(args: argparse.Namespace) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -273,6 +343,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_inv = sub.add_parser("inventory", help="print task, tool and DB counts per domain")
     p_inv.add_argument("--domain", choices=list_domains(), help="one domain (default: all)")
     p_inv.set_defaults(func=cmd_inventory)
+
+    p_cmi = sub.add_parser("cmi", help="report Code-Mixing Index (CMI) stats")
+    p_cmi.add_argument("--domain", choices=list_domains(), help="one domain (default: all)")
+    p_cmi.add_argument("--field", default=None, help="dotted task field to measure (default: user.instructions)")
+    p_cmi.add_argument("--report", action="store_true", help="print domain x script CMI summary table")
+    p_cmi.set_defaults(func=cmd_cmi)
 
     return parser
 
