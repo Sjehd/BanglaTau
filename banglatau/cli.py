@@ -34,7 +34,7 @@ from banglatau.oracle import run_oracle, run_oracle_all, summarize
 from banglatau.paths import results_dir
 from banglatau.runner import RunConfig, run_experiment, summarize_result
 from banglatau.schema import load_tasks
-from banglatau.tasksets import verify_taskset
+from banglatau.tasksets import load_manifest, verify_taskset
 
 __all__ = ["build_parser", "main"]
 
@@ -270,7 +270,15 @@ def cmd_export_hf(args: argparse.Namespace) -> int:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
                 total += 1
     (out / "README.md").write_text(_hf_card(total), encoding="utf-8")
-    _print_json({"out": str(out), "rows": total})
+    manifest = load_manifest("v1.0")
+    if total != manifest["total_tasks"]:
+        raise ValueError(
+            f"export-hf row count {total} does not match v1.0 manifest {manifest['total_tasks']}"
+        )
+    (out / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    _print_json({"out": str(out), "rows": total, "taskset_version": manifest["version"]})
     return 0
 
 

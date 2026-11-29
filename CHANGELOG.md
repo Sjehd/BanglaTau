@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.0.0 (2026-11-29)
+
+Frozen, reproducible v1.0 release (`192` unique scenarios across 4 domains; oracle replay **192/192**).
+
+### Task Counts
+- `bank`: 43 (`bangla`: 22, `mixed`: 21)
+- `fcommerce`: 54 (`bangla`: 27, `mixed`: 27)
+- `mfs`: 60 (`bangla`: 30, `mixed`: 30)
+- `telecom`: 35 (`bangla`: 18, `mixed`: 17)
+- **Total:** **192** unique scenarios (`768 × k` episodes per leaderboard run across C0–C3)
+
+### Language Conditions (C0–C3)
+| Condition | Key | User dialogue | Policy + DB | Tool schemas |
+|---|---|---|---|---|
+| `C0` | `en` | English | English | English |
+| `C1` | `bn-user` | Bangla (`bangla` / `mixed`) | English | English |
+| `C2` | `banglish-user` | Banglish (high noise) | English | English |
+| `C3` | `bn-full` | Bangla (`bangla` / `mixed`) | Bangla | Bangla |
+
+### Manifest & Fingerprint
+- **Condition fingerprint SHA-256:** `sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3`
+- **File SHA-256 hashes:**
+  - `domains/bank/tasks.jsonl`: `sha256:f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0`
+  - `domains/bank/db.json`: `sha256:889636a07be8f12baf5cebd23df2ba0076f745f8b38114383d2bc0a5e53883f6`
+  - `domains/bank/policy.en.md`: `sha256:49723eb0e1b00dd3a3cd645b1241957505c69f2e425d5a50ff5963198e21f087`
+  - `domains/bank/policy.bn.md`: `sha256:a9dfad04f75fd954b90deca9cbeef8016093f97eb47e7d2c1f2b3b2b55797a97`
+  - `domains/bank/tools.py`: `sha256:b47c3dde5008f37ba2a6f91aa6dc7b4b61cc4d43a2987e72d30a5372c8ff5e3b`
+  - `domains/fcommerce/tasks.jsonl`: `sha256:25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee`
+  - `domains/fcommerce/db.json`: `sha256:405840b679920526bbd256bae5173f226610af26f30a659b062284acb2c641e8`
+  - `domains/fcommerce/policy.en.md`: `sha256:5a6d70d67879e388343d4ac05cec75f0c10bada9addb807443710ab0ad0b91a0`
+  - `domains/fcommerce/policy.bn.md`: `sha256:44a660daa92f50cd3a5e7a58c80b7e07d8cdcbc8b4209527fdefa23f7024fa5f`
+  - `domains/fcommerce/tools.py`: `sha256:5c8ca395970524bcc2695f3cf53d98d8f73b7d4dc062422ebd641ade531f1faa`
+  - `domains/mfs/tasks.jsonl`: `sha256:1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c`
+  - `domains/mfs/db.json`: `sha256:fc95fbfaa2f2d697656c5cb02ef2664b0da1f562e32ecaaec7730dba9b933cd5`
+  - `domains/mfs/policy.en.md`: `sha256:50838d7ea16a82476b78a0adc5eeff40fefca25a600f61216de805c917248cf6`
+  - `domains/mfs/policy.bn.md`: `sha256:d6876c730998c06b2c602e19a4dd2c016b080a61216e89ad9b19d1d2dd3ea80a`
+  - `domains/mfs/tools.py`: `sha256:2064ce3eb1edb336935307c267412b986add296ff7450da994fd538f09abc05a`
+  - `domains/telecom/tasks.jsonl`: `sha256:3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde`
+  - `domains/telecom/db.json`: `sha256:fa6beca6305f945de3f21d67094807f193ff43941ba7ed90e84d90cc3558f704`
+  - `domains/telecom/policy.en.md`: `sha256:7fe76806f8a368815d896aad77d6cf65fc1927d747ac222a0d31c5a4e5e52ed4`
+  - `domains/telecom/policy.bn.md`: `sha256:7dc8ed5c280de00e82ec46276da12223120efc3a51b4823c68591f8c5a774b11`
+  - `domains/telecom/tools.py`: `sha256:5db41d94dc92bad7d4fea9d20ba91dee1ca8d2b58119266b8f18eb858029af56`
+
 ## 0.1.0 (2026-11-28)
 
 - Initial release: 4 domains, 251 tasks, C0-C3 conditions, 93% test coverage.
