@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.0.0 (2026-11-29)
+
+Stage 3 evaluation suite & breaking result-schema/provenance release (`192` unique scenarios; oracle replay **192/192**; **286** tests passing, **92.85%** coverage).
+
+### Breaking changes
+- **Result JSON schema & leaderboard provenance:** Result files now record `taskset_version`, `manifest_sha256`, `condition_fingerprint_sha256`, `banglatau_version`, `litellm_version`, temperatures, `max_steps`, `trials`, `simulator_compliance`, and `mean_runtime_cmi`. `banglatau leaderboard build` rejects v1.x result files that lack or mismatch these provenance fields, as well as runs with simulator compliance `< 0.90`.
+
+### Added
+- `banglatau run-suite`: run an agent across domains and conditions `C0`–`C3` with a shared `BANGLATAU_BUDGET_USD` cap and `--cache-dir` resume support.
+- `banglatau compare`: paired cross-condition analysis (`C1`–`C3` vs `C0`, plus `C3` vs `C1`) with 10,000-resample paired bootstrap 95% CIs.
+- `banglatau export-summary`: export `results/summary.csv` with `pass^k`, language fidelity, simulator compliance, runtime CMI, failure counts, and cost.
+- Runtime word-level CMI (`user_turns_cmi`) and simulator script-compliance tracking.
+- Two-tier English lexicon (`en_common.txt` + `web2`) and script-aware loanword tagging in `banglatau/cmi.py`.
+- Extended `failure_taxonomy()` labels: `wrong_language`, `address_violation`, `step_limit`, `budget_abort`, `simulator_noncompliant`.
+
+### Fixed
+- `ResponseCache.key()` now includes `tools`, `temperature`, `trial_index`, and `namespace` (with optional disk cache), fixing `pass^k` collapsing to `pass^1` on trials `2..k`.
+- `LLMUserSimulator.respond()` now extracts `reply.get("content")` from `CachedChatModel.complete()` dicts and handles `None`/empty content.
+
 ## 1.0.0 (2026-11-29)
 
 Frozen, reproducible v1.0 release (`192` unique scenarios across 4 domains; oracle replay **192/192**).
