@@ -34,6 +34,7 @@ from banglatau.oracle import run_oracle, run_oracle_all, summarize
 from banglatau.paths import results_dir
 from banglatau.runner import RunConfig, run_experiment, summarize_result
 from banglatau.schema import load_tasks
+from banglatau.tasksets import verify_taskset
 
 __all__ = ["build_parser", "main"]
 
@@ -213,7 +214,7 @@ def cmd_cmi(args: argparse.Namespace) -> int:
         tasks = load_tasks(name)
         task_stats = [compute_cmi(_resolve_dotted_field(t, field), field=field) for t in tasks]
         all_stats.extend(task_stats)
-        for script in ("bangla", "banglish", "mixed"):
+        for script in ("bangla", "mixed"):
             subset = [s for t, s in zip(tasks, task_stats, strict=True) if t.user.script == script]
             if subset:
                 by_domain_script.append(_cmi_summary_row(f"{name}/{script}", subset))
@@ -233,6 +234,12 @@ def cmd_cmi(args: argparse.Namespace) -> int:
 
     _print_json({"field": field, "rows": by_domain_script, "overall": overall})
     return 0
+
+
+def cmd_verify_taskset(args: argparse.Namespace) -> int:
+    result = verify_taskset(args.taskset_version)
+    _print_json(result)
+    return 0 if result["ok"] else 1
 
 
 def cmd_export_hf(args: argparse.Namespace) -> int:
@@ -349,6 +356,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmi.add_argument("--field", default=None, help="dotted task field to measure (default: user.instructions)")
     p_cmi.add_argument("--report", action="store_true", help="print domain x script CMI summary table")
     p_cmi.set_defaults(func=cmd_cmi)
+
+    p_vt = sub.add_parser("verify-taskset", help="verify frozen taskset hashes, counts, and uniqueness")
+    p_vt.add_argument("taskset_version", nargs="?", default="v1.0", help="taskset version (default: v1.0)")
+    p_vt.set_defaults(func=cmd_verify_taskset)
 
     return parser
 

@@ -29,7 +29,7 @@ __all__ = [
 ]
 
 AddressForm = Literal["tui", "tumi", "apni"]
-Script = Literal["bangla", "banglish", "mixed"]
+Script = Literal["bangla", "mixed"]
 Noise = Literal["low", "med", "high"]
 Difficulty = Literal["easy", "hard", "refusal"]
 

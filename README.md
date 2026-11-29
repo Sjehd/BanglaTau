@@ -21,7 +21,7 @@ uv run banglatau oracle --all
 
 **Demo:** a leaderboard screenshot will be added here once the first validated run lands.
 
-**Example result:** oracle replay passes **251/251** tasks locally. Model scores: **not measured yet**.
+**Example result:** oracle replay passes **192/192** tasks locally (one unique scenario per task across C0–C3). Model scores: **not measured yet**.
 
 ## Why BanglaTau?
 
@@ -62,6 +62,25 @@ Run against real models (LiteLLM ids; costs are metered against `BANGLATAU_BUDGE
 ```bash
 uv run banglatau run --domain mfs --agent openai/<model> --user anthropic/<model> \
   --condition banglish-user --trials 4
+```
+
+### Docker
+
+Build the image and verify the frozen v1.0 taskset (no API keys baked in):
+
+```bash
+docker build -t banglatau:v1.0 .
+docker run --rm -w /tmp banglatau:v1.0 oracle --all
+docker run --rm -w /tmp banglatau:v1.0 verify-taskset v1.0
+```
+
+Run an evaluation with an API key passed at runtime (`-e`) and mount `results/`:
+
+```bash
+docker run --rm \
+  -e OPENAI_API_KEY="$OPENAI_API_KEY" \
+  -v "$PWD/results:/app/results" \
+  banglatau:v1.0 run --domain bank --condition C2 --agent openai/gpt-4o-mini --trials 4
 ```
 
 ## Domains
