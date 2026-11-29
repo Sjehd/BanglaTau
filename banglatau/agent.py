@@ -10,6 +10,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import random
+import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -20,12 +24,18 @@ from banglatau.schema import Task
 __all__ = [
     "AgentReply",
     "ChatModel",
+    "DailyQuotaExhausted",
     "MockAgent",
     "NativeToolAgent",
+    "RateLimitExhausted",
     "ReActAgent",
     "build_agent_system_prompt",
     "parse_tool_calls",
 ]
+
+
+class RateLimitExhausted(RuntimeError):
+    """Raised when per-minute 429 / rate-limit retries are exhausted."""
 
 
 class ChatModel(Protocol):
@@ -351,13 +361,96 @@ class CachedChatModel:
         return reply
 
 
+def _is_daily_quota_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return any(
+        marker in msg
+        for marker in (
+            "per day",
+            "per_day",
+            "daily",
+            "rpd",
+            "tpd",
+            "requests per day",
+            "tokens per day",
+            "generaterequestsperday",
+            "requestsperday",
+            "exceeded your current quota",
+            "quota exceeded for quota metric",
+        )
+    )
+
+
+def _daily_resume_hint(model_id: str) -> str:
+    low = model_id.lower()
+    if low.startswith("gemini/"):
+        return "Gemini daily quota exhausted; progress saved. Resume after midnight PT (2 pm Dhaka time)."
+    if low.startswith("groq/"):
+        return "Groq daily quota (RPD/TPD) exhausted; progress saved. Resume after the 24h rolling window resets."
+    return "Daily quota exhausted; progress saved. Resume after the provider's daily quota resets."
+
+
+class DailyQuotaExhausted(RuntimeError):
+    """Raised when a provider reports daily-quota (RPD/TPD) exhaustion."""
+
+    def __init__(self, message: str, *, resume_hint: str = "") -> None:
+        super().__init__(message)
+        self.resume_hint = resume_hint
+
+
+def _extract_retry_after(exc: Exception) -> float | None:
+    headers = getattr(exc, "headers", None)
+    resp = getattr(exc, "response", None)
+    if not headers and resp is not None:
+        headers = getattr(resp, "headers", None)
+    if isinstance(headers, dict):
+        raw = headers.get("retry-after") or headers.get("Retry-After")
+        if raw is not None:
+            try:
+                val = float(raw)
+                return val if val > 0 else None
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def _is_rate_limit_error(exc: Exception) -> bool:
+    name = type(exc).__name__.lower()
+    msg = str(exc).lower()
+    status = getattr(exc, "status_code", None)
+    return status == 429 or "ratelimit" in name or "429" in msg or "rate limit" in msg
+
+
+def default_max_total_wait_s() -> float:
+    raw = os.environ.get("BANGLATAU_MAX_WAIT_S")
+    return float(raw) if raw else 300.0
+
+
 class LiteLLMModel:
     """Adapter for LiteLLM (imported lazily; never used in CI)."""
 
-    def __init__(self, model_id: str, api_key: str | None = None) -> None:
+    def __init__(
+        self,
+        model_id: str,
+        api_key: str | None = None,
+        *,
+        max_retries: int = 8,
+        base_backoff_s: float = 2.0,
+        max_total_wait_s: float | None = None,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        seed: int = 0,
+    ) -> None:
         self.model_id = model_id
         self.api_key = api_key
+        self.max_retries = max_retries
+        self.base_backoff_s = base_backoff_s
+        self.max_total_wait_s = (
+            default_max_total_wait_s() if max_total_wait_s is None else max_total_wait_s
+        )
+        self._sleep = sleep_fn
+        self._rng = random.Random(seed)
         self.total_cost_usd = 0.0
+        self.rate_limit_count = 0
 
     def complete(
         self,
@@ -381,7 +474,41 @@ class LiteLLMModel:
             kwargs["tools"] = tools
         if self.api_key:
             kwargs["api_key"] = self.api_key
-        response = litellm.completion(**kwargs)
+
+        response: Any = None
+        waited = 0.0
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = litellm.completion(**kwargs)
+                break
+            except Exception as exc:
+                if _is_daily_quota_error(exc):
+                    raise DailyQuotaExhausted(
+                        f"daily quota exhausted for {self.model_id}: {exc}",
+                        resume_hint=_daily_resume_hint(self.model_id),
+                    ) from exc
+                if not _is_rate_limit_error(exc):
+                    raise
+                self.rate_limit_count += 1
+                if attempt >= self.max_retries:
+                    raise RateLimitExhausted(
+                        f"429 rate limit exhausted after {self.max_retries} retries for {self.model_id}"
+                    ) from exc
+                retry_after = _extract_retry_after(exc)
+                delay = (
+                    retry_after
+                    if retry_after is not None
+                    else (self.base_backoff_s * (2**attempt) + self._rng.uniform(0.0, 0.5 * self.base_backoff_s))
+                )
+                remaining = self.max_total_wait_s - waited
+                if remaining <= 0:
+                    raise RateLimitExhausted(
+                        f"429 max total wait ({self.max_total_wait_s}s) exceeded for {self.model_id}"
+                    ) from exc
+                delay = min(delay, remaining)
+                self._sleep(delay)
+                waited += delay
+
         message = response.choices[0].message
         cost = float(getattr(response, "_hidden_params", {}).get("response_cost", 0.0) or 0.0)
         self.total_cost_usd += cost

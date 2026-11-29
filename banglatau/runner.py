@@ -25,9 +25,11 @@ from banglatau.agent import (
     AgentReply,
     CachedChatModel,
     ChatModel,
+    DailyQuotaExhausted,
     LiteLLMModel,
     MockAgent,
     NativeToolAgent,
+    RateLimitExhausted,
     ReActAgent,
     ResponseCache,
 )
@@ -138,6 +140,7 @@ def make_agent(
     condition: Condition,
     *,
     cache: ResponseCache | None = None,
+    max_total_wait_s: float | None = None,
 ) -> AgentLike:
     """Build an agent from a CLI spec: ``mock/perfect`` or ``<provider>/<model>``."""
     if spec in {"mock/lazy", "lazy"}:
@@ -148,7 +151,7 @@ def make_agent(
     if spec.startswith("react:"):
         strategy = "react"
         spec = spec[len("react:") :]
-    model = LiteLLMModel(spec)
+    model = LiteLLMModel(spec, max_total_wait_s=max_total_wait_s)
     return LLMAgentAdapter(
         model=CachedChatModel(model, cache=cache),
         strategy=strategy,
@@ -162,12 +165,14 @@ def make_simulator(
     engine: BanglaRealismEngine | None = None,
     *,
     cache: ResponseCache | None = None,
+    max_total_wait_s: float | None = None,
 ) -> SimulatorLike:
     engine = engine or BanglaRealismEngine()
     if is_mock_simulator(spec):
         return MockUserSimulator(engine=engine)
     return LLMUserSimulator(
-        model=CachedChatModel(LiteLLMModel(spec), cache=cache), engine=engine
+        model=CachedChatModel(LiteLLMModel(spec, max_total_wait_s=max_total_wait_s), cache=cache),
+        engine=engine,
     )
 
 
@@ -252,7 +257,17 @@ def run_episode(
     agent_cost_seen = float(getattr(getattr(getattr(agent, "model", None), "inner", getattr(agent, "model", None)), "total_cost_usd", 0.0) or 0.0)
     sim_cost_seen = float(getattr(getattr(getattr(simulator, "model", None), "inner", getattr(simulator, "model", None)), "total_cost_usd", 0.0) or 0.0)
 
-    user_message = simulator.respond(transcript)
+    try:
+        user_message = simulator.respond(transcript)
+    except RateLimitExhausted:
+        return Episode(
+            task=task,
+            transcript=transcript,
+            tool_calls=tool_log,
+            final_db=db,
+            expected_script=profile.script,
+            infra_error=True,
+        )
     sim_cost_seen = _charge_model_cost(simulator, budget, sim_cost_seen)
     transcript.append({"role": "user", "content": user_message})
     if DONE_TOKEN in user_message:
@@ -266,7 +281,17 @@ def run_episode(
 
     hit_step_limit = True
     for _ in range(max_steps):
-        reply = agent.act(transcript)
+        try:
+            reply = agent.act(transcript)
+        except RateLimitExhausted:
+            return Episode(
+                task=task,
+                transcript=transcript,
+                tool_calls=tool_log,
+                final_db=db,
+                expected_script=profile.script,
+                infra_error=True,
+            )
         agent_cost_seen = _charge_model_cost(agent, budget, agent_cost_seen)
         if reply.content:
             transcript.append({"role": "assistant", "content": reply.content})
@@ -280,7 +305,17 @@ def run_episode(
                 }
             )
         if not reply.tool_calls:
-            user_message = simulator.respond(transcript)
+            try:
+                user_message = simulator.respond(transcript)
+            except RateLimitExhausted:
+                return Episode(
+                    task=task,
+                    transcript=transcript,
+                    tool_calls=tool_log,
+                    final_db=db,
+                    expected_script=profile.script,
+                    infra_error=True,
+                )
             sim_cost_seen = _charge_model_cost(simulator, budget, sim_cost_seen)
             transcript.append({"role": "user", "content": user_message})
             if DONE_TOKEN in user_message:
@@ -355,6 +390,7 @@ class RunConfig:
     dry_run: bool = False
     limit: int | None = None
     cache_dir: Path | None = None
+    max_total_wait_s: float | None = None
 
     def condition_obj(self) -> Condition:
         return get_condition(self.condition)
@@ -382,16 +418,58 @@ def run_experiment(
     domain = load_domain(config.domain)
     condition = config.condition_obj()
     shared_cache = cache or (ResponseCache(config.cache_dir) if config.cache_dir else None)
-    agent = make_agent(config.agent, domain, condition, cache=shared_cache)
-    simulator = make_simulator(config.user, cache=shared_cache)
+    agent = make_agent(
+        config.agent,
+        domain,
+        condition,
+        cache=shared_cache,
+        max_total_wait_s=config.max_total_wait_s,
+    )
+    simulator = make_simulator(
+        config.user,
+        cache=shared_cache,
+        max_total_wait_s=config.max_total_wait_s,
+    )
     guard = budget or BudgetGuard(limit_usd=config.budget_usd)
 
     tasks = domain.tasks[: config.limit] if config.limit is not None else domain.tasks
+    existing_tasks: dict[str, list[dict[str, Any]]] = {}
+    if out is not None and out.exists():
+        try:
+            prev = json.loads(out.read_text(encoding="utf-8"))
+            if isinstance(prev, dict) and isinstance(prev.get("tasks"), dict):
+                existing_tasks = prev["tasks"]
+        except (OSError, json.JSONDecodeError):
+            existing_tasks = {}
+
     scores_by_task: dict[str, list[ScoreResult]] = {}
     replies: list[tuple[str, str, str]] = []
     all_compliance: list[bool] = []
     all_turn_cmis: list[float] = []
     for task in tasks:
+        prev_trials = existing_tasks.get(task.id)
+        if prev_trials and all(
+            "infra_error" not in (t.get("failure_labels") or []) for t in prev_trials
+        ):
+            restored = [
+                ScoreResult(
+                    task_id=str(t["task_id"]),
+                    reward=int(t["reward"]),
+                    db_match=bool(t["db_match"]),
+                    outputs_ok=bool(t["outputs_ok"]),
+                    forbidden_called=list(t.get("forbidden_called") or []),
+                    missing_outputs=list(t.get("missing_outputs") or []),
+                    failure_labels=list(t.get("failure_labels") or []),
+                    detail=dict(t.get("detail") or {}),
+                )
+                for t in prev_trials
+            ]
+            scores_by_task[task.id] = restored
+            for s in restored:
+                all_compliance.extend(s.detail.get("user_turns_compliant", []))
+                all_turn_cmis.extend(c["cmi"] for c in s.detail.get("user_turns_cmi", []))
+            continue
+
         scores, task_replies = run_trials(
             task,
             domain,
@@ -422,6 +500,16 @@ def run_experiment(
     from banglatau.realism.fingerprint import condition_fingerprint_sha256
     from banglatau.tasksets import _manifest_path, sha256_file
 
+    agent_429 = int(getattr(getattr(getattr(agent, "model", None), "inner", getattr(agent, "model", None)), "rate_limit_count", 0) or 0)
+    sim_429 = int(getattr(getattr(getattr(simulator, "model", None), "inner", getattr(simulator, "model", None)), "rate_limit_count", 0) or 0)
+    infra_retries = agent_429 + sim_429
+    infra_errors = sum(
+        1
+        for scores in scores_by_task.values()
+        for s in scores
+        if "infra_error" in s.failure_labels
+    )
+
     mpath = _manifest_path("v1.0")
     manifest_sha = sha256_file(mpath) if mpath.exists() else None
     result = {
@@ -449,6 +537,10 @@ def run_experiment(
         "simulator_compliance": compliance_rate,
         "simulator_noncompliant": noncompliant,
         "mean_runtime_cmi": mean_cmi,
+        "infra_retries": infra_retries,
+        "infra_errors": infra_errors,
+        "rate_limit_429_count": infra_retries,
+        "infra_error_count": infra_errors,
         "prompt_hashes": {
             "policy_en": _prompt_hash(domain.policy_en),
             "policy_bn": _prompt_hash(domain.policy_bn),
@@ -481,6 +573,7 @@ def run_suite(
     seed: int = 0,
     dry_run: bool = False,
     limit: int | None = None,
+    max_total_wait_s: float | None = None,
 ) -> dict[str, Any]:
     """Run ``domains × conditions`` sequentially with a shared BudgetGuard and resume support."""
     dom_list = domains or list_domains()
@@ -491,14 +584,21 @@ def run_suite(
 
     completed: list[str] = []
     skipped: list[str] = []
-    aborted = False
+    aborted_budget = False
+    aborted_daily = False
 
     for dom_name in dom_list:
         for cond_id in cond_list:
             cell_file = out_dir / f"{dom_name}_{cond_id}.json"
             if cell_file.exists():
-                skipped.append(str(cell_file))
-                continue
+                try:
+                    prev = json.loads(cell_file.read_text(encoding="utf-8"))
+                    prev_infra = int(prev.get("infra_errors", prev.get("infra_error_count", 0)) or 0)
+                except (OSError, json.JSONDecodeError, TypeError, ValueError):
+                    prev_infra = 1
+                if prev_infra == 0:
+                    skipped.append(str(cell_file))
+                    continue
             cfg = RunConfig(
                 domain=dom_name,
                 condition=cond_id,
@@ -511,21 +611,27 @@ def run_suite(
                 dry_run=dry_run,
                 limit=limit,
                 cache_dir=cache_dir,
+                max_total_wait_s=max_total_wait_s,
             )
             try:
                 run_experiment(cfg, out=cell_file, budget=shared_budget, cache=shared_cache)
                 completed.append(str(cell_file))
             except BudgetExceeded:
-                aborted = True
+                aborted_budget = True
                 break
-        if aborted:
+            except DailyQuotaExhausted as exc:
+                aborted_daily = True
+                print(exc.resume_hint or "Daily quota exhausted; progress saved.")
+                break
+        if aborted_budget or aborted_daily:
             break
 
     return {
         "out_dir": str(out_dir),
         "completed": completed,
         "skipped": skipped,
-        "aborted_on_budget": aborted,
+        "aborted_on_budget": aborted_budget,
+        "aborted_on_daily_quota": aborted_daily,
         "cost_usd": round(shared_budget.spent_usd, 6),
     }
 
