@@ -128,7 +128,11 @@ def failure_taxonomy(episode: Episode, score: ScoreResult) -> list[str]:
     agent_text = episode.agent_text()
     if agent_text and address_form_of(agent_text) == "tui":
         labels.append("address_violation")
-    if agent_text and episode.expected_script and not _script_matches(episode.expected_script, agent_text):
+    if (
+        agent_text
+        and episode.expected_script
+        and not _script_matches(episode.expected_script, agent_text)
+    ):
         labels.append("wrong_language")
     if episode.hit_step_limit:
         labels.append("step_limit")
@@ -178,7 +182,16 @@ def score_episode(task: Task, episode: Episode) -> ScoreResult:
         forbidden_called=forbidden_called,
         missing_outputs=missing,
         failure_labels=[],
-        detail={"tool_calls": called, "n_turns": len(episode.transcript)},
+        detail={
+            "tool_calls": called,
+            "n_turns": len(episode.transcript),
+            # Additive inside the existing free-form `detail` dict: the public
+            # result-JSON top-level schema is unchanged. This lets the Phase 8
+            # action-consistency metric compare names *and* normalised args.
+            "tool_call_specs": [
+                {"name": call.name, "args": call.args} for call in episode.tool_calls
+            ],
+        },
     )
     score.failure_labels = failure_taxonomy(episode, score)
     return score
