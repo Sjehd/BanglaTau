@@ -32,6 +32,8 @@ from banglatau.agent import (
     RateLimitExhausted,
     ReActAgent,
     ResponseCache,
+    is_ollama_model,
+    ollama_model_digest,
 )
 from banglatau.cmi import compute_cmi
 from banglatau.conditions import Condition, get_condition
@@ -500,7 +502,8 @@ def run_experiment(
     from banglatau.realism.fingerprint import condition_fingerprint_sha256
     from banglatau.tasksets import _manifest_path, sha256_file
 
-    agent_429 = int(getattr(getattr(getattr(agent, "model", None), "inner", getattr(agent, "model", None)), "rate_limit_count", 0) or 0)
+    agent_model_obj = getattr(getattr(agent, "model", None), "inner", getattr(agent, "model", None))
+    agent_429 = int(getattr(agent_model_obj, "rate_limit_count", 0) or 0)
     sim_429 = int(getattr(getattr(getattr(simulator, "model", None), "inner", getattr(simulator, "model", None)), "rate_limit_count", 0) or 0)
     infra_retries = agent_429 + sim_429
     infra_errors = sum(
@@ -509,6 +512,8 @@ def run_experiment(
         for s in scores
         if "infra_error" in s.failure_labels
     )
+    agent_model_digest = ollama_model_digest(config.agent) if is_ollama_model(config.agent) else None
+    thinking_mode = getattr(agent_model_obj, "thinking_mode", None) if is_ollama_model(config.agent) else None
 
     mpath = _manifest_path("v1.0")
     manifest_sha = sha256_file(mpath) if mpath.exists() else None
@@ -524,6 +529,8 @@ def run_experiment(
         "condition": condition.key,
         "condition_id": condition.id,
         "agent_model": config.agent,
+        "agent_model_digest": agent_model_digest,
+        "thinking_mode": thinking_mode,
         "user_model": config.user,
         "agent_temperature": getattr(agent, "temperature", 0.0),
         "user_temperature": getattr(simulator, "temperature", 0.0),
