@@ -87,58 +87,187 @@ def _resolve(path: str | Path) -> Path:
 
 def _tasks(config: dict[str, Any]) -> list[tuple[str, Any]]:
     out: list[tuple[str, Any]] = []
-    limit = int(config.get("dev_tasks_per_domain", 5))
+    raw_limit = config.get("dev_tasks_per_domain", 5)
+    limit = int(raw_limit) if raw_limit is not None else 0
     for name in ("mfs", "fcommerce", "bank", "telecom", "utility_bill", "rideshare", "eticket"):
         domain = genv.load_domain(name, root=genv.DOMAINS)
-        out.extend((name, task) for task in domain.tasks[:limit])
+        selected = domain.tasks[:limit] if limit > 0 else domain.tasks
+        out.extend((name, task) for task in selected)
     return out
 
 
+def build_grpo_rows(
+    tasks: list[tuple[str, Any]],
+    conditions: list[str],
+    *,
+    tokenizer: Any = None,
+    root: Path = genv.DOMAINS,
+    with_think: bool = False,
+    oversample_c2_c3: int = 1,
+) -> tuple[list[dict[str, Any]], dict[tuple[str, str], tuple[str, Any, list[dict[str, Any]]]]]:
+    """Build prompt rows for ``GRPOTrainer`` plus a lookup table for reward evaluation."""
+    rows: list[dict[str, Any]] = []
+    lookup: dict[tuple[str, str], tuple[str, Any, list[dict[str, Any]]]] = {}
+    for domain_name, task in tasks:
+        for condition in conditions:
+            prompt_row = genv.build_grpo_prompt_row(
+                domain_name,
+                task,
+                condition,
+                root=root,
+                with_think=with_think,
+            )
+            lookup[(task.id, condition)] = (domain_name, task, prompt_row["messages"])
+            prompt_value: Any
+            if tokenizer is not None:
+                prompt_value = tokenizer.apply_chat_template(
+                    prompt_row["messages"],
+                    tools=prompt_row["tools"],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                )
+            else:
+                prompt_value = prompt_row["messages"]
+            record = {
+                "prompt": prompt_value,
+                "domain_name": domain_name,
+                "task_id": task.id,
+                "condition": condition,
+            }
+            repeat = oversample_c2_c3 if condition in {"C2", "C3"} and oversample_c2_c3 > 1 else 1
+            for _ in range(repeat):
+                rows.append(dict(record))
+    return rows, lookup
+
+
+def make_env_reward_fn(
+    lookup: dict[tuple[str, str], tuple[str, Any, list[dict[str, Any]]]],
+    *,
+    weights: rw.RewardWeights | None = None,
+    root: Path = genv.DOMAINS,
+    max_steps: int = 30,
+):
+    """Return a TRL ``GRPOTrainer`` reward function backed by ``BanglaTauGymEnv``."""
+
+    def reward_fn(prompts: list[Any], completions: list[Any], **kwargs: Any) -> list[float]:
+        task_ids = kwargs.get("task_id") or []
+        conditions = kwargs.get("condition") or []
+        rewards: list[float] = []
+        for idx, completion in enumerate(completions):
+            text = (
+                completion[-1].get("content", "")
+                if isinstance(completion, list) and completion
+                else str(completion)
+            )
+            task_id = str(task_ids[idx]) if idx < len(task_ids) else ""
+            condition = str(conditions[idx]) if idx < len(conditions) else "C0"
+            entry = lookup.get((task_id, condition))
+            if entry is None:
+                rewards.append(0.0)
+                continue
+            domain_name, task, prior_messages = entry
+            score = genv.evaluate_completion_in_env(
+                domain_name,
+                task,
+                condition,
+                text,
+                root=root,
+                weights=weights,
+                max_steps=max_steps,
+                prior_messages=prior_messages,
+            )
+            rewards.append(float(score["total"]))
+        return rewards
+
+    return reward_fn
+
+
 def _train(config: dict[str, Any]) -> None:
-    """GPU path: load TRL GRPO and fine-tune from the SFT+DPO adapter."""
-    import torch  # noqa: F401
+    """GPU path: load TRL GRPO and fine-tune from the SFT+DPO adapter using ``BanglaTauGymEnv``."""
+    from datasets import Dataset
     from trl import GRPOConfig, GRPOTrainer
 
     adapter = _resolve(config.get("sft_dpo_adapter_dir", "train/models/dpo"))
+    output_dir = str(_resolve(config.get("output_dir", "train/models/grpo")))
+    use_unsloth = bool(config.get("use_unsloth", False))
+    max_seq_length = int(config.get("max_seq_length", 4096))
+
+    if use_unsloth:
+        from unsloth import FastLanguageModel
+
+        model, tokenizer = FastLanguageModel.from_pretrained(
+            model_name=str(adapter),
+            max_seq_length=max_seq_length,
+            load_in_4bit=bool(config.get("load_in_4bit", True)),
+            fast_inference=bool(config.get("fast_inference", False)),
+            gpu_memory_utilization=float(config.get("gpu_memory_utilization", 0.6)),
+        )
+    else:
+        import torch
+        from peft import PeftConfig, PeftModel
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        peft_cfg = PeftConfig.from_pretrained(str(adapter))
+        base = config.get("base_model") or peft_cfg.base_model_name_or_path
+        tokenizer = AutoTokenizer.from_pretrained(base, trust_remote_code=False)
+        model = AutoModelForCausalLM.from_pretrained(
+            base,
+            load_in_4bit=bool(config.get("load_in_4bit", True)),
+            torch_dtype=torch.bfloat16 if config.get("bf16", True) else None,
+        )
+        model = PeftModel.from_pretrained(model, str(adapter), is_trainable=True)
+
+    tasks = _tasks(config)
+    conditions = [str(c) for c in config.get("conditions", ["C0", "C1", "C2", "C3"])]
+    rows, lookup = build_grpo_rows(
+        tasks,
+        conditions,
+        tokenizer=tokenizer,
+        root=genv.DOMAINS,
+        with_think=bool(config.get("with_think", False)),
+        oversample_c2_c3=int(config.get("oversample_c2_c3", 1)),
+    )
+    dataset = Dataset.from_list(rows)
+    weights = rw.RewardWeights.from_dict(config.get("reward_weights"))
+    reward_fn = make_env_reward_fn(
+        lookup,
+        weights=weights,
+        root=genv.DOMAINS,
+        max_steps=int(config.get("max_steps", 30)),
+    )
+
     args = GRPOConfig(
-        output_dir=str(_resolve(config.get("output_dir", "train/models/grpo"))),
+        output_dir=output_dir,
         learning_rate=float(config.get("learning_rate", 1e-5)),
         num_train_epochs=float(config.get("epochs", 1)),
         per_device_train_batch_size=int(config.get("per_device_batch_size", 1)),
         gradient_accumulation_steps=int(config.get("gradient_accumulation_steps", 4)),
         num_generations=int(config.get("num_generations", 4)),
-        max_completion_length=int(config.get("max_completion_length", 512)),
+        max_prompt_length=int(config.get("max_prompt_length", 2048)),
+        max_completion_length=int(config.get("max_completion_length", 1024)),
         temperature=float(config.get("temperature", 0.9)),
+        optim=str(config.get("optim", "paged_adamw_8bit" if use_unsloth else "adamw_torch")),
         report_to=[],
         seed=int(config.get("seed", 20261129)),
     )
-    # The model is loaded with the SFT+DPO adapter attached; reward_funcs use
-    # the same weights as the CPU environment via rw.compute_reward.
-    trainer = GRPOTrainer(
-        model=str(adapter),
-        args=args,
-        reward_funcs=[
-            lambda prompts, completions, **kw: [
-                rw.compute_reward(
-                    rw.RewardInput(
-                        final_db={},
-                        expected_db_hash="",
-                        required_outputs=[],
-                        forbidden_actions=[],
-                        expected_tool_names=[],
-                        actual_tool_names=[],
-                        agent_text=str(c),
-                        conversation_text=str(c),
-                        expected_script="mixed",
-                    ),
-                    rw.RewardWeights.from_dict(config.get("reward_weights")),
-                )["total"]
-                for c in completions
-            ]
-        ],
-    )
+    trainer_kwargs: dict[str, Any] = {
+        "model": model,
+        "args": args,
+        "train_dataset": dataset,
+        "reward_funcs": [reward_fn],
+    }
+    if "processing_class" in GRPOTrainer.__init__.__code__.co_varnames:
+        trainer_kwargs["processing_class"] = tokenizer
+    else:
+        trainer_kwargs["tokenizer"] = tokenizer
+
+    trainer = GRPOTrainer(**trainer_kwargs)
     trainer.train()
-    trainer.save_model(str(_resolve(config.get("output_dir", "train/models/grpo"))))
+    if use_unsloth:
+        model.save_pretrained(output_dir)
+        tokenizer.save_pretrained(output_dir)
+    else:
+        trainer.save_model(output_dir)
 
 
 def main(argv: list[str] | None = None) -> int:

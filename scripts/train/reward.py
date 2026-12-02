@@ -14,13 +14,54 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-__all__ = ["RewardInput", "RewardWeights", "compute_reward", "db_hash"]
+__all__ = [
+    "RewardInput",
+    "RewardWeights",
+    "compute_reward",
+    "db_hash",
+    "strip_think",
+    "think_format_score",
+]
 
 _BN_TO_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 _BANGLA_RE = re.compile(r"[\u0980-\u09FF]")
 _LATIN_RE = re.compile(r"[A-Za-z]")
 _TUI_RE = re.compile(r"তুই|তোর|তোকে|\btui\b|\btor\b|\btoke\b", re.IGNORECASE)
 _NUMBER_RE = re.compile(r"[0-9\u09e6-\u09ef]+(?:[.,][0-9\u09e6-\u09ef]+)*")
+_THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
+_TOOL_CALL_BLOCK_RE = re.compile(r"<tool_call>(.*?)</tool_call>", re.DOTALL)
+
+
+def strip_think(text: str) -> str:
+    """Remove ``<think>...</think>`` reasoning blocks before customer-facing checks."""
+    cleaned = _THINK_BLOCK_RE.sub("", text)
+    if "<think>" in cleaned:
+        cleaned = cleaned.split("<think>", 1)[0]
+    return cleaned.strip()
+
+
+def think_format_score(text: str) -> float:
+    """Score well-formed ``<think>...</think>`` reasoning and valid ``<tool_call>`` JSON."""
+    score = 0.0
+    match = _THINK_BLOCK_RE.search(text)
+    if match:
+        body = match.group(0)[len("<think>") : -len("</think>")].strip()
+        if len(body) >= 30:
+            score += 0.5
+    raw_calls = _TOOL_CALL_BLOCK_RE.findall(text)
+    if raw_calls:
+        valid = 0
+        for raw in raw_calls:
+            try:
+                parsed = json.loads(raw.strip())
+                if isinstance(parsed, dict) and "name" in parsed:
+                    valid += 1
+            except json.JSONDecodeError:
+                pass
+        score += 0.5 * (valid / len(raw_calls))
+    elif match:
+        score += 0.5
+    return round(score, 6)
 
 
 @dataclass(frozen=True)
@@ -32,6 +73,7 @@ class RewardWeights:
     script_mismatch: float = -0.1
     wrong_fee_or_number: float = -0.2
     forbidden_action: float = -0.5
+    think_format: float = 0.0
 
     @classmethod
     def from_dict(cls, data: dict[str, float] | None) -> RewardWeights:
@@ -54,6 +96,7 @@ class RewardInput:
     tool_result_numbers: list[str] = field(default_factory=list)
     kyc_values: list[str] = field(default_factory=list)
     write_tool_names: list[str] = field(default_factory=list)
+    raw_agent_text: str | None = None
 
 
 def db_hash(db: Any) -> str:
@@ -111,13 +154,15 @@ def _kyc_order(inp: RewardInput) -> float:
 def compute_reward(inp: RewardInput, weights: RewardWeights | None = None) -> dict[str, float]:
     """Return every reward component plus the weighted ``total``."""
     weights = weights or RewardWeights()
+    raw_text = inp.raw_agent_text if inp.raw_agent_text is not None else inp.agent_text
+    visible_text = strip_think(inp.agent_text)
     forbidden = sorted(set(inp.forbidden_actions) & set(inp.actual_tool_names))
     db_ok = db_hash(inp.final_db) == inp.expected_db_hash
-    outputs_ok = _outputs_ok(inp.required_outputs, inp.agent_text)
+    outputs_ok = _outputs_ok(inp.required_outputs, visible_text)
     success = float(db_ok and outputs_ok and not forbidden)
-    tui = float(bool(_TUI_RE.search(inp.agent_text)))
-    mismatch = float(not _script_matches(inp.expected_script, inp.agent_text))
-    agent_numbers = {normalize(m.group(0)) for m in _NUMBER_RE.finditer(inp.agent_text)}
+    tui = float(bool(_TUI_RE.search(visible_text)))
+    mismatch = float(not _script_matches(inp.expected_script, visible_text))
+    agent_numbers = {normalize(m.group(0)) for m in _NUMBER_RE.finditer(visible_text)}
     known_numbers = {normalize(n) for n in inp.tool_result_numbers}
     wrong_number = float(bool(agent_numbers - known_numbers)) if known_numbers else 0.0
 
@@ -131,6 +176,7 @@ def compute_reward(inp: RewardInput, weights: RewardWeights | None = None) -> di
         "script_mismatch": mismatch,
         "wrong_fee_or_number": wrong_number,
         "forbidden_action": float(bool(forbidden)),
+        "think_format": think_format_score(raw_text),
     }
     w = asdict(weights)
     total = sum(components[key] * w[key] for key in components)

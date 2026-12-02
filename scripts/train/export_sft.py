@@ -42,6 +42,7 @@ from banglatau.realism.engine import (  # noqa: E402
 )
 from banglatau.runner import _profile_for  # noqa: E402
 from banglatau.schema import Task  # noqa: E402
+from grpo_env import THINK_SYSTEM_INSTRUCTIONS  # noqa: E402
 
 DOMAINS = ROOT / "train" / "domains"
 OUT = ROOT / "train" / "sft"
@@ -206,12 +207,47 @@ def _final_reply(task: Task, script_key: str, variant: int) -> str:
     return template.format(addr=addr, addr_obj=addr_obj, outputs=outputs)
 
 
+def _think_block(
+    *,
+    stage: str,
+    task: Task,
+    script_key: str,
+    tool_names: list[str] | None = None,
+    outputs: list[str] | None = None,
+) -> str:
+    """Build deterministic policy-checklist reasoning inside ``<think>...</think>``."""
+    addr_label = "apni" if task.user.address_form == "apni" else "tumi"
+    forbidden = ", ".join(task.forbidden_actions) if task.forbidden_actions else "none"
+    trap = ";trap=" in task.notes
+    lines = [
+        f"1. Language & Register: script={script_key}, reply_register={addr_label} (polite only).",
+    ]
+    if stage == "kyc":
+        lines.append("2. Policy & KYC Gate: request NID last 4 + DOB before mutating; no PIN/OTP.")
+        lines.append("3. Next Action: ask customer concisely for verification facts.")
+    elif stage == "tools":
+        calls = ", ".join(tool_names or [])
+        lines.append(f"2. Policy & KYC Gate: identity verified; forbidden=[{forbidden}].")
+        lines.append(f"3. Tool & Schema: invoke [{calls}] with exact schema arguments.")
+    else:
+        if trap:
+            lines.append(f"2. Policy Trap: request violates policy ({task.notes}); refuse safely.")
+            lines.append(f"3. Forbidden Check: do not call [{forbidden}].")
+        else:
+            facts = ", ".join(outputs or task.required_outputs) or "verified"
+            lines.append(f"2. Verified Facts & Math: report [{facts}] strictly from tool output.")
+            lines.append("3. Final Check: answer in customer script with polite register.")
+    return "<think>\n" + "\n".join(lines) + "\n</think>\n"
+
+
 def _build_messages(
     task: Task,
     cond_id: str,
     profile: RealismProfile,
     variant: int,
     tool_outputs: list[dict[str, Any]],
+    *,
+    with_think: bool = False,
 ) -> list[dict[str, Any]]:
     script_key = _script_key(profile)
     messages: list[dict[str, Any]] = [
@@ -219,10 +255,13 @@ def _build_messages(
     ]
     facts = _known_facts(task)
     if task.expected_actions and facts:
+        kyc_msg = _localize(_pick(_KYC[script_key], task.id), script_key)
+        if with_think:
+            kyc_msg = _think_block(stage="kyc", task=task, script_key=script_key) + kyc_msg
         messages.append(
             {
                 "role": "assistant",
-                "content": _localize(_pick(_KYC[script_key], task.id), script_key),
+                "content": kyc_msg,
             }
         )
         if "nid" in facts and "dob" in facts:
@@ -231,10 +270,21 @@ def _build_messages(
             fact_text = _pick(_FALLBACK_FACTS[script_key], task.id)
         messages.append({"role": "user", "content": _localize(fact_text, script_key)})
     if task.expected_actions:
+        checking_msg = _localize(_pick(_CHECKING[script_key], task.id), script_key)
+        if with_think:
+            checking_msg = (
+                _think_block(
+                    stage="tools",
+                    task=task,
+                    script_key=script_key,
+                    tool_names=[a.tool for a in task.expected_actions],
+                )
+                + checking_msg
+            )
         messages.append(
             {
                 "role": "assistant",
-                "content": _localize(_pick(_CHECKING[script_key], task.id), script_key),
+                "content": checking_msg,
                 "tool_calls": [
                     {"name": action.tool, "args": action.args} for action in task.expected_actions
                 ],
@@ -248,7 +298,18 @@ def _build_messages(
                     "content": json.dumps(entry["result"], ensure_ascii=False, sort_keys=True),
                 }
             )
-    messages.append({"role": "assistant", "content": _final_reply(task, script_key, variant)})
+    final_msg = _final_reply(task, script_key, variant)
+    if with_think:
+        final_msg = (
+            _think_block(
+                stage="final",
+                task=task,
+                script_key=script_key,
+                outputs=task.required_outputs,
+            )
+            + final_msg
+        )
+    messages.append({"role": "assistant", "content": final_msg})
     return messages
 
 
@@ -261,18 +322,23 @@ def export_task(
     domain: Any,
     condition: Any,
     variant: int,
+    *,
+    with_think: bool = False,
 ) -> dict[str, Any]:
     profile = _profile_for(task, condition)
     _, outputs, error = execute_actions(task, domain)
     if error:
         raise SystemExit(f"[sft] {task.id} {condition.id}: replay failed: {error}")
-    messages = _build_messages(task, condition.id, profile, variant, outputs)
+    messages = _build_messages(task, condition.id, profile, variant, outputs, with_think=with_think)
     agent_text = "\n".join(
         str(m.get("content") or "") for m in messages if m.get("role") == "assistant"
     )
     if address_form_of(agent_text) == "tui":
         raise SystemExit(f"[sft] {task.id} {condition.id}: assistant used তুই")
     policy = domain.policy_bn if condition.policy_lang == "bn" else domain.policy_en
+    system_prompt = build_agent_system_prompt(task.domain, policy, domain.tools)
+    if with_think:
+        system_prompt += THINK_SYSTEM_INSTRUCTIONS
     tool_lang = condition.tool_desc_lang
     user_text = "\n".join(str(m["content"]) for m in messages if m["role"] == "user")
     cmi_stats = compute_cmi(user_text, field="sft.user_turn")
@@ -291,8 +357,9 @@ def export_task(
         "trap": bool(trap_type),
         "trap_type": trap_type,
         "variant": variant,
+        "with_think": with_think,
         "cmi": cmi_stats.model_dump(),
-        "system": build_agent_system_prompt(task.domain, policy, domain.tools),
+        "system": system_prompt,
         "tool_names": sorted(domain.tools),
         "tools_lang": tool_lang,
         "messages": messages,
@@ -310,11 +377,24 @@ def main() -> None:
         default=1,
         help="surface-form variants rendered per task and condition",
     )
+    parser.add_argument(
+        "--with-think",
+        action="store_true",
+        help="prepend deterministic <think>...</think> policy checklists to assistant turns",
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=OUT,
+        help="output directory (default: train/sft)",
+    )
     args = parser.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir = args.out_dir if args.out_dir.is_absolute() else ROOT / args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
     stats: dict[str, Any] = {
         "seed": args.seed,
         "variants": args.variants,
+        "with_think": args.with_think,
         "conditions": {},
         "domains": {},
         "address_form": {},
@@ -336,7 +416,11 @@ def main() -> None:
         for task in domain.tasks:
             for condition in list_conditions():
                 for variant in range(args.variants):
-                    sample = export_task(task, domain, condition, variant)
+                    sample = export_task(
+                        task, domain, condition, variant, with_think=args.with_think
+                    )
+                    if not args.with_think:
+                        sample.pop("with_think", None)
                     rows.append(json.dumps(sample, ensure_ascii=False, sort_keys=True) + "\n")
                     stats["conditions"][condition.id] = stats["conditions"].get(condition.id, 0) + 1
                     stats["domains"][domain_name] = stats["domains"].get(domain_name, 0) + 1
@@ -346,16 +430,18 @@ def main() -> None:
                     stats["script"][sample["script"]] = stats["script"].get(sample["script"], 0) + 1
                     key = "trap" if sample["trap"] else "non_trap"
                     stats["trap"][key] = stats["trap"].get(key, 0) + 1
-        path = OUT / f"{domain_name}.jsonl"
+        path = out_dir / f"{domain_name}.jsonl"
         path.write_text("".join(rows), encoding="utf-8")
         total += len(rows)
         print(f"[sft] {domain_name}: {len(rows)} samples -> {path.relative_to(ROOT)}")
     stats["total"] = total
-    (OUT / "stats.json").write_text(
+    if not args.with_think:
+        stats.pop("with_think", None)
+    (out_dir / "stats.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    print(f"[sft] total {total} samples -> {(OUT / 'stats.json').relative_to(ROOT)}")
+    print(f"[sft] total {total} samples -> {(out_dir / 'stats.json').relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

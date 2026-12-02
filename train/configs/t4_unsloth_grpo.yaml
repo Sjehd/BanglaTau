@@ -1,0 +1,37 @@
+# Free T4 Stage-3 Online GRPO (RLVR) wired directly to BanglaTauGymEnv + compute_reward.
+base_model: Qwen/Qwen2.5-7B-Instruct
+sft_dpo_adapter_dir: train/models/t4_dpo
+output_dir: train/models/t4_grpo
+seed: 20261129
+
+use_unsloth: true
+load_in_4bit: true
+fast_inference: false  # set true on >=24GB GPUs if vLLM co-residency fits VRAM
+with_think: true
+
+learning_rate: 0.000005
+epochs: 1
+per_device_batch_size: 1
+gradient_accumulation_steps: 4
+num_generations: 4      # increase to 8 on Kaggle 2x T4 / A100
+max_seq_length: 4096
+max_prompt_length: 2560
+max_completion_length: 1024
+max_steps: 30
+temperature: 0.9
+optim: paged_adamw_8bit
+
+# null = all 2,560 tasks across all 7 train domains; oversample C2 & C3 2x
+dev_tasks_per_domain: null
+oversample_c2_c3: 2
+conditions: [C0, C1, C2, C3]
+
+reward_weights:
+  task_success: 1.0
+  correct_tool_sequence_prefix: 0.15
+  kyc_in_policy_order: 0.15
+  think_format: 0.15
+  used_tui_to_customer: -0.4
+  script_mismatch: -0.2
+  wrong_fee_or_number: -0.3
+  forbidden_action: -0.6

@@ -1,0 +1,20 @@
+# Free T4 Stage-2 DPO config via Unsloth (implicit PEFT reference, zero extra VRAM).
+base_model: Qwen/Qwen2.5-7B-Instruct
+sft_adapter_dir: train/models/t4_sft
+output_dir: train/models/t4_dpo
+pairs_path: train/dpo_think/pairs.jsonl
+seed: 20261129
+
+use_unsloth: true
+load_in_4bit: true
+oversample_c2_c3: 2
+
+beta: 0.1
+learning_rate: 0.00002
+epochs: 1
+per_device_batch_size: 1
+gradient_accumulation_steps: 8
+max_length: 4096
+max_prompt_length: 2048
+optim: adamw_8bit
+lr_scheduler_type: cosine
