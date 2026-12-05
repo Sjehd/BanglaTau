@@ -1,0 +1,118 @@
+{
+  "circuit_breaker": {
+    "hard_max_budget_usd": 50.0,
+    "on_exceed": "stop_before_next_paid_call"
+  },
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "detected_api_env_vars": [
+    "ANTHROPIC_AUTH_TOKEN",
+    "ANTHROPIC_BASE_URL",
+    "OPENAI_API_BASE",
+    "OPENAI_API_KEY",
+    "OPENAI_BASE_URL",
+    "TOKENHARBOR_API_KEY"
+  ],
+  "domains": [
+    "mfs",
+    "fcommerce",
+    "bank",
+    "telecom"
+  ],
+  "gate_a": {
+    "approval_file": null,
+    "approved": false,
+    "paid_models_locked": true,
+    "requires_explicit_human_approval": true
+  },
+  "gate_b": {
+    "huggingface_push_executed": false,
+    "public_release_tag_executed": false,
+    "publishing_approved": false,
+    "pypi_upload_executed": false
+  },
+  "generated_from": "C0/C2 local Ollama pilot raw JSONL telemetry",
+  "lineup": {
+    "frontier_tier": {
+      "actual_cost_usd": null,
+      "api_key_env": "OPENAI_API_KEY",
+      "api_key_present_at_generation": true,
+      "model": "openai/gpt-6.2-sol",
+      "not_executed": true,
+      "pricing_per_1m_tokens": {
+        "basis": "standard December 2026 reference; projection only, not actual spend",
+        "input_usd": 2.0,
+        "output_usd": 10.0
+      },
+      "projected_cost_usd": 761.513003,
+      "projected_full_baseline_episodes_per_model": 2944,
+      "projected_tokens_in": 363203525,
+      "projected_tokens_out": 3510595,
+      "tier": "frontier_tier"
+    },
+    "mid_tier": {
+      "actual_cost_usd": null,
+      "api_key_env": "OPENAI_API_KEY",
+      "api_key_present_at_generation": true,
+      "model": "openai/gpt-6-luna",
+      "not_executed": true,
+      "pricing_per_1m_tokens": {
+        "basis": "standard December 2026 reference; projection only, not actual spend",
+        "input_usd": 0.1,
+        "output_usd": 0.5
+      },
+      "projected_cost_usd": 38.07565,
+      "projected_full_baseline_episodes_per_model": 2944,
+      "projected_tokens_in": 363203525,
+      "projected_tokens_out": 3510595,
+      "tier": "mid_tier"
+    },
+    "open_weight_tier": {
+      "budget_usd": 0.0,
+      "cost_usd": 0.0,
+      "local": true,
+      "model": "ollama/qwen3.5:9b",
+      "model_tag": "qwen3.5:9b",
+      "projected_cost_usd": 0.0
+    }
+  },
+  "max_budget_usd": 50.0,
+  "n_heldout_tasks": 184,
+  "no_paid_runs_without_gate_a": true,
+  "no_scope_expansion": true,
+  "no_synthetic_labels": true,
+  "ollama_list_note": "Check `ollama list`; qwen3.5:9b local digest recorded in trajectories when available; no secrets recorded.",
+  "pilot": {
+    "conditions": [
+      "C0",
+      "C2"
+    ],
+    "cost_usd": 0.0,
+    "empirical_tokens_per_task": 126710.86206896552,
+    "fidelity_failure": 0,
+    "infra_error": 0,
+    "n_episodes": 59,
+    "n_heldout_tasks": 184,
+    "n_tasks": 58,
+    "pass": 0,
+    "raw_dir": "/Users/jisanjomadder/.gemini/antigravity/scratch/BanglaTau/results/runs/v6_pilot_c0_c2",
+    "runtime_s": 4712.059097,
+    "task_failure": 59,
+    "tokens_in": 7278875,
+    "tokens_out": 70355,
+    "tokens_per_episode_in": 123370.7627118644,
+    "tokens_per_episode_out": 1192.457627118644,
+    "tokens_per_task_in": 125497.8448275862,
+    "tokens_per_task_out": 1213.0172413793102,
+    "unknown": 0
+  },
+  "reference_user_model": "ollama/qwen3.5:9b",
+  "reference_user_paid": false,
+  "release_version": "v6.0.0",
+  "schema": "banglatau.v6-budget-plan/v1",
+  "trials_per_task": 4
+}

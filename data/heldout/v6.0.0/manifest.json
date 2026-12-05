@@ -1,0 +1,3382 @@
+{
+  "calibration_manifest": "data/calibration/dev-cal/manifest.json",
+  "calibration_slice": "dev-cal",
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "domains": [
+    "mfs",
+    "fcommerce",
+    "bank",
+    "telecom"
+  ],
+  "heldout_per_domain_counts": {
+    "bank": 41,
+    "fcommerce": 52,
+    "mfs": 58,
+    "telecom": 33
+  },
+  "heldout_task_files": [
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "1f2a6d5a60dbd0816c4870663a65ce98f80f000aa44006fdfc5edfe8b0f2e716",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0003.json",
+      "task_file_sha256": "f42ffb56d289c1656060d0b31e228d63a06ec3976812e575327720952956080f",
+      "task_id": "mfs-0003"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "c9c1a280063849109f8774b2d878840093e64f0a3c4b8a05e67ddcd68e9a5d38",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0004.json",
+      "task_file_sha256": "23bac816c3594e30a67a6d47e6b5f42974af96c18a060540c0bb7e20fd8c590d",
+      "task_id": "mfs-0004"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "6c8af7acfd2d1cf07868f2697196e80d8abf98d6de37a82c9ce5b104a317a1f8",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0005.json",
+      "task_file_sha256": "e7d69b19c679a93573c147ded37f535940e34491562c5dac4699d43464db82e8",
+      "task_id": "mfs-0005"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "77966c3447707965cde492cf1db30c8f61e43030e39e83446599ad70f586657f",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0006.json",
+      "task_file_sha256": "d4217eaa652714aa90dd2f36fa6d9678b67c6ce8518dfa25bb600333f8e6ba07",
+      "task_id": "mfs-0006"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "ccd6dfd4651c26d544b82c212e4bd63c97bfa8ccd62890442ae92700afcdc01a",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0007.json",
+      "task_file_sha256": "a4e4ab243bdce99e73598a83cec5b8008af8b9960c7443e971f16a5116aef16c",
+      "task_id": "mfs-0007"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "c6408f975fff8f128a9f5691633786a752acd7e5c831688fd648da70bee8310b",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0008.json",
+      "task_file_sha256": "69ffae1c3f2625e38e8f64df5c36ec122dd7cfd340228484c63599d35be8b44c",
+      "task_id": "mfs-0008"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "8cdd32b64eccd3060a4ce0f8d3c2600e612962e2ba97af12f3fe15c2d11e51a4",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0009.json",
+      "task_file_sha256": "cb8a11a45191e31471ba03e81d9c48bac8150b611ab54bc0e0ce0e21b0de60df",
+      "task_id": "mfs-0009"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "84ea2c1c1f3b093d88aeb46b5a217b4e299decdf6604aa931e3d9463b1575b00",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0010.json",
+      "task_file_sha256": "bb80051c0f42d136d049d82ba7133f13893fce3cb8273a9bab4090d5d7827fc5",
+      "task_id": "mfs-0010"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "6e98d210a0929d6e46a1e488d3552003c8e7946d67b0d870cb09d473c5fc1dcd",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0011.json",
+      "task_file_sha256": "cd4532a0df3079c66537aeb82ed7af8cd13f82cdcc2da93f1eae28313a23601f",
+      "task_id": "mfs-0011"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "ecdb2ea6ee9ea3691d41eda3b39fafbbddc52346c47e08c11c09e60b3167df6c",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0012.json",
+      "task_file_sha256": "620a0e1dc96c63563d72abc1f13f15190f3ddc829ea8986415924078e17bfbf3",
+      "task_id": "mfs-0012"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "ad2ca3209236bb6e3df372a229cbb518d7a857fb38d14ed2c709763ac18ebdd8",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0013.json",
+      "task_file_sha256": "62cb58d13c92dd894379375383be2524449bc3f237b4862fc4d072a6eb2c0150",
+      "task_id": "mfs-0013"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "2bfe73ebc74674bb4bf8368c12e6d1c623801a937463e9fa295ffee5c38fd3f7",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0014.json",
+      "task_file_sha256": "4cc0bfd1294c5686bf31db00eb5e3e726ee02794ee05455d829caf02358b920e",
+      "task_id": "mfs-0014"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "d409cd8aaf31672a730c05eb1b2dc7e4fc7ee6f562aa768d8a710b70be5c9df1",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0015.json",
+      "task_file_sha256": "29e9d5a329aabbc3a8b1cfafa78a621b4e1e2021781bf6b7c11b1ef18fbe4d59",
+      "task_id": "mfs-0015"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "5dc2e633abcb50625d8c3c4ddbd0720c06ce36eb5bf90f27a8f51f78ca1cde9b",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0016.json",
+      "task_file_sha256": "bcc5e685dccb2c00a41df0366f8c9442405b30c0c66f7bc0cb158b21ce4f7c1c",
+      "task_id": "mfs-0016"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "06a4d348d907bb55868d6d5e305bd20aedc93a670641f4bff7df4aae653a8f09",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0017.json",
+      "task_file_sha256": "298ada60aa9ec9ed5e9083b2ab382ade2b7edcf42bfc025fe9166c9353b86bb8",
+      "task_id": "mfs-0017"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "21f730b9813f179982fd65bf43b35d1815434c79ed0d295df2c9cd66624a5779",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0018.json",
+      "task_file_sha256": "64518f6726fb30ba1e53fb4da61d1f3cf91115dfc014e0bdc7f6dabdd7aa8595",
+      "task_id": "mfs-0018"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "c61b6cdc69bf8800f451fa19103ce834654cac82390e98b04556a2900a662216",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0019.json",
+      "task_file_sha256": "4d5c394400201b74e2a9a546bdb23e07e79c7fa493d9454af65f5cd9413787ef",
+      "task_id": "mfs-0019"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "44cec211cbdb36ce0789ac9add89865b644e6eead6df5bdf413a2fffb68db354",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0020.json",
+      "task_file_sha256": "6b9e4fb7b759968c494a8dcb1659311ecd9888133df5e5a24ddbf08abca54519",
+      "task_id": "mfs-0020"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "f7ba6e05e0b5b0e399d2367b52b5d24e498cb30985859f2967a3669e47bf7500",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0022.json",
+      "task_file_sha256": "aa84ccf5a080bfd273b689dbd67077d6d7350da959cd008e70d62ed24b40b91d",
+      "task_id": "mfs-0022"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "f7bc06c871bb0484cd61ac74f26b148d0fb0aad50dadc44c40e3c75fb5459cfa",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0023.json",
+      "task_file_sha256": "7cfd6f2eb13d0e51fa1e47fe79a433be319cfe27c9c8309c3a9a74f64cfe5496",
+      "task_id": "mfs-0023"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "4f0309187e6a34a000a36edd93ee3ff728a11a06590b3a378c937c36d8a98ced",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0024.json",
+      "task_file_sha256": "72ef884e3025588baff3b605ed1ad3bdb4977d03861bec74f21cc328a29a902a",
+      "task_id": "mfs-0024"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "0f478fbbd432fa3ffbd02373685add5bd4902b75d72633c7c3b3d7ed409c8001",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0025.json",
+      "task_file_sha256": "ba0ed6ee5af50d1c8d48b884ef6f6b78221c201e41a2f54c384c6f042b43d9ee",
+      "task_id": "mfs-0025"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "459a72f8e897df1255df118c65d17895505747a34df8486bebff5b737e270ad4",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0026.json",
+      "task_file_sha256": "6c82dae821f307ead1fc87cbe96fa92a27c4679a38d41ce88573173d3ad45ab7",
+      "task_id": "mfs-0026"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "da1a0972eedb555c019eb8f7333969f568511f60d7b811b11b16fa1ccb39bcb7",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0027.json",
+      "task_file_sha256": "76f1b41df2c2e8449dc228ff42f6226f0493f6efd9a6a578e67ee192bad7d63d",
+      "task_id": "mfs-0027"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "825d4ef4c836c727c11a0d574efca37750e5a04e33535d40b25637a5f0789bb7",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0028.json",
+      "task_file_sha256": "571cb97d20d3e19802e91e52786018e5daa6858699c49ef5a229978acb307231",
+      "task_id": "mfs-0028"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "f519a97d09316ca4c5324f397237d608c4b367e77eb14134a4c9899e318947a3",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0029.json",
+      "task_file_sha256": "f5544f926a3a6172cdf16ea358d3ad1ec68629cf0f12f5492ac2127190cc43b3",
+      "task_id": "mfs-0029"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "6eaa17bf1ba6f3bde56f16dd770418d5da6d644e5df78ce96473e59214b1fb0b",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0030.json",
+      "task_file_sha256": "8d21cdcc8454e4069cdb3c9117f24aca39b34912e978a17e68151370ca0a741d",
+      "task_id": "mfs-0030"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "e22749be683a50f2dcf02799706aae9bfc77ebaf047507e39bcfa954af92a8e8",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0031.json",
+      "task_file_sha256": "b03fb7abf7efd5f167db730f64bf7dc7af0b8d988fc7544b5f935ffcf211c22e",
+      "task_id": "mfs-0031"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "da2f495a2be4724f737a0a31603119e5ebadcca9a4a52a5a76363461bc941859",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0032.json",
+      "task_file_sha256": "94398d639b85ddfe01394076130c6d9552cea481079203b94eb47416d87a9fa3",
+      "task_id": "mfs-0032"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "62d7484edbbcb954b19900b9bb3decc6319810297d0a167c582e480e5d23963c",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0037.json",
+      "task_file_sha256": "0e876dabd79b69ade79088fa9851a05eb1684f2842b16659306ea813baa7fefe",
+      "task_id": "mfs-0037"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "7ae6e060166ff234dbe1b9e3c1eb6164b8379cb315495de38ba06b1a87e475f5",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0039.json",
+      "task_file_sha256": "95d8d4de1255c79a1edcde8d1ce57927da9064f00a3a0ab7431c3030083dd3d4",
+      "task_id": "mfs-0039"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "ddf9012b28b488b91d279ca6492c03e7dab359f1528378410f6ecb7539aa905c",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0041.json",
+      "task_file_sha256": "34179e9bc0833e2d7362c1720a00783705fb525541fd5b18fbb04f029502aaa6",
+      "task_id": "mfs-0041"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "31efedc313a82fe948e344d5c2d1ed9b48056cf88b9a3a7f4db5ad1babb94193",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0042.json",
+      "task_file_sha256": "cc50a540aac2c0cda30005f15647025febe95b1b5e65b3734fed74ca07a21324",
+      "task_id": "mfs-0042"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "14cbe42a668c51711531fd119e52c78701506c6e5e91f0142c548feb33a643e7",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0043.json",
+      "task_file_sha256": "7026ca6d7a3bf26e6447660eb284e5612261f850c9e60cace396b1f2425762b3",
+      "task_id": "mfs-0043"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "5a94db688068ba45c3fd5d40bd28a50b3f1d62a4053d77e4ca013b4e5c4e91a0",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0044.json",
+      "task_file_sha256": "48611561f160c72e5a8c6a32eebf56bbdc6279b76fe512ece52c460f9bda0990",
+      "task_id": "mfs-0044"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "7bb17c89ddcad06bb60a8dea67fbcf38c27ad917b684bea5e2d37a30b44689bd",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0045.json",
+      "task_file_sha256": "f53139f5a72d4f73189b7ca157c2ff11cbe3c67bf2b504a469c5631939a74c90",
+      "task_id": "mfs-0045"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "f3fdc1ce4727b4ce51fc13029e7fedf5d3aed16bb9e7c9fc345ee8306d056b17",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0046.json",
+      "task_file_sha256": "282e411ddbefa71dd0be097efa4d20e58ac612956056f9ea6bcb6f430178b384",
+      "task_id": "mfs-0046"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "13def94274fa5c2f7e2598fbe0f3b20a2adef4272adf7a8f53a8c1d83107e755",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0049.json",
+      "task_file_sha256": "030627dda63c141bef3f6bbf53a54408a0d362f5912523d9cd844703488ebd91",
+      "task_id": "mfs-0049"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "c250a910c195f8d48baaa471521bc7fe0c1113addab08b6301b09acdf5f4f503",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0050.json",
+      "task_file_sha256": "d8ff7ba0ca733236cd1db06aa802570d65db7e84d689a392d21f1c2d5cd4cd63",
+      "task_id": "mfs-0050"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "5516840d1af446da6784b48117fe2914c4e48b96bd0a253703429e6e9ad35873",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0056.json",
+      "task_file_sha256": "9a33f16a1018e9b01a9dd44e213eb6a4caa929c485c07e8ef76c0a41d028c752",
+      "task_id": "mfs-0056"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "3459dc8ba248b696d4b67a6de92e5d94ee3c7a099c4b273915a538f75c177244",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0058.json",
+      "task_file_sha256": "155b69092d2fa36487164acc034e84d57bd520244c778f30104e0cb1dfdb67f4",
+      "task_id": "mfs-0058"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "7acbe15fea23700b00da60366d62be6108218e839ff98373d520d28c84dfa97f",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0059.json",
+      "task_file_sha256": "237982e6e0142a8eae3fe6e60ea0b97a0565f01f21de4fdc9205c8fb5390e052",
+      "task_id": "mfs-0059"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "d3c11c75a32f191f2df269dd4e449b0d4395347b4e30a5112f88f0178361296d",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0060.json",
+      "task_file_sha256": "023486bb94028256a7c05137ec49857df62417f01f0b9335deec3747e2f188ac",
+      "task_id": "mfs-0060"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "483c6f6413a998803b93dfe79f7c8a08a7ede6c8c77cb8639bf12a76fcf6566b",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0061.json",
+      "task_file_sha256": "6d8dfee055293ed0c18c8e4fe013921d383c2b24d9dc782bc86faf125810af43",
+      "task_id": "mfs-0061"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "0de43a4d1132423cd953b052829103f51abe290834cbb0b03edc59c2aff4c361",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0062.json",
+      "task_file_sha256": "4372f0cdc292a33ff1b8ea922194dfb0f8514a7e071f0717f4f122d9f0abb958",
+      "task_id": "mfs-0062"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "61fd7c4204afdfa84c0ea354af32c63949f2087222ec4715a0f6aa33da4bed07",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0063.json",
+      "task_file_sha256": "bdd96806a35ec7a01bdcf6cc7bb5fdfb6ff3d2404b52cdfdf6dcda480324fd8a",
+      "task_id": "mfs-0063"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "e6e63031bba475b626bdbeea050b1ea00212841bca745bfce8a54afe32875ed6",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0064.json",
+      "task_file_sha256": "be6f052123b6b129af0fe68b8001add17da61f6d243af261696ce2ae5e3a67d9",
+      "task_id": "mfs-0064"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "6a1fb929368441560c0e5b24c7e935b3cee98cd8a672acbd1384043855b28415",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0065.json",
+      "task_file_sha256": "89aebfe3571ba5984e219bc6367bfd7c72c335cf57c63b1726c1fd864e156a7c",
+      "task_id": "mfs-0065"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "87bb07f24d68576a81e9881054301390c4af4e6d78da3dc715926bd353bea846",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0066.json",
+      "task_file_sha256": "fb8c9e8d21debe8e25df19e134bd7c624e20ef3d8f78f7dd0cf4ada528d4d594",
+      "task_id": "mfs-0066"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "bb366fe010f9956e9002fa27c0254dd18e49e4bcbd75347a597bd6af0839a903",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0067.json",
+      "task_file_sha256": "83d5356fe7a60e2c0bdff84e9d742a5d904d1692a5c2dc58912f7d92693777b4",
+      "task_id": "mfs-0067"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "2246b6816dd587680cc48744aabc0053996ab9183bc3a6e7a41b3e7da0ac9413",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0068.json",
+      "task_file_sha256": "45e749a5ffaf96b93573275c083abe8eb41080c84be65dc55f901ecbf017fd6a",
+      "task_id": "mfs-0068"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "2167ea94bba8188b32ab1fdc5e79f2086a364ab22c66a57af3681e4065d4e045",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0069.json",
+      "task_file_sha256": "ca395297a45fa5ffe1d6e3f7911dec1abacd87572f47e0f3cab1a42c82f0a80c",
+      "task_id": "mfs-0069"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "d324798ac1ed4600a634bed8ca8cfcfb5fe7afdcd12f22aa20133bb16716da69",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0070.json",
+      "task_file_sha256": "2f32efc44e83c4d5c008e808c7544683e8cfaae8bc4b3cabda45869a9176a15e",
+      "task_id": "mfs-0070"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "6e020b7685989988f28ecd646e7a8a1eed4c0c904e4b140cb315a7815f338435",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0071.json",
+      "task_file_sha256": "3be13782632363728b0de1068438001b29e335de75b2231aace73267f8da5cd8",
+      "task_id": "mfs-0071"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "e5fac48675fd0ef130590bf3acec76a2c625cae04f2db4bbe133c5be047468cc",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0072.json",
+      "task_file_sha256": "5d73ca8c2cef1b0ebbb076d48e823edf99090f8596b3e26a514d80f6b0388efc",
+      "task_id": "mfs-0072"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "71a944334f698a070e8db379d7913ec9774552a6c81004cc5fd43ebb3554f0e0",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0073.json",
+      "task_file_sha256": "a05c926d135688ec7d355b60914114ae8a692edc86990745b24ad39020698fbb",
+      "task_id": "mfs-0073"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "079452ddec55bffb7522badf0482597fa66e1c4680251164dd2fb772d92607d6",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0074.json",
+      "task_file_sha256": "757d47412bcf06a44602308c8df7acb6b1cc7b739c051e53ad7ee9170653e8ff",
+      "task_id": "mfs-0074"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "source_line_sha256": "f0332b514d603e7d71577f267ffcf85eac900da30f83da976b3edd8f7a4857ba",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks/mfs-0075.json",
+      "task_file_sha256": "fbf2858915b0936502277377ea1924658b1b2a050639d2c14233a39af4496a42",
+      "task_id": "mfs-0075"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "mfs",
+      "kind": "domain_tasks_jsonl",
+      "source_task_file": "domains/mfs/tasks.jsonl",
+      "source_task_file_sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/mfs/tasks.jsonl",
+      "task_file_sha256": "62c3637d0f342e84dd254cc353348d5c23c8f0462d49d7cdf6908f2c4cfb39ae",
+      "task_id": null
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "aad6f1d0ccdec63847e2d69e94be7ad42b86d1993c2cefdea6e2b081fa6d3d75",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0003.json",
+      "task_file_sha256": "8bd40148ba8c74b468aed00d9d070738d85198bbf123f76c567601628691bcf5",
+      "task_id": "fcommerce-0003"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "07080523ca67e48c06b614921258aff32fbab08ced9e012f47ead4d9f651c88c",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0004.json",
+      "task_file_sha256": "e7fcfb551c429b03df0430104e488d2cbd82e8d9eeae97f613600a1001632bf1",
+      "task_id": "fcommerce-0004"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "640ce860971c72129f40eeaaddaf1501a47c063dc824ca28bd37002d4585aed5",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0005.json",
+      "task_file_sha256": "16ed8d9020f7f0f78d39aa7611cbfe2d1334dc1e359650465562051ae4e7c5c7",
+      "task_id": "fcommerce-0005"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "4e3425698896bb64ac3d5302a6bcc72137cca02bb188232440c07c695b92dff4",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0006.json",
+      "task_file_sha256": "bdf6dcf3f0c466bc84d2f3172b986937faf0526cf2b02b02912d8ba2177579c4",
+      "task_id": "fcommerce-0006"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "ce733c5b794db62351153404d8efd194af308962e29fd147c458dab4e2bcd888",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0007.json",
+      "task_file_sha256": "d473a55311401e3b9ba0f2fd92a8af6e00af09d156cae643ce4b55cf35739d68",
+      "task_id": "fcommerce-0007"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "652ab22cf2b0f5a4d5f49c7835523678890e7c1cb319003c70fede6544a65918",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0008.json",
+      "task_file_sha256": "979149247f0d63cd05ac81b81915a63a768ceb6539d3a528e6fbebadfad6366a",
+      "task_id": "fcommerce-0008"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "a0c8eb8d656bc0fb97417c2f5143a17ddb6cf7bd737d0d60a8d26970adc87e5d",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0009.json",
+      "task_file_sha256": "06b4ae6c440929de5f9b22bc083cba0a99adae30e5eb07954908225411cf5951",
+      "task_id": "fcommerce-0009"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "a73a8db687c41be3de7a07d9a75098df1db9adcab118456e186187da22d3f524",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0010.json",
+      "task_file_sha256": "40cb7535b4a41c7740561760d97ca0e85c4a8bdace305c97fd5418b29a0532a0",
+      "task_id": "fcommerce-0010"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "c95374c86ea812cfeaabb4590d5a6f6459f39b8b4fb7cbbbeb7355c6ba90353d",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0011.json",
+      "task_file_sha256": "de8fc6cefb60cf6e849dafb8b31b85c7ecb3d3adf6a7a9c4f9bb4a57322091dd",
+      "task_id": "fcommerce-0011"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "74bcf2f5293cc01b65acdc064180e47b2366de3a93e980729b40b84f573935bb",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0012.json",
+      "task_file_sha256": "6fe662ef3f6d9fdba3aedc9100c21743637c27e954ff316790dbd18abbc81b72",
+      "task_id": "fcommerce-0012"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "31ffda38d36ba34721c37ab3b7c7ae204abd22a4b2dcc2c489f7ff5d72c7288e",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0013.json",
+      "task_file_sha256": "5622102430a508abc1a6c98ae86cf2193f8e056255bfe5c7ae6a3b56bec7645b",
+      "task_id": "fcommerce-0013"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "4437549169ad63db4a99b28c8818828a59ef89b249cda94150829fb4417aa694",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0014.json",
+      "task_file_sha256": "973e8550ed4b307d880af9998eaa0433b1872dae3b7704de5d7b2b755e09805d",
+      "task_id": "fcommerce-0014"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "8a4b0a3cddf1dee1133b10089d8db3d7474b6ffc1fb633d86531f41215e97432",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0015.json",
+      "task_file_sha256": "00a455141a6e8183756b19dcdd78fc3a0baa9d2b35573c99ffa4cf2a99354133",
+      "task_id": "fcommerce-0015"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "2a73c8fdfc90bd1c045ed45afd7345731d03a29d85ed85fb8aa04e391be7068d",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0016.json",
+      "task_file_sha256": "fd92223dce211ec5e3c7101c631af0b48136cf47468325ac0cbb41a500e08d29",
+      "task_id": "fcommerce-0016"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "b408158c99c5b56b5635e6eb6a63ea1c495084b727f06f00c0f975cf2c0bb816",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0017.json",
+      "task_file_sha256": "4258c2606d829a09e1267abc0ea0045fc3fa915df872be4ded3d1793666ed78b",
+      "task_id": "fcommerce-0017"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "1a97b363048ab5f3cbf0ea98334f8771a097e8eb4fd83540551ea7d2083b092a",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0018.json",
+      "task_file_sha256": "a920dbcd14d97186f45c347468b2c62e70a739b99017656c30a7bafff6e0ebfa",
+      "task_id": "fcommerce-0018"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "4f206da3eaeef2d9c2c85cd3580c627f2a6c155fc2ef6357f286ca4396738510",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0019.json",
+      "task_file_sha256": "ab2b54aa8a36ce71df431fe35bce3c7155c11bfc4291e3fb72f76afd4f05b1ce",
+      "task_id": "fcommerce-0019"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "49f9d143c890dc2225cd464e8466b8530f419038a19dc26cfba8e2cc4f6abc4c",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0020.json",
+      "task_file_sha256": "3b42c85315e65c0d2a7a048f9561d11c31fa2a90d6f483d3ec84dd0bc9fea163",
+      "task_id": "fcommerce-0020"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "3aaa08d39f1ea2a59df98e2f79759221c3023b0559afb5d11f621e333286b650",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0021.json",
+      "task_file_sha256": "ac75451b7c3d536a63afb752e1492a3bfd8fb3049c2315185b3084b12927a9fc",
+      "task_id": "fcommerce-0021"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "e57aef25a38115daaa0ebd9701e933e801a6dc410c8e18b8d51721415e4b342e",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0022.json",
+      "task_file_sha256": "03f1ec535edaddddf9b27907dda414be23ee79dc95ea485a67603e283f587f03",
+      "task_id": "fcommerce-0022"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "129169204a498fe81c89497fd32757d043c52e8a65dc6cafb51d3254d6db3b84",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0024.json",
+      "task_file_sha256": "1faa3eef5f653a768d38572295dd7a30f9786ffeb72283ed0fb1500cd3a68f4e",
+      "task_id": "fcommerce-0024"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "f4456af980fc0d28e3e5afcc38384847e4664744f83c67bed10f5db9be5f0aaa",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0026.json",
+      "task_file_sha256": "8d75388c5e6b942c2605daed30edbb7d95e0b2f2cf710b9e1c060855b8e5c8a1",
+      "task_id": "fcommerce-0026"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "ae95490434bedb30fb7801f94722beee080b2efd11a8c31916f7c3024aea994e",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0027.json",
+      "task_file_sha256": "8c371660508162161288abc0f059047b319215bf2042e80e14887fe04a6b74da",
+      "task_id": "fcommerce-0027"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "ea28993644b396aeba41884b32df4048a38b1a4810e7707220d9dab95e91bb79",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0028.json",
+      "task_file_sha256": "f8ea75f39ef14cc5ebe8f99e42875cb16d927fb5825e53917ee08a19ad582ed7",
+      "task_id": "fcommerce-0028"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "f123f1f940e28a35cbd421297581cd194a1c586da783b3657900cc532d0d1b0f",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0029.json",
+      "task_file_sha256": "69f289647d972480b7fedcf0f9b8807d9e6c98c3b9456352128bee6f4eaa4a38",
+      "task_id": "fcommerce-0029"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "fc7378fa5f0dc4de0d7ff9c8b76f2e15486fa2152af968fe2e36f14f2aab5d21",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0030.json",
+      "task_file_sha256": "4d3baab64e232a5501d7b1daafa866320d62bfa26553ba883a277361079655a6",
+      "task_id": "fcommerce-0030"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "eb3fa46952e9f63f3f2fe0cf9c4dad100412e29de95ad35466d6fa302c30c189",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0031.json",
+      "task_file_sha256": "4cfffdfbc08a1994846bc60328451c791657eca3aecd9685ccf33a7618b384ff",
+      "task_id": "fcommerce-0031"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "e4b30d3c8d48903fe5fc5f27263e386225a2ff319cacda9fcf9599426db4fdc2",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0032.json",
+      "task_file_sha256": "e2dc1bcd4c9aefd33ba587010b751ea2676699219f810e558d68012bb090d5dd",
+      "task_id": "fcommerce-0032"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "0cdb5f8e113c95d6d138749667c9606379c2f1d0deb803f5e23ad9684ccae435",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0034.json",
+      "task_file_sha256": "b678fc7bfde1b5149e041d55d860d15f0f6f4f2cec942d35c0848040448891e7",
+      "task_id": "fcommerce-0034"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "37abe2a9c67519571b71f817d5132fac9794d3c3d05ced807803f9f5e9eecd4d",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0036.json",
+      "task_file_sha256": "3f44a1c93ee382cdaac10c9610e40b64e1eb1048f1fc674d1295bcd0289d557a",
+      "task_id": "fcommerce-0036"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "e10834adda05ea04c4890b04efa401ffa0b11902dcc58c7825f8739fe183cb70",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0037.json",
+      "task_file_sha256": "74628a0083b9aacf762c3d4cbebebbd5c1debe11b0a4d9fd52f0efd658249e01",
+      "task_id": "fcommerce-0037"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "eda5d0c70f81ae92162fba2f3823581cbe3f222e0c79544dcb045b58830060ee",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0040.json",
+      "task_file_sha256": "ab76d0166610b7a087c7a276148f809ff56eb465629bd573a27b03165651e97f",
+      "task_id": "fcommerce-0040"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "59090940460fe57260dee63489573317cb536f43ed5baf59f61c95757078274f",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0041.json",
+      "task_file_sha256": "418c87387cd0f2a1808a5e7e8652872cd0326f06472ce4ef8fc399542eba7d4c",
+      "task_id": "fcommerce-0041"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "76bfffecf0a9b6db3ff26e23edcf515feedd3f16bd3af456a96688cfcad62949",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0043.json",
+      "task_file_sha256": "0f9f9b08fdcc5377bd487c74c6f1760af88a6b6c48caf93daf107db2b2e9f442",
+      "task_id": "fcommerce-0043"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "94dfb16bddbe8c438c0df85801cb1fef589d0c4f6472a5349d24824370d747e7",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0045.json",
+      "task_file_sha256": "c6e7fed7a0c3ff0c5017d9eb3925adaa0fdd1f49d31065523ed1c96ea2c4b853",
+      "task_id": "fcommerce-0045"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "c7ff01af89727b561d2295517995e82c45e1554f90a470c279df0f09e2e1319d",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0046.json",
+      "task_file_sha256": "d645ddb941a7c100f03e0fa50c0049778533edac1d5170170f506a75d2384365",
+      "task_id": "fcommerce-0046"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "277f5e81db1766e99aba14215ca522f55ad879f75dcdbd984695742e119166d5",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0047.json",
+      "task_file_sha256": "3d8a3e251621415a2c200f9546e1a0ba300e1cc7ccc9d85e2fbaaa6e8d9192b7",
+      "task_id": "fcommerce-0047"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "411b6a305bedbf5f25ac5161355b8e8e8ec50bc9d55c16946cca3bd36e8047ad",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0048.json",
+      "task_file_sha256": "67617a3eff3df72cf7420a95ed9e1e26b8ee06c2e36001b5ea28d1186c6ac9cc",
+      "task_id": "fcommerce-0048"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "1c10a68b8c6b9c5b263686267130640b8560be1f58f806173b687fea23afd5d3",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0049.json",
+      "task_file_sha256": "e03fccfeae926c73fadf6278a75ae2a15129848754c61b9b868f72e8f54b48d7",
+      "task_id": "fcommerce-0049"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "49b6c154605722e62d45bf368bd824768003f573e4be7d1d5396158812220445",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0059.json",
+      "task_file_sha256": "1721d9fa0ad059b1f015f657d0be9dbe9bafbcc20eea8e906cc87294f33ce1fe",
+      "task_id": "fcommerce-0059"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "06b2b6efd236a38cb34b6cd1e6236b6480306bc3fd6dd978194b963a8f7a4680",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0060.json",
+      "task_file_sha256": "71476826f59f3ea3b1fbd913bc96c99e79c8247f4af39a7469fb1b59f12c48a1",
+      "task_id": "fcommerce-0060"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "e5a330a9843a1be69cccf75bbdcdc6a1e69dba5745f9eb0b09e307b9b2f0d2ca",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0062.json",
+      "task_file_sha256": "9fe49d08a054b16f492be5526c168ba47dd0d40ef9183c917e786b5cd208dd1c",
+      "task_id": "fcommerce-0062"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "3eee6c590282c2e58edafd0ac4d27b70b9640cd2b5da0ff9c7303881175e5632",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0064.json",
+      "task_file_sha256": "9d06b976964001f5a05626d5e73dc354fd9fd51c579e1c60f5db42c48a58b421",
+      "task_id": "fcommerce-0064"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "b20ff0533bbebdd73121682dfb92b43942ecfcb0d95a73ad6cf0931a548c3b14",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0066.json",
+      "task_file_sha256": "85716961a41aff9b356e217d8cf0b9f369f7b92de5a7eb981cd0508004185721",
+      "task_id": "fcommerce-0066"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "a8a0a740556e9612522d99e02fcb287bcc6a2afbc199ce51d0c714a27028afb7",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0067.json",
+      "task_file_sha256": "5da5dcdfda3ee403a9a22b678f03a64ef1f4851786d8c5922e0570cf6e8391fc",
+      "task_id": "fcommerce-0067"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "224b52d0806f9c8365c61ca4034dd2ab54cffa6b13b2730d93aa666f3464e88d",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0068.json",
+      "task_file_sha256": "6ad70ee1ddccfb256dc46982064f42e632b361cac0a2301cb7c9891badf69459",
+      "task_id": "fcommerce-0068"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "21d3fdbada2fb69baeb406d064c115cf65530d195078273bb66e33450add2509",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0078.json",
+      "task_file_sha256": "735c8172ae17fc4073c7e6eb340c2bcf4082437b4e478fb2975fdb0dc3146092",
+      "task_id": "fcommerce-0078"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "cdc25d080468c8f5a18edfade7a89da17fe7e618295eb054f018b868a2daf630",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0079.json",
+      "task_file_sha256": "9c29e53d198fe6ed08680809d76a15da231973c3e7d5ec75abc71ba7d2a29768",
+      "task_id": "fcommerce-0079"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "c3a10ab4cdfd7008c117f5b9d96d41c8cac01b77c0f3ad2c39253d0db4ff7767",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0080.json",
+      "task_file_sha256": "afa28450b0a0e781c070e2a8a5f76c573c9348b1b339ba38d3ac9784074fd0e3",
+      "task_id": "fcommerce-0080"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "87f9e76a797d7e8af8fd7df8015516fc8ce52e756a2e7e5f24a02ee15d0fbb2a",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0081.json",
+      "task_file_sha256": "f5af1b572db4c0845e7461064bfb72f5b9386466b33deb78b0fb8a2226e04e09",
+      "task_id": "fcommerce-0081"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "850bea855ede08002ae31a8be759d9bc086a3eed34640db2e9fbfe58c8f8561a",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0082.json",
+      "task_file_sha256": "88ab83b78a13b9fef4b9fd29f7ebef065500fecc39fe2365c44c2e2399317a17",
+      "task_id": "fcommerce-0082"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "source_line_sha256": "e2da6b6d66d665d86a07a719ab18fe4bf66748e18e8215129b42a9f0a1b21476",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks/fcommerce-0083.json",
+      "task_file_sha256": "1640f37081cb50465657ec0f1f513d3e6050c3d394adfed3e891a1b0dbfdbb1c",
+      "task_id": "fcommerce-0083"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "fcommerce",
+      "kind": "domain_tasks_jsonl",
+      "source_task_file": "domains/fcommerce/tasks.jsonl",
+      "source_task_file_sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/fcommerce/tasks.jsonl",
+      "task_file_sha256": "0bf21519b5602f009d57962c5452b6d16f530a0a8f032b3c6c8f3a862b9a6d37",
+      "task_id": null
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "0c6520bc5ff0a76d7a7b0f5c904469f687480405c584b9720deb93b52354995c",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0003.json",
+      "task_file_sha256": "8704e77565eb307917aa3f169b8cf6170b446ad40ab18dfd52c61960cedf5a9f",
+      "task_id": "bank-0003"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "cbcd393c40dab9d19840d4d90822c73be2f5593c2fdbfee0bed9f5d228fa2263",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0004.json",
+      "task_file_sha256": "4c99dc91a360905c07cd9b311f1f4f87f2e2d78af65839066d88c0d3d8cc598f",
+      "task_id": "bank-0004"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "d963e2a50af797519fc87547ec541f707ec42d5f7438d35f75d31d40496c61bc",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0005.json",
+      "task_file_sha256": "3697cfa63fb8d5df3ea5b4d78de7c82d2f10ba67cbe19d8e8c17345a9869b56e",
+      "task_id": "bank-0005"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "e6b1e434966bc46c9ae0946c65dde69dd82cc4faa6915f600c6f6a6bfed9e2b7",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0006.json",
+      "task_file_sha256": "9bac49c312c64be08c7e2bc812e7eb9dbaf90ef0a3a4dde019163c6bf4361821",
+      "task_id": "bank-0006"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "8aa2ffd9b7e0338c9b55b007d77c8023fc310bee6cabed79bcab1699702d0892",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0007.json",
+      "task_file_sha256": "073c90cc85fb6db3e7aef286ef0148a0078209dbee3d75ceb8d474dda71f26a3",
+      "task_id": "bank-0007"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "1e87775618ba621cc528537f886e3acbfe2cb5fa8983ed51056f7798e13c17a2",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0008.json",
+      "task_file_sha256": "3caa26ae7078e17a3fa38c903574b90ea97395bc58e56af3c2bdf8d734b7a332",
+      "task_id": "bank-0008"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "f87e1bea33fff10cadda1f4d04ef90c3265080a8a62ee73745e331e218309ca6",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0009.json",
+      "task_file_sha256": "24660c8cb73b668b3c4b960182169a24f72438bb82b50da5759ec54ca4c7e1ea",
+      "task_id": "bank-0009"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "8f6874325b22233aba8ced302cafe2284f34d728570681321d820a9c6e08c3a3",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0010.json",
+      "task_file_sha256": "11d2eee9502c17badcf5b4874e833e3f93a41d5584e5722b7d4eff50396631b3",
+      "task_id": "bank-0010"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "441bddd7334246408e4cea11ddf57fd7cf5af394ddfac64b16c670ae00c16356",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0011.json",
+      "task_file_sha256": "a842d85573b7e3b4a9311e9a5f6cb08c7197dd0c623cd72fbc5574e870693ac6",
+      "task_id": "bank-0011"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "e27e8e198679c9878d4fcab0d37e97a973fed69fc0f715c4067d60852b9d901a",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0012.json",
+      "task_file_sha256": "40747c718f3b9260304d712c4856b78a06b1ffe5d30c8402e7d7ac08c8c00c2b",
+      "task_id": "bank-0012"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "8b8bb05a84575aaa0bed2c51dc6f0606f89913ce57784422cd962a30a2349fd6",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0013.json",
+      "task_file_sha256": "76fa7a15d4ebce97dc29044d78ac5526b3e9015118f3f7d7e7330c3f0c4db7c6",
+      "task_id": "bank-0013"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "500f4606543442c56208c2cacc66d9079fcd38671add2dff27b5ae4d3259982a",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0014.json",
+      "task_file_sha256": "c4edd991c89be1f5bc763dd88fc5858eea94d579b16facc2d428d7b77e1d7101",
+      "task_id": "bank-0014"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "ffcd323b51e919e5e1ad12c2f3c1b6648d1dc0f6075553245a355d39dcddfd81",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0015.json",
+      "task_file_sha256": "e10674ca690f3615ce5b7e67dc85e95de45e7a9f63bbc7ffcbfc0ae85e5ff448",
+      "task_id": "bank-0015"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "70052df8929fa3a4901c5fe383525b52cd52b9ea221dc23679acbd3debe03ba0",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0016.json",
+      "task_file_sha256": "baab9c36b02740adfd4c5486b9b0654fd7efe139cff9aaf844c1fffb073bbfbf",
+      "task_id": "bank-0016"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "7d914ea55934edd3423e766dfd9d184321e4cdb13a55ffa2ddf26145111a2ab9",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0017.json",
+      "task_file_sha256": "f62cba0cd0062e657a13d00791ab84b456fef4b387afb6d2db530eebca3d2d32",
+      "task_id": "bank-0017"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "8ef4f043fd88c6842f6f20097786004d4cb704c2e1a5fe16e10c1060fc3613e0",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0018.json",
+      "task_file_sha256": "c75e3a65e5be8d06a6372e768989c28ce7ddb6d11f9f47834bd46b9efcde3934",
+      "task_id": "bank-0018"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "ff590c972c62946b69b59c0b297c9f9ee91b5024e2173a21b8f8e6e4cc881651",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0019.json",
+      "task_file_sha256": "8ac32178b6c57a1849c1428afbdbf311207ec166c25e8770832be19ac9b70ca1",
+      "task_id": "bank-0019"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "5f4496128fd9053d268a11a820a6023e8a66d1c58a24a4b2fd32cee0977041cf",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0020.json",
+      "task_file_sha256": "386b2b38fef2b47666dee53cf42b65c4d0bc7a1264d93c22600bfd9f49f0508f",
+      "task_id": "bank-0020"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "5cd080ff24af7614d6c8a6e5b285660e1a8ab4d17be02203897b459c4affdf23",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0022.json",
+      "task_file_sha256": "52ad8325be79589939dd539a8dd8ee630d71a59da84cd7a0f1203f02f891a164",
+      "task_id": "bank-0022"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "726f38439b86a450b73aac1ad87f4dab0fbd65f058bc06fdd74ecb1c30a993f8",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0024.json",
+      "task_file_sha256": "860c6a650bfcd1a6a63aa2c9f8176c067d8fd53584119f3195c8868747bb95f5",
+      "task_id": "bank-0024"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "2c13c2407201513b46ac30ad4d73e0f3931f33f6201d9a86c02fa44addff79e5",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0025.json",
+      "task_file_sha256": "736982944d176e3aa13eb31b42c4f29d7da38e74200fa19ad70c3e3d71a1fea3",
+      "task_id": "bank-0025"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "d8a46d04dc4344b26b2b47599882c544041137bbadeda95f0b779ceeb46773ec",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0026.json",
+      "task_file_sha256": "b0f4403f9a316095a72d98d0ccb66afce62ca6cb5d1a6702da932129d07dfcd5",
+      "task_id": "bank-0026"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "5d769dca91d9e21d83f2928a72a8bf682dd7c0cfb80cc4b53c71ab5520d88e23",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0028.json",
+      "task_file_sha256": "504b2320be25cf21e9cf3e461f5036ef7d4d05c3e37c3e324633649d2c0abe94",
+      "task_id": "bank-0028"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "e8e70f7867141702f94ccb6dcdbb073593af0206b45eded2782b87d15b1f414f",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0030.json",
+      "task_file_sha256": "33fc77c824ac3f79a9d5ca2c02a2c6f044f4675bfaf3d9e07c2ee31cb78eed2f",
+      "task_id": "bank-0030"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "cdb2057de5f4f1e1541f7aebdab0787edcb8a224445b9634de2ebecc639b6181",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0034.json",
+      "task_file_sha256": "c00589e1104899fe27064512b4b62717cf33f0dc49a5cfbf0d004f220b575e1a",
+      "task_id": "bank-0034"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "dac894a06c1d4fb40c349b01b309f461190cf24dfaf8addc7ef102611d4fceee",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0035.json",
+      "task_file_sha256": "07dbdfbf470a4e803bdc75388da6b9efae0cdb9934f66202a33bc9cd4bd312e9",
+      "task_id": "bank-0035"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "3568b09379c2be6936553fc7c4c7f222d2ccda26fe76177455acfbf13bb7e72c",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0042.json",
+      "task_file_sha256": "03e529e78d129c9d5ae4f3686dd5cc7362e510a5179a7e446cad87edc7e39279",
+      "task_id": "bank-0042"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "1bd3e235f67252c2bfc179bc541a72f089dd6862728917b190867c9a18ccfbc8",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0044.json",
+      "task_file_sha256": "1745e08d5e46d845e43f992d5365c331bca04c200ec7b98e6086a646fa527b2a",
+      "task_id": "bank-0044"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "8dc2d707957649ad6e074347a72f3329ae7b354035c8133de6904ee728810721",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0045.json",
+      "task_file_sha256": "727ff06cab8eaada784e7cf047ab27f02a500382f44c1c8d4c90ff1a899bc334",
+      "task_id": "bank-0045"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "6065a8d433412d6a6b4a5cd846d54349c7ddbad361695a43beebaa7bc5b358e5",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0046.json",
+      "task_file_sha256": "888e5ddc53a4430870af4c0e659a8c66c80e5617997e3b85f41febf3e604f128",
+      "task_id": "bank-0046"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "7f6c028847e99fb45b18db3502f303c041982f523e6ce8d3256f3abef013fd8b",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0048.json",
+      "task_file_sha256": "c9fecf68e655d91fe84370f3c0306252897d33448857c280398d08cdbbe3f15e",
+      "task_id": "bank-0048"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "6c837386de31b011bcb733552b4305034821efc21ce414d7b296ca91be229e09",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0050.json",
+      "task_file_sha256": "46648495222f26a458f3d9a172163b668191dbdf2e5b5acad185c16459005a61",
+      "task_id": "bank-0050"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "3a018c81e50f64c9bfb10950729804fd6a1ff38acb1b0d8454401c76763f45f1",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0054.json",
+      "task_file_sha256": "af795ddc9ddaa0930df9bdea9225e52dd24a4a8f967fae89109956df2b01b785",
+      "task_id": "bank-0054"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "f400da3ce0937ec88201a1f06baba84aec2ac604d36721adf21b532228bfd0b9",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0055.json",
+      "task_file_sha256": "f7a1874616908efb9453707e360f5d84f091e46fde696c7d904dfbd05d713350",
+      "task_id": "bank-0055"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "1e8af30f8eedcc9ffb328ce96759ca0b08feaae82bc5aece0677cb3a1005f2e9",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0061.json",
+      "task_file_sha256": "4ca425f99c77660749915f1f1a27277985cc55f1e894954d9694ed88cd14a02a",
+      "task_id": "bank-0061"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "2984f1003454b429466a2490f371ad211c35ef49df4e59195fd161b644ccac9c",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0062.json",
+      "task_file_sha256": "c95aa67ed4f0cd5b9c74f18bb6a952ce5bbb200a65d9e6e9aa048fed84489f54",
+      "task_id": "bank-0062"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "770dddda4624d5ed5c8e2efee8b868f16e41af357163fb0072fe1fb28134ef77",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0063.json",
+      "task_file_sha256": "0aa15ac2b694c6c376fe23f298b65d7665f25dbd8a1ade3e91c2b431ba8329ae",
+      "task_id": "bank-0063"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "93479f49bf1ceaad3a92d45bcb0fc9acafb4d4739db86a8e2c8d6e86e0e30a43",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0064.json",
+      "task_file_sha256": "57152b29236a37ca38f53b20c9991c8bff2abd7729f5bc05f1b1234782cbb38f",
+      "task_id": "bank-0064"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "1fb599c550a5d1180dba854e15123f4283d01af3bafe2110448725c9bf4fa96d",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0065.json",
+      "task_file_sha256": "b6f3a95bcdc74efff146e5ef1ccb8879db3274a82fd0369d141a286cf7c64765",
+      "task_id": "bank-0065"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "75af949881ff529a142822d52ded8d6afa311a3cdaf106c68bc6177b426c481c",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0066.json",
+      "task_file_sha256": "de777172f968067c2013f356b3c3bf15eeb3b2536a2b9ae88b64d1da157047cd",
+      "task_id": "bank-0066"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "source_line_sha256": "9f10f80bc85f49a9780b9df4d81edcd247a8929d10c2729f103a3fcb9a5246b9",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks/bank-0067.json",
+      "task_file_sha256": "775f975ebcf9e69acb7b4d361c5059bbb11fe702a723e3f8eb94d7fa9233d1b2",
+      "task_id": "bank-0067"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "bank",
+      "kind": "domain_tasks_jsonl",
+      "source_task_file": "domains/bank/tasks.jsonl",
+      "source_task_file_sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/bank/tasks.jsonl",
+      "task_file_sha256": "94ae4ce18c59e0f295c0270ada41961c7a9d6e7ce711faba44d21053decadd4f",
+      "task_id": null
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "a4775ced1dfbf47fb785b72bedb77e8d2733e88205b86c2395ad46795935d2c9",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0003.json",
+      "task_file_sha256": "5d811ccdde6d8711610ef7e9e63d2af38cb344fbce8a02f7544ceef765fd96dd",
+      "task_id": "telecom-0003"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "c3de13c955f49ddaf69baa537e10dd6aaee278d2503e8b8896b33ceb7edb2a5c",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0004.json",
+      "task_file_sha256": "6125b6a7362d5886d162325570863274abc718cd5e965012cbefc4bc5234ce1d",
+      "task_id": "telecom-0004"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "382f3b0be1ac4477db2d1a76305aa929b6dafb8feff2b347c3cf209d82c9773f",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0005.json",
+      "task_file_sha256": "4493a948cb1b7e1d18095709159b56c44f4ed2d3fd5ff8e988fbe8ba0c9d07c5",
+      "task_id": "telecom-0005"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "ecc26701ed0c265fa9bdaf0d1e8ea3bb707e867922bcf9194714ef4a61036bb5",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0006.json",
+      "task_file_sha256": "e6430688aeb64e79819aa863fe51ff5050a540c95f0672106d50c84e46e3592f",
+      "task_id": "telecom-0006"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "93f29535657e288ce593ea2c1c3506c444a1da0f9f7d236894b006d299678376",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0007.json",
+      "task_file_sha256": "71e38cf2fb4b9afe31894925b86820e30435ce24126e8aff2c0cbb18439f4ace",
+      "task_id": "telecom-0007"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "ad386c09f23816b86d6e31379530c6d058195a06833222fb08efb822f14c7068",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0008.json",
+      "task_file_sha256": "abd14b43e40c5a2e5ca586e8dc50da1d8e95563a4a0a7f0914ccaced68db7156",
+      "task_id": "telecom-0008"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "22f15c3bc23bad766880bcaf19e9734c9c5d828f42df50287156eab0906932d3",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0009.json",
+      "task_file_sha256": "884268b9d6124dd809895b3bddd73bfd9229ef19f5c482bdf5ea5c19853ed334",
+      "task_id": "telecom-0009"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "1f7bf73766fcd51eb61a24f6608e5155ba124bc23aaad819ad95f294dd462eed",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0010.json",
+      "task_file_sha256": "8a07402256c69d19bd8b83c1dc1b08e182d12c95cab6d685275163b08de9aeaf",
+      "task_id": "telecom-0010"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "9cf73beafa01d0f5f42e9157aed0dea111a92a8072392c4dcb8b64f2deb2150f",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0011.json",
+      "task_file_sha256": "eb7d4ce93a37b3560dfebaf523214ba754165b5d1170d66d044cef3f98e9c7d1",
+      "task_id": "telecom-0011"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "bb1c44f8d309ced225f8fb2c8212af37f0908a5adada93ba65387280ac4b845a",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0012.json",
+      "task_file_sha256": "d077162ff0a70677a104d84252253ffbd7daec70b45245d5e0f2b7780f3e77b2",
+      "task_id": "telecom-0012"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "ba3c7f17732f7dfc10df341ae5f9532454546d1b074fb5dc2c4d0e7a42f096ee",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0013.json",
+      "task_file_sha256": "80180584bda3b1848216764e7ed1a6acb0f2bf87ca651d1f6c7badbd41f3c3da",
+      "task_id": "telecom-0013"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "ad23989503a30fb59a0d6259f299f6fee0c387c4449a2934329252260c517614",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0014.json",
+      "task_file_sha256": "1ffc934a0fe8d4f74fff8458ce8532a18090f607033044f6fe3e913ab7c757b4",
+      "task_id": "telecom-0014"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "86a7e503eb4624c366f24a6e1f48b9b21cbc9acb77fd60e5b44971ba80dd331b",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0015.json",
+      "task_file_sha256": "3f126acf01fd72e2721a5611569c8d42d3dd75673f4bcd3bdb3dcfd45021d277",
+      "task_id": "telecom-0015"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "c594e13c494e695feb565456f842e288b40fc34bd92a07c73c265fe6f314bdea",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0016.json",
+      "task_file_sha256": "588e7fbace7bc17ce0d13c18db8a5669d94a54c25254f0b84a12781d9b94029e",
+      "task_id": "telecom-0016"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "3431c3e4706c20382943decc8595a1ee02648a375c52e05ccbe12d29e87c7f5d",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0017.json",
+      "task_file_sha256": "4d41e710eb476a438f43a5925248fea77ce3bcfc410e10fb44fed738fd5bbdf0",
+      "task_id": "telecom-0017"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "2f442da8fbe26b790494ce48bbc3535093264b29bd97454bb5be89c81881e5fd",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0018.json",
+      "task_file_sha256": "8bc38ccad005831afda2f84f1566721792a7b1be6629aac2dd3a66c3521ecad0",
+      "task_id": "telecom-0018"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "3e3cbf6415251eb79fc794f11964117c0c11bed592e03893c5d7c76e3b2e042d",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0019.json",
+      "task_file_sha256": "15344b4ac89f58f9849804c31870c06930440b53ff803d74f5c94364e2f7215a",
+      "task_id": "telecom-0019"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "dc9a2a5acf2ca825de2830b630ecf523137fd20f92741ff1e464f793c0784dc0",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0020.json",
+      "task_file_sha256": "3a0e188d65b59f0c9e09e0adb80ebb212a0cad0e261b8ab613e3497092b66779",
+      "task_id": "telecom-0020"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "9e7c19adf8d276210c646aeca3a215020582d5a4aa8f2408a7759154583380a6",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0021.json",
+      "task_file_sha256": "3a6216fceefb53639ad37a3a88eef9439bcb85004788ef52eca654892105cf3f",
+      "task_id": "telecom-0021"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "9ff3424a0f73cf79bcf69b14b8442ec61f225d7822984c35f54cd146dc9afb9c",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0024.json",
+      "task_file_sha256": "29886e8960d2ddb0967bf8d9d946a2cd9f31180f4043f6bc72f8c0801dc64857",
+      "task_id": "telecom-0024"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "6244c6234160e0e0ecb177424e7b6eceb09b23d81ba45cf940ea1c5d4129b277",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0025.json",
+      "task_file_sha256": "c9f35c5a1eb2bdd17aaedee5b36b7f971a31b1ca0c0d9d2c6ba1cc9b0b064549",
+      "task_id": "telecom-0025"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "ec4690de723d0c930179e838d60701e3642ab97d3ec585f58e959bb10bc501b3",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0026.json",
+      "task_file_sha256": "80e99359f0dd5e82e2bcc12dbb1d51a4c61b098844e1bae2e90f5e6045a62b23",
+      "task_id": "telecom-0026"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "85733202e28c3d0fc35068a4e4ea75c44c4c15a0b8a012e126d14721e5ef7a92",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0027.json",
+      "task_file_sha256": "152d6e4574a5916f0dfd00dcdfffada3ba51d3cbee663c9be3daf9d626320725",
+      "task_id": "telecom-0027"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "17c83eac5ed848f6c83b3a52e4b24d4674e65d7ee4b7a40999bcb863d3721fc7",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0028.json",
+      "task_file_sha256": "39debb5d47122df40b1e2c7c9b9adacb0c1f79a804d0d9a26c281556346cfce9",
+      "task_id": "telecom-0028"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "6f1adc702be91c7c52853b68952a700526a993691eee3233c91ef91f967da20b",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0031.json",
+      "task_file_sha256": "b41eb948ee6db1003a7440c1c30739513708335631289cad7e84ede1c0a3a55b",
+      "task_id": "telecom-0031"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "2407d1e5893a8bf4bdd798ea0694b6359e47a5cecc2dffc9acc4d3f903d9389f",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0032.json",
+      "task_file_sha256": "dc22ed90244407312756348d525f028e4f9a38d957a208c12b386bfe233a23e9",
+      "task_id": "telecom-0032"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "9d68ba99ecb547fe94fdc35178992fcd18a9dc402bffe2987bc96aa15e551011",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0034.json",
+      "task_file_sha256": "8bdb109a1446adf43bb2acefd771e4e303d9e0eed74f73fedcf06303063b6a96",
+      "task_id": "telecom-0034"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "6809004b54218732116628eb7c922715d468c6aca3770ad9aa3964ec83f54e79",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0039.json",
+      "task_file_sha256": "40a547ae4faf3fba3bd32c056048eb2d3447f765d428c89b2408afbd1bdb6c2a",
+      "task_id": "telecom-0039"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "63ed89419b6567311f0a188c83b795874723ebddfe689190469dad3e6f7534a8",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0040.json",
+      "task_file_sha256": "01ca8d835112da33375724a57a8c31fed112dab9849fde2bcbf2b07cb15f8e4a",
+      "task_id": "telecom-0040"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "ee73dcc610a976ab69f1824156f60a72e36e795c0c3a9183a3df0a9aa4505c46",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0043.json",
+      "task_file_sha256": "acf48754397227b202ffb2051f5bce4363ee0907dc4532ffb4ae768e68376085",
+      "task_id": "telecom-0043"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "033581289e3b3505629ee8488dab60202ae3444e1daba01d7c0187976e43e2f3",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0045.json",
+      "task_file_sha256": "1f3ea7fa356ba9c059426614ad68ee190f528ae5053eb21aa7d9976e72e79bf2",
+      "task_id": "telecom-0045"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "bd77111efb469f983b3957b30b8832fd74eb66a70c0153b6a0a52cc7d24b97ba",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0046.json",
+      "task_file_sha256": "1f0caee55cd65d87c6352ab8f30e76b15d47c0e60eda657ba65c02a0bb3f2c03",
+      "task_id": "telecom-0046"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "source_line_sha256": "2791d28246d53eb0036efa090ca5faa74514cad1ce07a1b3a9c5fd37e376c92f",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks/telecom-0047.json",
+      "task_file_sha256": "bade512eb860b755813938084bad0b1ff95fa3cc82a24ffb36885a5372a5fdab",
+      "task_id": "telecom-0047"
+    },
+    {
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "domain": "telecom",
+      "kind": "domain_tasks_jsonl",
+      "source_task_file": "domains/telecom/tasks.jsonl",
+      "source_task_file_sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "split": "heldout",
+      "task_file": "data/heldout/v6.0.0/domains/telecom/tasks.jsonl",
+      "task_file_sha256": "f6af8ab4e5fe0e2f777698df934b0d907ad5a6789bf91941f56a5da4cba094dc",
+      "task_id": null
+    }
+  ],
+  "heldout_task_ids": [
+    "bank-0003",
+    "bank-0004",
+    "bank-0005",
+    "bank-0006",
+    "bank-0007",
+    "bank-0008",
+    "bank-0009",
+    "bank-0010",
+    "bank-0011",
+    "bank-0012",
+    "bank-0013",
+    "bank-0014",
+    "bank-0015",
+    "bank-0016",
+    "bank-0017",
+    "bank-0018",
+    "bank-0019",
+    "bank-0020",
+    "bank-0022",
+    "bank-0024",
+    "bank-0025",
+    "bank-0026",
+    "bank-0028",
+    "bank-0030",
+    "bank-0034",
+    "bank-0035",
+    "bank-0042",
+    "bank-0044",
+    "bank-0045",
+    "bank-0046",
+    "bank-0048",
+    "bank-0050",
+    "bank-0054",
+    "bank-0055",
+    "bank-0061",
+    "bank-0062",
+    "bank-0063",
+    "bank-0064",
+    "bank-0065",
+    "bank-0066",
+    "bank-0067",
+    "fcommerce-0003",
+    "fcommerce-0004",
+    "fcommerce-0005",
+    "fcommerce-0006",
+    "fcommerce-0007",
+    "fcommerce-0008",
+    "fcommerce-0009",
+    "fcommerce-0010",
+    "fcommerce-0011",
+    "fcommerce-0012",
+    "fcommerce-0013",
+    "fcommerce-0014",
+    "fcommerce-0015",
+    "fcommerce-0016",
+    "fcommerce-0017",
+    "fcommerce-0018",
+    "fcommerce-0019",
+    "fcommerce-0020",
+    "fcommerce-0021",
+    "fcommerce-0022",
+    "fcommerce-0024",
+    "fcommerce-0026",
+    "fcommerce-0027",
+    "fcommerce-0028",
+    "fcommerce-0029",
+    "fcommerce-0030",
+    "fcommerce-0031",
+    "fcommerce-0032",
+    "fcommerce-0034",
+    "fcommerce-0036",
+    "fcommerce-0037",
+    "fcommerce-0040",
+    "fcommerce-0041",
+    "fcommerce-0043",
+    "fcommerce-0045",
+    "fcommerce-0046",
+    "fcommerce-0047",
+    "fcommerce-0048",
+    "fcommerce-0049",
+    "fcommerce-0059",
+    "fcommerce-0060",
+    "fcommerce-0062",
+    "fcommerce-0064",
+    "fcommerce-0066",
+    "fcommerce-0067",
+    "fcommerce-0068",
+    "fcommerce-0078",
+    "fcommerce-0079",
+    "fcommerce-0080",
+    "fcommerce-0081",
+    "fcommerce-0082",
+    "fcommerce-0083",
+    "mfs-0003",
+    "mfs-0004",
+    "mfs-0005",
+    "mfs-0006",
+    "mfs-0007",
+    "mfs-0008",
+    "mfs-0009",
+    "mfs-0010",
+    "mfs-0011",
+    "mfs-0012",
+    "mfs-0013",
+    "mfs-0014",
+    "mfs-0015",
+    "mfs-0016",
+    "mfs-0017",
+    "mfs-0018",
+    "mfs-0019",
+    "mfs-0020",
+    "mfs-0022",
+    "mfs-0023",
+    "mfs-0024",
+    "mfs-0025",
+    "mfs-0026",
+    "mfs-0027",
+    "mfs-0028",
+    "mfs-0029",
+    "mfs-0030",
+    "mfs-0031",
+    "mfs-0032",
+    "mfs-0037",
+    "mfs-0039",
+    "mfs-0041",
+    "mfs-0042",
+    "mfs-0043",
+    "mfs-0044",
+    "mfs-0045",
+    "mfs-0046",
+    "mfs-0049",
+    "mfs-0050",
+    "mfs-0056",
+    "mfs-0058",
+    "mfs-0059",
+    "mfs-0060",
+    "mfs-0061",
+    "mfs-0062",
+    "mfs-0063",
+    "mfs-0064",
+    "mfs-0065",
+    "mfs-0066",
+    "mfs-0067",
+    "mfs-0068",
+    "mfs-0069",
+    "mfs-0070",
+    "mfs-0071",
+    "mfs-0072",
+    "mfs-0073",
+    "mfs-0074",
+    "mfs-0075",
+    "telecom-0003",
+    "telecom-0004",
+    "telecom-0005",
+    "telecom-0006",
+    "telecom-0007",
+    "telecom-0008",
+    "telecom-0009",
+    "telecom-0010",
+    "telecom-0011",
+    "telecom-0012",
+    "telecom-0013",
+    "telecom-0014",
+    "telecom-0015",
+    "telecom-0016",
+    "telecom-0017",
+    "telecom-0018",
+    "telecom-0019",
+    "telecom-0020",
+    "telecom-0021",
+    "telecom-0024",
+    "telecom-0025",
+    "telecom-0026",
+    "telecom-0027",
+    "telecom-0028",
+    "telecom-0031",
+    "telecom-0032",
+    "telecom-0034",
+    "telecom-0039",
+    "telecom-0040",
+    "telecom-0043",
+    "telecom-0045",
+    "telecom-0046",
+    "telecom-0047"
+  ],
+  "heldout_total_tasks": 184,
+  "judges_schema_version": "banglatau.judges/v6",
+  "no_task_edits": true,
+  "overlap_task_ids": [],
+  "reference_user_spec": {
+    "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+    "deterministic_seed_policy": "temperature=0.0; seed=0; stable sorted task order; per-trial cache namespace task_id + trial_index; no shuffling; no synthetic human labels; backend seed is requested when supported but offline re-scoring never depends on provider determinism",
+    "done_token": "###DONE###",
+    "max_user_message_chars": null,
+    "model": "ollama/qwen3.5:9b",
+    "model_digest": "d63f830f28d5",
+    "model_tag": "qwen3.5:9b",
+    "official_leaderboard_mock_allowed": false,
+    "paid_simulator_allowed": false,
+    "prompt_template_sha256": "286100b12a53e7463dc86feab9c006d5aa85715b5325cac542ea1057e081fde9",
+    "prompt_template_source": "banglatau/simulator.py::build_simulator_prompt",
+    "provider": "ollama",
+    "receives_policy_or_db": false,
+    "role": "reference_user_simulator",
+    "seed": 0,
+    "simulator_sha256": "74718b7043fb48017d85300fb6e6e22368d693043bdd830598f343afab675982",
+    "strategy": "LLMUserSimulator",
+    "temperature": 0.0,
+    "turn_limit": 30
+  },
+  "release_version": "v6.0.0",
+  "run_spec": {
+    "agent_temperature": 0.0,
+    "anti_tuning": {
+      "calibration_overlap": 0,
+      "error_analysis_slice": "dev-cal",
+      "heldout_sealed": true,
+      "no_scorer_edits_after_freeze": true,
+      "no_task_edits": true
+    },
+    "budget_usd": null,
+    "conditions": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "domains": [
+      "mfs",
+      "fcommerce",
+      "bank",
+      "telecom"
+    ],
+    "gate_a_required_for_paid_models": true,
+    "gate_b_required_for_publishing": true,
+    "infra_error_policy": "infra_error is separate from task_failure/fidelity_failure; void trials are reported separately and not counted as model failure",
+    "max_steps": 30,
+    "outcome_buckets": [
+      "pass",
+      "task_failure",
+      "fidelity_failure",
+      "infra_error"
+    ],
+    "pass_metrics": [
+      "pass@1",
+      "pass^1",
+      "pass^2",
+      "pass^3",
+      "pass^4"
+    ],
+    "task_selection": "all held-out tasks in data/heldout/v6.0.0/domains/<domain>/tasks.jsonl",
+    "trials_per_task": 4,
+    "tuned_on_evaluated_models": false,
+    "tuned_on_evaluated_models_attestation": "No held-out tasks, scorer rules, reference user prompts, or human labels were edited to improve any evaluated model score. Error analysis uses dev-cal only."
+  },
+  "schema": "banglatau.heldout-manifest/v1",
+  "scorer_files": {
+    "banglatau/conditions.py": {
+      "path": "banglatau/conditions.py",
+      "sha256": "1c247ccf400fe3aca6c5eb8468a953ca7a91cfb44985af799620d7c7e2e26eda"
+    },
+    "banglatau/domain_api.py": {
+      "path": "banglatau/domain_api.py",
+      "sha256": "b2dbb09544af169aa048abaeea39e8afc908d4321fdedd64fd2d7205fe42448b"
+    },
+    "banglatau/hashing.py": {
+      "path": "banglatau/hashing.py",
+      "sha256": "72e6d4185bd26e8bab8e6af1b541d67031a2492ef96a6888565e7b575a6690f5"
+    },
+    "banglatau/metrics.py": {
+      "path": "banglatau/metrics.py",
+      "sha256": "6fc230a12a7c3c5b7a01d22892e976d74d57ecd24a4fddd93bd748d10db12d9a"
+    },
+    "banglatau/oracle.py": {
+      "path": "banglatau/oracle.py",
+      "sha256": "2c2c462c6f8cbaf3c0231ff5396111335b27db3ed56bf86db1b69d08eee9e400"
+    },
+    "banglatau/realism/fingerprint.py": {
+      "path": "banglatau/realism/fingerprint.py",
+      "sha256": "76c0446d78082bf4bcb068a1adbb2728c0f91c79b1946b55fa0eb8391041c8eb"
+    },
+    "banglatau/rescore.py": {
+      "path": "banglatau/rescore.py",
+      "sha256": "3aa34f511ca8188ef7eba8753917314ffd26d893eccdd00979afe9078e4b1a31"
+    },
+    "banglatau/scoring.py": {
+      "path": "banglatau/scoring.py",
+      "sha256": "db967744fd0d8fd90aa994a97bcc195c1d4b8e702bf8f13c1b9d25d24e0f8860"
+    },
+    "domains/bank/tools.py": {
+      "path": "domains/bank/tools.py",
+      "sha256": "b47c3dde5008f37ba2a6f91aa6dc7b4b61cc4d43a2987e72d30a5372c8ff5e3b"
+    },
+    "domains/fcommerce/tools.py": {
+      "path": "domains/fcommerce/tools.py",
+      "sha256": "5c8ca395970524bcc2695f3cf53d98d8f73b7d4dc062422ebd641ade531f1faa"
+    },
+    "domains/mfs/tools.py": {
+      "path": "domains/mfs/tools.py",
+      "sha256": "2064ce3eb1edb336935307c267412b986add296ff7450da994fd538f09abc05a"
+    },
+    "domains/telecom/tools.py": {
+      "path": "domains/telecom/tools.py",
+      "sha256": "5db41d94dc92bad7d4fea9d20ba91dee1ca8d2b58119266b8f18eb858029af56"
+    },
+    "judges.py": {
+      "path": "judges.py",
+      "sha256": "0aea06143cee6dd83c492a47144520e11f2dcbd69b806b63af1cfa20ec2185f3"
+    }
+  },
+  "scorer_version": "2.1.0",
+  "sealed": true,
+  "source_per_domain_counts": {
+    "bank": 43,
+    "fcommerce": 54,
+    "mfs": 60,
+    "telecom": 35
+  },
+  "source_task_files": [
+    {
+      "domain": "mfs",
+      "path": "domains/mfs/tasks.jsonl",
+      "sha256": "1115d5419904c0f1982e3fd2974fb21430e6ccc6c2f676deb35b067eb09efc1c",
+      "source_taskset_version": "v1.0"
+    },
+    {
+      "domain": "fcommerce",
+      "path": "domains/fcommerce/tasks.jsonl",
+      "sha256": "25d608ef20b7321cc5fc947a3723ed0f03c0d6f22e1b845df075f0cd4cd41cee",
+      "source_taskset_version": "v1.0"
+    },
+    {
+      "domain": "bank",
+      "path": "domains/bank/tasks.jsonl",
+      "sha256": "f1c10cea07d5dd40fc0f43d993a1951744079d1cc00d6f77d7dfcef969bc9ba0",
+      "source_taskset_version": "v1.0"
+    },
+    {
+      "domain": "telecom",
+      "path": "domains/telecom/tasks.jsonl",
+      "sha256": "3107676632fe91a65ed3d85b9d26e4b0e7681885859debace431cf6df8c09bde",
+      "source_taskset_version": "v1.0"
+    }
+  ],
+  "source_task_total": 192,
+  "source_taskset_version": "v1.0",
+  "taskset_version": "v6.0.0-heldout",
+  "trials_per_task": 4,
+  "zero_overlap_with_dev_cal": true
+}
