@@ -1,0 +1,129 @@
+{
+  "version": "v17.0-causal",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "17.0.0",
+  "conditions": [
+    "C20"
+  ],
+  "total_tasks": 100,
+  "per_domain_counts": {
+    "mfs": 20,
+    "fcommerce": 20,
+    "bank": 20,
+    "telecom": 20,
+    "civic_gov": 20
+  },
+  "per_domain_splits": {
+    "mfs": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "fcommerce": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "bank": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "telecom": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "civic_gov": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "domains_root": "eval/v17.0-causal/domains",
+  "enforce_split_balance": false,
+  "files": {
+    "eval/v17.0-causal/domains/mfs/tasks.jsonl": "sha256:bff496d7afe48ab61c2a159757b6a3d848c5822afb241cba582429adaab3bbef",
+    "eval/v17.0-causal/domains/fcommerce/tasks.jsonl": "sha256:71ed7e6953a5a3d1410eefe17d9290fb403325154101821af3f05e52531979ff",
+    "eval/v17.0-causal/domains/bank/tasks.jsonl": "sha256:24c9551ea0592793b96edc20891d3e9df639de6397311476a36ce37a4b3c9f31",
+    "eval/v17.0-causal/domains/telecom/tasks.jsonl": "sha256:3288f494251babb05339d0a484fd71498d0bc21928fd0acc0e55106a627cf851",
+    "eval/v17.0-causal/domains/civic_gov/tasks.jsonl": "sha256:eadcd0b22bc814c9ee72ed2de3c70fdb76b066dbaee7d905165a5fbdc40aff5c"
+  }
+}

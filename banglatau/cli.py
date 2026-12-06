@@ -502,6 +502,16 @@ def _hf_card(total: int) -> str:
 # ---------------------------------------------------------------------------
 
 
+def cmd_diagnose(args: argparse.Namespace) -> int:
+    from banglatau.verify.causal import diagnose_run_file
+
+    report = diagnose_run_file(args.run)
+    if args.out:
+        Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _print_json(report)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="banglatau",
@@ -674,6 +684,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_av.add_argument("bundle", help="path to bundle.tar.gz")
     p_av.add_argument("--reproduced", action="store_true")
     p_av.set_defaults(func=cmd_attest_verify)
+
+    p_diag = sub.add_parser("diagnose", help="run causal attribution & invariant check on a run artifact")
+    p_diag.add_argument("--run", required=True, help="path to run artifact JSON")
+    p_diag.add_argument("--out", default=None, help="optional output JSON path")
+    p_diag.set_defaults(func=cmd_diagnose)
 
     return parser
 

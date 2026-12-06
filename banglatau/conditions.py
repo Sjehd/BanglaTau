@@ -77,6 +77,7 @@ class Condition:
             "C17": "C17 · Continual 30-day stream & policy drift",
             "C18": "C18 · Meta-agent tool synthesis & red-team",
             "C19": "C19 · MCP + A2A peer interop & zero-trust",
+            "C20": "C20 · Trajectory invariants & causal attribution",
         }[self.id]
 
     @property
@@ -102,6 +103,7 @@ class Condition:
             "C17": "C17 · ৩০-দিনের কন্টিনিউয়াল স্ট্রিম ও পলিসি ড্রিফট",
             "C18": "C18 · মেটা-এজেন্ট টুল সিন্থেসিস ও রেড-টিম",
             "C19": "C19 · MCP + A2A পিয়ার ইন্টারঅপ ও জিরো-ট্রাস্ট",
+            "C20": "C20 · ট্র্যাজেক্টরি ইনভ্যারিয়েন্ট ও কজাল অ্যাট্রিবিউশন",
         }[self.id]
 
 
@@ -289,6 +291,15 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="a2a_interop",
     ),
+    "C20": Condition(
+        id="C20",
+        key="causal-invariants",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="causal_invariants",
+    ),
 }
 
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
@@ -320,6 +331,7 @@ _ALIASES["b2b"] = "C16"
 _ALIASES["continual"] = "C17"
 _ALIASES["meta"] = "C18"
 _ALIASES["a2a"] = "C19"
+_ALIASES["causal"] = "C20"
 
 
 def get_condition(name: str) -> Condition:
