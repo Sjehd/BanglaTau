@@ -512,6 +512,20 @@ def cmd_diagnose(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_replay_import(args: argparse.Namespace) -> int:
+    from banglatau.field import compile_field_logs
+
+    episodes = compile_field_logs(args.input, args.out)
+    _print_json(
+        {
+            "ok": True,
+            "imported_episodes": len(episodes),
+            "output_path": str(args.out) if args.out else None,
+        }
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="banglatau",
@@ -689,6 +703,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_diag.add_argument("--run", required=True, help="path to run artifact JSON")
     p_diag.add_argument("--out", default=None, help="optional output JSON path")
     p_diag.set_defaults(func=cmd_diagnose)
+
+    p_ri = sub.add_parser("replay-import", help="scrub PII from production JSONL logs into C22 episodes")
+    p_ri.add_argument("--input", required=True, help="path to raw support logs JSONL")
+    p_ri.add_argument("--out", default=None, help="optional output JSONL path")
+    p_ri.set_defaults(func=cmd_replay_import)
 
     return parser
 
