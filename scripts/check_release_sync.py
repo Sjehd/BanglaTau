@@ -48,6 +48,11 @@ REQUIRED_MANIFESTS: tuple[str, ...] = (
     "v13.0-continual",
     "v14.0-meta",
     "v15.0-apex",
+    "v16.0-a2a",
+    "v17.0-causal",
+    "v18.0-southasia",
+    "v19.0-field",
+    "v20.0-2000",
 )
 
 
@@ -112,6 +117,16 @@ def check_release_sync(repo: Path = ROOT) -> list[str]:
     # 5. Paper monograph & Leaderboard sync
     if not (repo / "paper" / "main.tex").is_file():
         errors.append("paper/main.tex missing (run scripts/build_paper_artifacts.py)")
+
+    fed_path = repo / "eval" / "federation_manifest.json"
+    if not fed_path.is_file():
+        errors.append("eval/federation_manifest.json missing")
+    else:
+        from banglatau.federation import verify_federation_file
+
+        fed_res = verify_federation_file(fed_path)
+        if not fed_res.get("ok"):
+            errors.append(f"eval/federation_manifest.json failed verification: {fed_res.get('errors')}")
 
     data_json = repo / "leaderboard" / "data" / "banglatau-data.json"
     if not data_json.is_file():

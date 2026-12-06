@@ -1,0 +1,24 @@
+name: Verify Federated Registry
+
+on:
+  push:
+    paths:
+      - "eval/federation_manifest.json"
+      - "banglatau/federation/**"
+      - ".github/workflows/verify-federated.yml"
+  pull_request:
+    paths:
+      - "eval/federation_manifest.json"
+      - "banglatau/federation/**"
+      - ".github/workflows/verify-federated.yml"
+
+jobs:
+  verify-federated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Verify federated benchmark manifest & public split attestations
+        run: |
+          uv sync --frozen
+          uv run python -c "import json, sys; from banglatau.federation import verify_federation_file; r = verify_federation_file('eval/federation_manifest.json'); print(json.dumps(r, indent=2)); sys.exit(0 if r['ok'] else 1)"

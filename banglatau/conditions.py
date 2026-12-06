@@ -80,6 +80,7 @@ class Condition:
             "C20": "C20 · Trajectory invariants & causal attribution",
             "C21": "C21 · South Asian multi-script parity (MSPI)",
             "C22": "C22 · Field shadow-replay & work products",
+            "C23": "C23 · Full-stack autonomous & federated ops",
         }[self.id]
 
     @property
@@ -108,6 +109,7 @@ class Condition:
             "C20": "C20 · ট্র্যাজেক্টরি ইনভ্যারিয়েন্ট ও কজাল অ্যাট্রিবিউশন",
             "C21": "C21 · দক্ষিণ এশীয় বহু-লিপি সমতা (MSPI)",
             "C22": "C22 · ফিল্ড শ্যাডো-রিপ্লে ও কমপ্লায়েন্স ওয়ার্ক প্রোডাক্ট",
+            "C23": "C23 · ফুল-স্ট্যাক অটোনোমাস ও ফেডারেটেড অপস",
         }[self.id]
 
 
@@ -322,6 +324,15 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="field_replay",
     ),
+    "C23": Condition(
+        id="C23",
+        key="autonomous-federated",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="rag",
+        tool_desc_lang="en",
+        surface_mode="autonomous_federated",
+    ),
 }
 
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
@@ -356,6 +367,7 @@ _ALIASES["a2a"] = "C19"
 _ALIASES["causal"] = "C20"
 _ALIASES["southasia"] = "C21"
 _ALIASES["field"] = "C22"
+_ALIASES["federated"] = "C23"
 
 
 def get_condition(name: str) -> Condition:

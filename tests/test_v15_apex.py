@@ -19,7 +19,7 @@ from banglatau.tasksets import load_manifest, verify_taskset
 
 
 def test_v15_version_and_1500_plus_milestone() -> None:
-    assert __version__ == "15.0.0"
+    assert int(__version__.split(".")[0]) >= 15
     versions = (
         "v10.0-1000",
         "v11.0-os",

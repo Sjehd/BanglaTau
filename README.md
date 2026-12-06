@@ -24,7 +24,7 @@ uv run banglatau oracle --all
 
 **Demo:** a leaderboard screenshot will be added here once the first validated run lands.
 
-**Example result:** oracle replay passes **396/396** root domain tasks (`v1.0` core passes **192/192**; flagship canonical `eval/v10.0-1000` passes **1071/1071**; sovereign `BanglaTau-Apex` `v15.0` reaches **1,571** verified tasks across `eval/v10.0-1000` + `eval/v11.0-os`..`eval/v15.0-apex` and conditions `C0`–`C18`, plus `eval/v10.0-lite` **100/100**; version `15.0.0`). Includes step-level Merkle trajectory proofs (`banglatau/merkle.py`) and `BanglaTau-Agent-9B` Colab T4 GRPO + Ollama pipeline (`notebooks/train_banglatau_agent_9b.ipynb`, `modelfiles/BanglaTau-Agent-9B.Modelfile`). Model scores: **not measured yet**.
+**Example result:** oracle replay passes **396/396** root domain tasks (`v1.0` core passes **192/192**; flagship canonical `eval/v10.0-1000` passes **1071/1071**; federated living standard `BanglaTau-2000` `v20.0` reaches **2,071** verified tasks across `eval/v10.0-1000` + `eval/v11.0-os`..`eval/v20.0-2000` and conditions `C0`–`C23`, plus `eval/v10.0-lite` **100/100**; version `20.0.0`). Includes MCP+A2A zero-trust interop (`banglatau/a2a/`), formal trajectory invariants (`banglatau/verify/`), South Asian MSPI (`banglatau/multilingual/`), PII-scrubbed field replay (`banglatau/field/`), Federated Benchmark Registry (`banglatau/federation/`, `eval/federation_manifest.json`), Merkle proofs (`banglatau/merkle.py`), and `BanglaTau-Agent-v2` (4B & 9B) Colab T4 GRPO + Ollama pipelines (`notebooks/train_banglatau_agent_v2.ipynb`). Model scores: **not measured yet**.
 
 ## Why BanglaTau?
 

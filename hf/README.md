@@ -13,6 +13,6 @@ tags:
 - banglatau-1000
 ---
 
-# BanglaTau-Apex (`v15.0.0`)
+# BanglaTau-2000 (`v20.0.0`)
 
 Canonical multilingual agent benchmark (`1,071` tasks in `eval/v10.0-1000`, `100` stratified tasks in `eval/v10.0-lite`, and `192` core `v1.0` tasks) across 8 synthetic domains + cross-domain and conditions `C0`–`C13`. Repository: https://github.com/nurunnobejisan/BanglaTau.

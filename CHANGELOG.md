@@ -1,5 +1,15 @@
 # Changelog
 
+## 20.0.0 (2026-12-06)
+
+Flagship **`BanglaTau-2000`** Federated Living Standard release (`v16.0` → `v20.0`), scaling to **2,071** verified canonical tasks across `C0`–`C23` while preserving 100% byte-identical immutability of all historical manifests (`v1.0` **192/192** through `v15.0-apex`):
+
+- **`v20.0` (`BanglaTau-2000`, `C23`):** Added 100 full-stack autonomous capstone tasks in `eval/v20.0-2000` (**2,071** canonical tasks total), cryptographically signed Federated Benchmark Registry (`banglatau/federation/`, `eval/federation_manifest.json`, `.github/workflows/verify-federated.yml`), `BanglaTau-Agent-v2` (4B & 9B) trajectory-invariant Colab T4 GRPO recipe (`notebooks/train_banglatau_agent_v2.ipynb`, `modelfiles/BanglaTau-Agent-v2-{4B,9B}.Modelfile`), and the `v2.1 → v20.0` Longitudinal Observatory UI.
+- **`v19.0` (`BanglaTau-Field`, `C22`):** Added deterministic PII scrubber & production trace compiler (`banglatau/field/`, `banglatau replay-import`), schema-validated bilingual `ComplianceWorkProduct` verifier, and 100 oracle-verified `C22` tasks in `eval/v19.0-field`.
+- **`v18.0` (`BanglaTau-SouthAsia`, `C21`):** Added multi-script normalizer bridge with entity-ID protection, parallel isomorphic prompt generator across 10 South Asian locales, Multilingual Safety & Parity Index (`MSPI`, `banglatau/multilingual/`), and 100 oracle-verified `C21` tasks in `eval/v18.0-southasia`.
+- **`v17.0` (`BanglaTau-Causal`, `C20`):** Added formal pre-condition state-machine invariant verifier (`banglatau/verify/invariants.py` separating `outcome_pass` vs. `trajectory_pass` / `scrappy_win`), 4-way causal fault attribution (`banglatau diagnose`, `banglatau/verify/causal.py`), and 100 oracle-verified `C20` tasks in `eval/v17.0-causal`.
+- **`v16.0` (`BanglaTau-A2A`, `C19`):** Added local Agent2Agent JSON-RPC 2.0 peer runtime (`/.well-known/agent.json`, signed `AgentCard`s, `ZeroTrustBoundaryMonitor` against impersonation, PII leakage, and cascade injections in `banglatau/a2a/`) and 100 oracle-verified `C19` tasks in `eval/v16.0-a2a`.
+
 ## 15.0.0 (2026-12-06)
 
 Sovereign **`BanglaTau-Apex`** release (`v11.0` → `v15.0`), scaling to **1,571** verified canonical tasks across `C0`–`C18` while preserving 100% byte-identical immutability of historical manifests (`v1.0` **192/192** through `v10.0-1000` **1071/1071**):

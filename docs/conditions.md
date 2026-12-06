@@ -1,4 +1,4 @@
-# Conditions (`C0`–`C15` · `BanglaTau-OS` `v11.0.0`)
+# Conditions (`C0`–`C23` · `BanglaTau-2000` `v20.0.0`)
 
 | ID | Slug | User Modality / Dialogue | Policy + Tool Environment |
 |---|---|---|---|
@@ -25,3 +25,4 @@
 | **C20** | `causal-invariants` | Bangla / mixed | Formal temporal pre-condition state-machine invariants (`outcome_pass` vs `trajectory_pass`) & causal fault attribution |
 | **C21** | `southasia-parity` | Multi-script South Asian | Parallel isomorphic tasks across Bangla, Sylheti/Chittagonian/Chakma, Assamese, Hindi/Hinglish & Urdu/Roman-Urdu (`MSPI`) |
 | **C22** | `field-replay` | PII-scrubbed field traces | Long-horizon multi-file batch audits, bilingual compliance deliverables (`ComplianceWorkProduct`) & Field-vs-Lab delta |
+| **C23** | `autonomous-federated` | Full-stack multimodal & multilingual | Capstone synthesis of MCP + A2A (`C19`), formal invariants (`C20`), OS (`C15`), continual drift (`C17`) & Federated Registry |
