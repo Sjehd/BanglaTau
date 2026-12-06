@@ -85,8 +85,9 @@ def execute_joint_actions(
     )
     outputs: list[dict[str, Any]] = []
     try:
+        all_agent_tools = {**domain.tools, **domain.kb_tools}
         for action in task.expected_actions:
-            result = _call_tool(domain.tools, action.tool, action.args, db)
+            result = _call_tool(all_agent_tools, action.tool, action.args, db)
             outputs.append({"side": "agent", "tool": action.tool, "args": action.args, "result": result})
         for uaction in task.expected_user_actions:
             uresult = _call_tool(domain.user_tools, uaction.tool, uaction.args, user_state)
@@ -140,7 +141,7 @@ def run_oracle(domain_name: str, root: Any = None) -> list[OracleResult]:
 
 def run_oracle_all(root: Any = None, *, include_expanded: bool = False) -> dict[str, list[OracleResult]]:
     """Run the oracle over every task of every domain (plus schema validation)."""
-    validate_tasks(root=root)
+    validate_tasks(root=root, include_expanded=include_expanded)
     report: dict[str, list[OracleResult]] = {}
     from banglatau.domains import list_domains
 

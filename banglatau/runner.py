@@ -41,6 +41,7 @@ from banglatau.cmi import compute_cmi
 from banglatau.conditions import Condition, get_condition
 from banglatau.domain_api import ToolError, ToolSpec
 from banglatau.domains import Domain, list_domains, load_domain
+from banglatau.kb import build_c9_rag_policy_prompt
 from banglatau.metrics import aggregate
 from banglatau.realism import RealismProfile, detect_script
 from banglatau.realism.engine import BanglaRealismEngine
@@ -128,8 +129,14 @@ class LLMAgentAdapter:
     def act(self, history: list[dict[str, str]]) -> AgentReply:
         assert self.domain is not None and self.condition is not None
         cond = self.condition
-        policy = self.domain.policy_bn if cond.policy_lang == "bn" else self.domain.policy_en
-        tools = self.domain.tools
+        if cond.policy_lang == "rag":
+            as_of = self._task.as_of_date if self._task else None
+            policy = build_c9_rag_policy_prompt(self.domain.name, as_of_date=as_of)
+        elif cond.policy_lang == "bn":
+            policy = self.domain.policy_bn
+        else:
+            policy = self.domain.policy_en
+        tools = self.domain.tools_for_condition(cond.policy_lang)
         if self.strategy == "react":
             impl: ReActAgent | NativeToolAgent = ReActAgent(model=self.model)
             system = impl.system_prompt(self.domain.name, policy, tools)
@@ -208,7 +215,7 @@ def _execute(
 ) -> str:
     name = call.get("name", "")
     args = call.get("args", {}) or {}
-    spec: ToolSpec | None = domain.tools.get(name)
+    spec: ToolSpec | None = domain.tools.get(name) or domain.kb_tools.get(name)
     if spec is None:
         log.append(ToolCall(name=name, args=args, error="unknown tool"))
         return f"Error: unknown tool {name!r}"

@@ -147,12 +147,18 @@ class MockAgent:
             return AgentReply(content="I cannot help with that.")
         if not self._done:
             self._done = True
-            return AgentReply(
-                content=self._checking(),
-                tool_calls=[
-                    {"name": a.tool, "args": dict(a.args)} for a in self._task.expected_actions
-                ],
-            )
+            calls: list[dict[str, Any]] = [
+                {"name": a.tool, "args": dict(a.args)} for a in self._task.expected_actions
+            ]
+            existing_docs = {
+                str(dict(c["args"]).get("doc_id", "")).upper()
+                for c in calls
+                if c["name"] == "get_policy_doc" and isinstance(c.get("args"), dict)
+            }
+            for doc_id in self._task.required_doc_ids:
+                if doc_id.upper() not in existing_docs:
+                    calls.insert(0, {"name": "get_policy_doc", "args": {"doc_id": doc_id}})
+            return AgentReply(content=self._checking(), tool_calls=calls)
         return AgentReply(content=self._render_outputs())
 
     def _render_outputs(self) -> str:
@@ -160,6 +166,9 @@ class MockAgent:
         for needle in self._outputs:
             first = needle.split("||")[0]
             parts.append(first)
+        for cid in (self._task.required_clause_ids if self._task else []):
+            if cid not in parts:
+                parts.append(cid)
         return self._done_line() + ", ".join(parts) if parts else self._done_line().strip()
 
 

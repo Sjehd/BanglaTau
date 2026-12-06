@@ -123,6 +123,11 @@ def _benchmark_files(dom_root: Path) -> list[tuple[str, Path]]:
             fpath = d_dir / fname
             if fpath.exists():
                 entries.append((f"domains/{name}/{fname}", fpath))
+        kb_dir = d_dir / "kb"
+        if kb_dir.is_dir():
+            for kb_file in sorted(kb_dir.iterdir()):
+                if kb_file.suffix in {".json", ".md"} and not kb_file.name.startswith("."):
+                    entries.append((f"domains/{name}/kb/{kb_file.name}", kb_file))
     return entries
 
 

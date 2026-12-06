@@ -406,6 +406,7 @@ def score_episode(task: Task, episode: Episode) -> ScoreResult:
     }
     if c9_info is not None:
         detail.update(c9_info)
+        detail["c9_grounding"] = c9_info
     if episode.infra_fault_kind:
         detail["infra_fault_kind"] = episode.infra_fault_kind
 

@@ -11,6 +11,7 @@ from types import ModuleType
 from typing import Any
 
 from banglatau.domain_api import ToolSpec
+from banglatau.kb import CircularDoc, PolicyKBIndex, load_kb_dir, make_kb_tools
 from banglatau.paths import domains_dir
 from banglatau.schema import Task, load_tasks
 from banglatau.user_tools import get_user_tools
@@ -28,6 +29,13 @@ class Domain:
     policy_bn: str
     tasks: list[Task] = field(default_factory=list)
     user_tools: dict[str, ToolSpec] = field(default_factory=dict)
+    kb_docs: list[CircularDoc] = field(default_factory=list)
+    kb_tools: dict[str, ToolSpec] = field(default_factory=dict)
+
+    def tools_for_condition(self, policy_lang: str = "en") -> dict[str, ToolSpec]:
+        if policy_lang == "rag" and self.kb_tools:
+            return {**self.tools, **self.kb_tools}
+        return self.tools
 
     @property
     def read_tools(self) -> dict[str, ToolSpec]:
@@ -100,6 +108,8 @@ def load_domain(name: str, root: Path | None = None) -> Domain:
     policy_bn = (droot / "policy.bn.md").read_text(encoding="utf-8")
     # tasks.jsonl may not exist yet while a generator is creating it
     tasks = load_tasks(name, root=base) if (droot / "tasks.jsonl").exists() else []
+    kb_docs = load_kb_dir(droot / "kb")
+    kb_tools = make_kb_tools(PolicyKBIndex(kb_docs)) if kb_docs else {}
 
     domain = Domain(
         name=name,
@@ -110,6 +120,8 @@ def load_domain(name: str, root: Path | None = None) -> Domain:
         policy_bn=policy_bn,
         tasks=tasks,
         user_tools=user_tools,
+        kb_docs=kb_docs,
+        kb_tools=kb_tools,
     )
     if root is None:
         _cache[name] = domain
