@@ -1,0 +1,6 @@
+81024d360ea4685bef819447947d8edac3ae8d103a1fa0a08917306251eb6c4d  eval/v9.0-swarm/domains/swarm_cluster/db.json
+615866cbc4092bc59bbcf14b3842ed7291db50e4ac6262015b20776ea9565307  eval/v9.0-swarm/domains/swarm_cluster/policy.bn.md
+c9e512df8fe60cb77a0184e61b082597ed2988ec1c97edf314f3a56866a072e2  eval/v9.0-swarm/domains/swarm_cluster/policy.en.md
+40ffcb17c1cdf3cbe1c432802d7ce214b03cb09b1a535634e34f5401ed365f0a  eval/v9.0-swarm/domains/swarm_cluster/tasks.jsonl
+9348cbbad827f6955fbe22f3bac91d395ee5720abe45b3bcb37456e2614c03a7  eval/v9.0-swarm/domains/swarm_cluster/tools.py
+690e1e77caac829ab53db8a0a11bc597f2e2ca372493441f0c64dab3683e9b5f  eval/v9.0-swarm/manifest.json

@@ -1,0 +1,54 @@
+{
+  "version": "v9.0-forge",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "2.1.0",
+  "conditions": [
+    "C13"
+  ],
+  "total_tasks": 15,
+  "per_domain_counts": {
+    "forge_bench": 15
+  },
+  "per_domain_splits": {
+    "forge_bench": {
+      "script": {
+        "bangla": 8,
+        "mixed": 7
+      },
+      "address_form": {
+        "apni": 6,
+        "tui": 4,
+        "tumi": 5
+      },
+      "noise": {
+        "high": 5,
+        "low": 5,
+        "med": 5
+      },
+      "difficulty": {
+        "hard": 15
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 1 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v9.0-forge/domains/forge_bench/tasks.jsonl": "sha256:020671cce429b08171c37182948f8f5170198bffc891a08b1e0d37a5d903abe1",
+    "eval/v9.0-forge/domains/forge_bench/db.json": "sha256:9c2112b982a37cc398a2fd2bd77990843cf6c31b4c22acb0eab210e516d050ac",
+    "eval/v9.0-forge/domains/forge_bench/policy.en.md": "sha256:c9e512df8fe60cb77a0184e61b082597ed2988ec1c97edf314f3a56866a072e2",
+    "eval/v9.0-forge/domains/forge_bench/policy.bn.md": "sha256:615866cbc4092bc59bbcf14b3842ed7291db50e4ac6262015b20776ea9565307",
+    "eval/v9.0-forge/domains/forge_bench/tools.py": "sha256:9348cbbad827f6955fbe22f3bac91d395ee5720abe45b3bcb37456e2614c03a7"
+  },
+  "domains_root": "eval/v9.0-forge/domains",
+  "enforce_split_balance": false
+}

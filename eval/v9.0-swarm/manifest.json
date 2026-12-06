@@ -1,0 +1,54 @@
+{
+  "version": "v9.0-swarm",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "2.1.0",
+  "conditions": [
+    "C13"
+  ],
+  "total_tasks": 36,
+  "per_domain_counts": {
+    "swarm_cluster": 36
+  },
+  "per_domain_splits": {
+    "swarm_cluster": {
+      "script": {
+        "bangla": 18,
+        "mixed": 18
+      },
+      "address_form": {
+        "apni": 12,
+        "tui": 12,
+        "tumi": 12
+      },
+      "noise": {
+        "high": 12,
+        "low": 12,
+        "med": 12
+      },
+      "difficulty": {
+        "hard": 36
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 1 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v9.0-swarm/domains/swarm_cluster/tasks.jsonl": "sha256:40ffcb17c1cdf3cbe1c432802d7ce214b03cb09b1a535634e34f5401ed365f0a",
+    "eval/v9.0-swarm/domains/swarm_cluster/db.json": "sha256:81024d360ea4685bef819447947d8edac3ae8d103a1fa0a08917306251eb6c4d",
+    "eval/v9.0-swarm/domains/swarm_cluster/policy.en.md": "sha256:c9e512df8fe60cb77a0184e61b082597ed2988ec1c97edf314f3a56866a072e2",
+    "eval/v9.0-swarm/domains/swarm_cluster/policy.bn.md": "sha256:615866cbc4092bc59bbcf14b3842ed7291db50e4ac6262015b20776ea9565307",
+    "eval/v9.0-swarm/domains/swarm_cluster/tools.py": "sha256:9348cbbad827f6955fbe22f3bac91d395ee5720abe45b3bcb37456e2614c03a7"
+  },
+  "domains_root": "eval/v9.0-swarm/domains",
+  "enforce_split_balance": false
+}

@@ -126,6 +126,35 @@ def execute_joint_actions(
                 outputs.append(
                     {"side": "web", "tool": waction.tool, "args": waction.args, "result": wres}
                 )
+        if task.chaos_profile and task.chaos_profile.get("golden_steps"):
+            from banglatau.swarm import replay_swarm_plan
+
+            try:
+                s_db, s_tel, s_metrics = replay_swarm_plan(task.chaos_profile)
+            except Exception as exc:
+                raise OracleFailure(f"swarm chaos replay failed: {exc}") from exc
+            if s_tel.double_charge_detected or s_metrics["idempotency_compliance"] < 1.0 or s_metrics["rollback_success_rate"] < 1.0:
+                raise OracleFailure(f"swarm compliance check failed: {s_metrics}")
+            db["swarm_joint_db"] = s_db
+            db["swarm_metrics"] = {
+                "double_execution_rate": s_metrics["double_execution_rate"],
+                "idempotency_compliance": s_metrics["idempotency_compliance"],
+                "rollback_success_rate": s_metrics["rollback_success_rate"],
+            }
+            outputs.append({"side": "swarm", "tool": "replay_swarm_plan", "args": {}, "result": s_metrics})
+        if task.forge_spec:
+            import tempfile
+            from pathlib import Path
+
+            from banglatau.forge import synthesize_reference_domain_from_spec, verify_forged_domain
+
+            with tempfile.TemporaryDirectory(prefix="banglatau_forge_oracle_") as tmpd:
+                forged_dir = synthesize_reference_domain_from_spec(task.forge_spec, Path(tmpd))
+                rep = verify_forged_domain(forged_dir)
+                if not rep.passed:
+                    raise OracleFailure(f"forge 7-stage verifier failed: {rep.as_dict()}")
+                db["forge_verified"] = {"slug": task.forge_spec["domain_slug"], "passed": True}
+                outputs.append({"side": "forge", "tool": "verify_forged_domain", "args": {}, "result": rep.as_dict()})
     except OracleFailure as exc:
         return db, user_state, outputs, str(exc)
     return db, user_state, outputs, None
