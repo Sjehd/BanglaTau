@@ -1,0 +1,11 @@
+b58aebb5845845aedd7c7366a10c97c79dab68da6fc69bb6c43aec92ab51d116  eval/v8.0-duplex/domains/logistics/db.json
+c028eff456d1037e96ccc78950ad664978bdab59e831f955f0cd2fc4f0e32111  eval/v8.0-duplex/domains/logistics/policy.bn.md
+f37e764392816815f8229510363eab74624c0cfbaa114925577309f0907ac50c  eval/v8.0-duplex/domains/logistics/policy.en.md
+0f74d06d059ac9c800efdbba4651ec84c7e05d80775c28111f61606c1676fc6b  eval/v8.0-duplex/domains/logistics/tasks.jsonl
+6a25e0d18191b0a43b315deed0841a773c163271a7128202b15c9b3a1b4e8703  eval/v8.0-duplex/domains/logistics/tools.py
+fc95fbfaa2f2d697656c5cb02ef2664b0da1f562e32ecaaec7730dba9b933cd5  eval/v8.0-duplex/domains/mfs/db.json
+d6876c730998c06b2c602e19a4dd2c016b080a6121e689ad9b19d1d2dd3ea80a  eval/v8.0-duplex/domains/mfs/policy.bn.md
+50838d7ea16a82476b78a0adc5eeff40fefca25a600f61216de805c917248cf6  eval/v8.0-duplex/domains/mfs/policy.en.md
+1517934cd42111da765414e66273764bff8600356264ba34644a16dc429e52d5  eval/v8.0-duplex/domains/mfs/tasks.jsonl
+2064ce3eb1edb336935307c267412b986add296ff7450da994fd538f09abc05a  eval/v8.0-duplex/domains/mfs/tools.py
+1fdd11ebbb19797ba54110828f0ba8c03f1ea8cfc5a16dc1e928684adc63bddd  eval/v8.0-duplex/manifest.json

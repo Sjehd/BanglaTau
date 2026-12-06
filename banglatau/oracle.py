@@ -85,6 +85,13 @@ def execute_joint_actions(
     )
     outputs: list[dict[str, Any]] = []
     try:
+        if task.duplex_events:
+            from banglatau.duplex import extract_entities
+
+            parsed_ents = extract_entities(task.duplex_events)
+            want = {k: v for k, v in task.expected_entities.items() if not k.startswith("_")}
+            if want and parsed_ents != want:
+                raise OracleFailure(f"duplex entities {parsed_ents} do not match expected {want}")
         all_agent_tools = {**domain.tools, **domain.kb_tools}
         for action in task.expected_actions:
             result = _call_tool(all_agent_tools, action.tool, action.args, db)
