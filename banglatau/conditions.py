@@ -75,6 +75,7 @@ class Condition:
             "C15": "C15 · Sandboxed OS & file reconciliation",
             "C16": "C16 · Multi-party B2B negotiation & escrow",
             "C17": "C17 · Continual 30-day stream & policy drift",
+            "C18": "C18 · Meta-agent tool synthesis & red-team",
         }[self.id]
 
     @property
@@ -98,6 +99,7 @@ class Condition:
             "C15": "C15 · স্যান্ডবক্সড ওএস ও ফাইল রিকনসিলিয়েশন",
             "C16": "C16 · মাল্টি-পার্টি বিটুবি নেগোসিয়েশন ও এসক্রো",
             "C17": "C17 · ৩০-দিনের কন্টিনিউয়াল স্ট্রিম ও পলিসি ড্রিফট",
+            "C18": "C18 · মেটা-এজেন্ট টুল সিন্থেসিস ও রেড-টিম",
         }[self.id]
 
 
@@ -267,6 +269,15 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="continual_stream",
     ),
+    "C18": Condition(
+        id="C18",
+        key="meta-agent",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="meta_agent",
+    ),
 }
 
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
@@ -296,6 +307,7 @@ _ALIASES["crossborder"] = "C14"
 _ALIASES["os"] = "C15"
 _ALIASES["b2b"] = "C16"
 _ALIASES["continual"] = "C17"
+_ALIASES["meta"] = "C18"
 
 
 def get_condition(name: str) -> Condition:

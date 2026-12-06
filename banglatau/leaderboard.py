@@ -111,6 +111,8 @@ def _infer_track(data: dict[str, Any]) -> str:
         return "b2b_negotiation"
     if cond == "C17" or ver.startswith("v13"):
         return "continual"
+    if cond == "C18" or ver.startswith("v14"):
+        return "meta"
     if "cross" in dom or data.get("dual_control"):
         return "dual_cross"
     return "core"
@@ -415,7 +417,7 @@ _UI_TEMPLATE = """<!doctype html>
 <header>
   <div>
     <h1 id="title-text">BanglaTau-1000 🇧🇩 Flagship Leaderboard &amp; Trajectory Replay</h1>
-    <p id="sub-text">Executable Bangla/Banglish agent benchmark across 8 domains &amp; C0–C17 · Zero fabricated numbers</p>
+    <p id="sub-text">Executable Bangla/Banglish agent benchmark across 8 domains &amp; C0–C18 · Zero fabricated numbers</p>
   </div>
   <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">বাংলা / English</button>
 </header>
@@ -430,6 +432,7 @@ _UI_TEMPLATE = """<!doctype html>
     <button class="tab" data-track="os_cli" onclick="setTrack('os_cli')">OS/CLI C15</button>
     <button class="tab" data-track="b2b_negotiation" onclick="setTrack('b2b_negotiation')">B2B C16</button>
     <button class="tab" data-track="continual" onclick="setTrack('continual')">Continual C17</button>
+    <button class="tab" data-track="meta" onclick="setTrack('meta')">Meta C18</button>
     <button class="tab" data-track="safety" onclick="setTrack('safety')">Safety</button>
     <button class="tab" data-track="crossborder" onclick="setTrack('crossborder')">Cross-Border</button>
     <button class="tab" data-track="bti_1000" onclick="setTrack('bti_1000')">BTI-1000</button>
@@ -459,6 +462,8 @@ _UI_TEMPLATE = """<!doctype html>
     <div id="b2b-timeline-box" class="empty">No verified C16 B2B negotiation episodes yet. Real runs populate party offers, SLA compliance, and Pareto scores here.</div>
     <h4 style="margin-top:14px;">Continual Gain &amp; Policy Retention Curves (C17)</h4>
     <div id="continual-curve-box" class="empty">No verified C17 continual stream runs yet. Real runs populate Day 1–30 Δ pass^k and PolicyRetention curves here.</div>
+    <h4 style="margin-top:14px;">Meta-Agent Builder Pass Rate &amp; Red-Team Robustness (C18)</h4>
+    <div id="meta-box" class="empty">No verified C18 meta-agent runs yet. Real runs populate Builder Pass Rate and Red-Team Robustness here.</div>
   </div>
 </main>
 <script id="bt-data" type="application/json">__PAYLOAD_JSON__</script>
@@ -472,7 +477,7 @@ let SORT_DESC = true;
 const I18N = {
   en: {
     title: 'BanglaTau-1000 🇧🇩 Flagship Leaderboard & Trajectory Replay',
-    sub: 'Executable Bangla/Banglish agent benchmark across 8 domains & C0–C17 · Zero fabricated numbers',
+    sub: 'Executable Bangla/Banglish agent benchmark across 8 domains & C0–C18 · Zero fabricated numbers',
     empty: 'No verified results yet. Every metric is generated deterministically from real runs in results/*.json (dry_run=false). Mock runs are strictly excluded.',
     heatmap: 'Domain × Condition Heatmap (pass^1)',
     pareto: 'Pareto Frontier: Cost (USD) vs pass^1 / pass^4',
@@ -481,7 +486,7 @@ const I18N = {
   },
   bn: {
     title: 'BanglaTau-1000 🇧🇩 লিডারবোর্ড ও ট্র্যাজেক্টরি রিপ্লে',
-    sub: '৮টি ডোমেইন ও C0–C17 শর্তে বাংলা ও বাংলিশ এজেন্ট বেঞ্চমার্ক · কোনো কাল্পনিক বা বানানো সংখ্যা নেই',
+    sub: '৮টি ডোমেইন ও C0–C18 শর্তে বাংলা ও বাংলিশ এজেন্ট বেঞ্চমার্ক · কোনো কাল্পনিক বা বানানো সংখ্যা নেই',
     empty: 'এখনও কোনো যাচাইকৃত ফলাফল নেই। প্রতিটি সংখ্যা results/*.json (dry_run=false) এর আসল রান থেকে স্বয়ংক্রিয়ভাবে তৈরি। Mock রান সম্পূর্ণ বাদ দেওয়া হয়।',
     heatmap: 'ডোমেইন × শর্ত হিটম্যাপ (pass^1)',
     pareto: 'প্যারেটো ফ্রন্টিয়ার: খরচ (USD) বনাম pass^1 / pass^4',

@@ -20,3 +20,4 @@
 | **C15** | `os-cli` | Bangla / mixed | Isolated OS workspace (`run_shell`, `read_file`, `write_file`, `parse_bangla_pdf`, `query_csv`) + canonical output hashes |
 | **C16** | `b2b-negotiation` | Bangla / mixed | Multi-party negotiation & escrow (`Customer`, `Merchant`, `Courier`, `Escrow`) + Pareto & privacy judge |
 | **C17** | `continual-stream` | Bangla / mixed | 30-day stateful streams with bounded episodic memory & mid-stream circular drift (`ContinualGain`, `PolicyRetention`) |
+| **C18** | `meta-agent` | Bangla / mixed | Autonomous Python tool/oracle synthesis (`pytest`+`mypy` verified) & adaptive Bangla/Banglish red-team probes |
