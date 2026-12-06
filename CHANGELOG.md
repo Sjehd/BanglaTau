@@ -1,5 +1,15 @@
 # Changelog
 
+## 15.0.0 (2026-12-06)
+
+Sovereign **`BanglaTau-Apex`** release (`v11.0` → `v15.0`), scaling to **1,571** verified canonical tasks across `C0`–`C18` while preserving 100% byte-identical immutability of historical manifests (`v1.0` **192/192** through `v10.0-1000` **1071/1071**):
+
+- **`v15.0` (`BanglaTau-Apex`):** Added 100 cross-paradigm sovereign tasks in `eval/v15.0-apex` (1,571 canonical tasks total), step-level SHA-256 Merkle trajectory proofs & zero-PII compliance exporter (`banglatau/merkle.py`, `banglatau/core/merkle.py`), free Colab T4 Unsloth/GRPO training notebook (`notebooks/train_banglatau_agent_9b.ipynb`), local `ollama create` config (`modelfiles/BanglaTau-Agent-9B.Modelfile`), and v15 Longitudinal Benchmark Observatory UI.
+- **`v14.0` (`BanglaTau-Meta`, `C18`):** Added `AgentBuilderEvaluator` (AST safety + sandboxed `pytest`/`mypy` verification), `AdversarialRedTeamRunner` (multi-turn Bangla/Banglish mutation probes + JSONL export), and 100 oracle-verified `C18` tasks in `eval/v14.0-meta`.
+- **`v13.0` (`BanglaTau-Continual`, `C17`):** Added `EpisodicMemoryStore` (bounded SQLite + vectorless BM25), `ContinualStreamRunner` (30-day stateful streams with mid-stream circular drift), `continual_gain` & `policy_retention` metrics (`banglatau/metrics.py`), and 100 oracle-verified `C17` tasks in `eval/v13.0-continual`.
+- **`v12.0` (`BanglaTau-B2B`, `C16`):** Added multi-party B2B negotiation & escrow coordinator (`banglatau/b2b/`), `score_b2b_episode` judge (contract compliance, Pareto efficiency, privacy isolation, escrow DB hash), and 100 oracle-verified `C16` tasks in `eval/v12.0-b2b`.
+- **`v11.0` (`BanglaTau-OS`, `C15`):** Added `OSEnvironmentController` (`banglatau/os_env/`) with isolated workspaces, path-traversal guards, `run_shell`, `read_file`, `write_file`, `parse_bangla_pdf`, `query_csv`, canonical CSV/JSON/SQLite/NFC hashing (`banglatau/hashing.py`), and 100 oracle-verified `C15` tasks in `eval/v11.0-os`.
+
 ## 10.0.0 (2026-12-06)
 
 Flagship **`BanglaTau-1000`** unified benchmark release (`v3.0` → `v10.0`), preserving 100% byte-identical immutability of historical manifests (`v1.0` **192/192** through `v9.0-forge`):

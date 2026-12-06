@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use BanglaTau, please cite it."
-title: "BanglaTau-1000: The Multilingual Agent Benchmark Standard for Bangla and Banglish across Tool, Knowledge, GUI, Terminal, Duplex & Swarm Environments"
-version: 10.0.0
+title: "BanglaTau-Apex: The 1,500+ Task Sovereign Multilingual Agent Benchmark Standard for Bangla and Banglish (v15.0.0)"
+version: 15.0.0
 date-released: "2026-12-06"
 authors:
   - family-names: Jisan

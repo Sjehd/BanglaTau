@@ -1,0 +1,11 @@
+# BanglaTau-Agent-9B Ollama Modelfile (v15.0 BanglaTau-Apex)
+# Usage: ollama create banglatau-agent-9b -f modelfiles/BanglaTau-Agent-9B.Modelfile
+
+FROM ./banglatau-agent-9b-q4_k_m.gguf
+
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER num_ctx 8192
+
+SYSTEM """You are BanglaTau-Agent-9B, a specialist Bangla, Banglish, and English tool-calling agent trained with verifiable DB-hash GRPO rollouts.
+Always follow domain policy circulars, respect user address forms (apni/tumi/tui; never use tui unless explicitly addressed), verify identity before mutating state, and emit exact tool-call JSON."""

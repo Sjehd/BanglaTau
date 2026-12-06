@@ -12,7 +12,7 @@ BanglaTau একটি সম্পূর্ণ স্থানীয়কৃ�
 
 ## বৈশিষ্ট্য
 
-- ৮টি মূল ডোমেইন + ক্রস-ডোমেইন (`v10.0.0` **BanglaTau-1000**: `mfs`, `fcommerce`, `bank`, `telecom`, `logistics`, `utility`, `civic_gov`, `health_ed` + `C0`–`C13`)
+- ৮টি মূল ডোমেইন + ক্রস-ডোমেইন (`v10.0.0` **BanglaTau-1000** → `v15.0.0` **BanglaTau-Apex**: `mfs`, `fcommerce`, `bank`, `telecom`, `logistics`, `utility`, `civic_gov`, `health_ed`, **১,৫৭১** যাচাইকৃত টাস্ক + `C0`–`C18`, মার্কেল প্রুফ ও `BanglaTau-Agent-9B`)
 - রুট ডোমেইনে **৩৯৬/৩৯৬টি**, কোর `v1.0`-এ **১৯২/১৯২টি**, এবং ফ্ল্যাগশিপ `eval/v10.0-1000`-এ **১০৭১/১০৭১টি** টাস্ক ওরাকল-যাচাইকৃত (`eval/v10.0-lite`: **১০০টি**)
 - C0–C3 ভাষা-শর্ত ম্যাট্রিক্স: প্রতি ট্রায়ালে ১৯২ × ৪ = **৭৬৮টি এপিসোড**
 - `pass^k` ও ভাষা-বিশ্বস্ততা (language fidelity) মেট্রিক

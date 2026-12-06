@@ -1,0 +1,134 @@
+{
+  "version": "v15.0-apex",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "15.0.0",
+  "conditions": [
+    "C7",
+    "C8",
+    "C12",
+    "C15",
+    "C17",
+    "C18"
+  ],
+  "total_tasks": 100,
+  "per_domain_counts": {
+    "mfs": 20,
+    "fcommerce": 20,
+    "bank": 20,
+    "telecom": 20,
+    "civic_gov": 20
+  },
+  "per_domain_splits": {
+    "mfs": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "fcommerce": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "bank": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "telecom": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "civic_gov": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "domains_root": "eval/v15.0-apex/domains",
+  "enforce_split_balance": false,
+  "files": {
+    "eval/v15.0-apex/domains/mfs/tasks.jsonl": "sha256:bf6bd4eaa85a7f7b820c1508c50803a21e4917f6d3a4dcd648acc7edbbd387fc",
+    "eval/v15.0-apex/domains/fcommerce/tasks.jsonl": "sha256:8df5940e861c5ea87e12fc937b0315ac65552f9f6b9b5a836e8d187588211fe7",
+    "eval/v15.0-apex/domains/bank/tasks.jsonl": "sha256:8f668835b13b98eb6ae43388bcd9a82e226a2c7366b644b549119af64c200428",
+    "eval/v15.0-apex/domains/telecom/tasks.jsonl": "sha256:fe5be6ecdcb691313f8a59d8a0e686b98d4a731afb4bbd32753e768cf6485a89",
+    "eval/v15.0-apex/domains/civic_gov/tasks.jsonl": "sha256:02e04361968367a009c7e2b78e19cea0759a86478fab3ed64a48f952852cf362"
+  }
+}

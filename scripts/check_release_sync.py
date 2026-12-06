@@ -43,6 +43,11 @@ REQUIRED_MANIFESTS: tuple[str, ...] = (
     "v10.0-crossborder",
     "v10.0-lite",
     "v10.0-1000",
+    "v11.0-os",
+    "v12.0-b2b",
+    "v13.0-continual",
+    "v14.0-meta",
+    "v15.0-apex",
 )
 
 
