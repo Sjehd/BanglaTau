@@ -71,6 +71,8 @@ class Condition:
             "C11": "C11 · Terminal & back-office ops",
             "C12": "C12 · Full-duplex streaming & entity",
             "C13": "C13 · Multi-MCP chaos swarm",
+            "C14": "C14 · Cross-border & tool forge",
+            "C15": "C15 · Sandboxed OS & file reconciliation",
         }[self.id]
 
     @property
@@ -90,6 +92,8 @@ class Condition:
             "C11": "C11 · টার্মিনাল ও ব্যাক-অফিস অপস",
             "C12": "C12 · ফুল-ডুপ্লেক্স বার্জ-ইন ও এনটিটি",
             "C13": "C13 · মাল্টি-এমসিপি কেওস সোয়ার্ম",
+            "C14": "C14 · ক্রস-বর্ডার ও টুল ফোর্জ",
+            "C15": "C15 · স্যান্ডবক্সড ওএস ও ফাইল রিকনসিলিয়েশন",
         }[self.id]
 
 
@@ -223,6 +227,24 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="swarm_chaos",
     ),
+    "C14": Condition(
+        id="C14",
+        key="crossborder-forge",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="crossborder_forge",
+    ),
+    "C15": Condition(
+        id="C15",
+        key="os-cli",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="os_cli",
+    ),
 }
 
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
@@ -248,6 +270,8 @@ _ALIASES["web"] = "C10"
 _ALIASES["terminal"] = "C11"
 _ALIASES["duplex"] = "C12"
 _ALIASES["swarm"] = "C13"
+_ALIASES["crossborder"] = "C14"
+_ALIASES["os"] = "C15"
 
 
 def get_condition(name: str) -> Condition:

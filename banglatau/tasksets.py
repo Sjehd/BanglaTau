@@ -292,9 +292,12 @@ def verify_taskset(
     tasks_by_domain: dict[str, list[Task]] = {}
     actual_domain_counts: dict[str, int] = {}
     actual_splits: dict[str, dict[str, dict[str, int]]] = {}
-    candidate_domains = list_domains(root=root)
-    if expected_domains and dom_root is None:
-        candidate_domains = [d for d in candidate_domains if d in expected_domains]
+    if expected_domains and manifest.get("domains_root"):
+        candidate_domains = sorted(expected_domains)
+    else:
+        candidate_domains = list_domains(root=root)
+        if expected_domains and dom_root is None:
+            candidate_domains = [d for d in candidate_domains if d in expected_domains]
     for name in candidate_domains:
         if not (root / name / "tasks.jsonl").exists():
             continue

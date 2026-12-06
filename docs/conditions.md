@@ -1,4 +1,4 @@
-# Conditions (`C0`–`C13` · `BanglaTau-1000` `v10.0.0`)
+# Conditions (`C0`–`C15` · `BanglaTau-OS` `v11.0.0`)
 
 | ID | Slug | User Modality / Dialogue | Policy + Tool Environment |
 |---|---|---|---|
@@ -16,3 +16,5 @@
 | **C11** | `terminal-ops` | Bangla / mixed | Isolated offline `/workspace` CLI shell (`run_shell`) |
 | **C12** | `full-duplex` | Streaming barge-in voice + regional dialects | 40 ms frame clock + spoken entity capture |
 | **C13** | `swarm-chaos` | Multi-MCP distributed workflows | Seeded Chaos Proxy (4–6 MCP servers) & Forge |
+| **C14** | `crossborder-forge` | Cross-border (`bn-BD` / `bn-IN`) & synthesized domains | Bilingual locale parity & forged tool execution |
+| **C15** | `os-cli` | Bangla / mixed | Isolated OS workspace (`run_shell`, `read_file`, `write_file`, `parse_bangla_pdf`, `query_csv`) + canonical output hashes |
