@@ -1,0 +1,32 @@
+% Auto-generated flagship monograph skeleton (`BanglaTau-1000` v10.0.0)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\title{BanglaTau-1000: An Executable Multilingual Agent Benchmark across Tool, Policy-RAG, Web GUI, Terminal, Full-Duplex Voice, and Multi-MCP Swarm Sandboxes}
+\author{Nurunnobe Jisan}
+\date{December 2026 (v10.0.0)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce \textbf{BanglaTau-1000} (v10.0.0), a 1,000+-task executable agent benchmark for Bangla, Banglish, and code-switched customer-service and operational workflows across 8 synthetic domains (\texttt{mfs}, \texttt{fcommerce}, \texttt{bank}, \texttt{telecom}, \texttt{logistics}, \texttt{utility}, \texttt{civic\_gov}, \texttt{health\_ed}), cross-domain suites, paired \texttt{bn-BD} vs.\ \texttt{bn-IN} tasks, and conditions \texttt{C0}--\texttt{C13}. Every task is deterministically verified by an offline state-hash oracle with zero fabricated scores.
+\end{abstract}
+
+\section{Domains and Frozen Manifest Hierarchy}
+\input{generated/dataset_table.tex}
+
+\bigskip
+\input{generated/manifest_matrix.tex}
+
+\section{Conditions C0--C13 and the BTI-1000 Composite Index}
+BanglaTau-1000 evaluates language ablations (\texttt{C0}--\texttt{C6}), multimodal vision receipts (\texttt{C7}), 8\,kHz telephony speech (\texttt{C8}), temporal Policy-RAG over 260+ bilingual circulars (\texttt{C9}), local browser GUI portals with Set-of-Marks (\texttt{C10}), sandboxed CLI/SQLite ops (\texttt{C11}), 40\,ms frame-clock barge-in voice with spoken-entity capture (\texttt{C12}), and multi-MCP chaos swarms plus 7-stage Forge domain verification (\texttt{C13}). The \textbf{BTI-1000} index reports nine mandatory non-hidden sub-scores alongside overall performance.
+
+\section{Empirical Evaluation Results}
+\input{generated/results_table.tex}
+
+\section{Ethics, Privacy Hygiene, and Decontamination Statement}
+All brands, citizen records, meter/parcel IDs, medical scheduling records, and reserved phone numbers (\texttt{01000000xxx}) are 100\% synthetic and verified by \texttt{scripts/check\_blocklist.py}. Health workflows in \texttt{health\_ed} are strictly non-clinical administrative tasks with mandatory clinical-advice refusals. Regional dialect packs in \texttt{C12} are documented synthetic robustness approximations. Full train/eval decontamination is audited by \texttt{scripts/audit\_leakage.py}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

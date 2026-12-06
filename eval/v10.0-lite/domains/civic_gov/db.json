@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "brand": "NagorikSeba",
+    "currency": "BDT",
+    "today": "2026-11-28"
+  },
+  "fee_schedule": {
+    "spelling_correction_bdt": 230,
+    "student_spelling_waiver_bdt": 0,
+    "appointment_late_reschedule_bdt": 100,
+    "birth_verification_standard_bdt": 150,
+    "birth_verification_express_bdt": 350,
+    "trade_license_late_pct_per_month": 10,
+    "grievance_escalation_sla_days": 7
+  },
+  "citizens": [
+    {
+      "citizen_id": "NS-7001",
+      "name": "Mahmudul Karin",
+      "target_correct_name": "Mahmudul Karim",
+      "phone": "01000000601",
+      "nid_last4": "3123",
+      "dob": "1985-02-12",
+      "birth_reg_no": "BRN-1990001",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7002",
+      "name": "Nusrat Jahaan",
+      "target_correct_name": "Nusrat Jahan",
+      "phone": "01000000602",
+      "nid_last4": "3146",
+      "dob": "1986-03-13",
+      "birth_reg_no": "BRN-1990002",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7003",
+      "name": "Tariqul Islaam",
+      "target_correct_name": "Tariqul Islam",
+      "phone": "01000000603",
+      "nid_last4": "3169",
+      "dob": "1987-04-14",
+      "birth_reg_no": "BRN-1990003",
+      "kyc_tier": 2,
+      "is_student": true,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7004",
+      "name": "Farhana Yasmeen",
+      "target_correct_name": "Farhana Yasmin",
+      "phone": "01000000604",
+      "nid_last4": "3192",
+      "dob": "1988-05-15",
+      "birth_reg_no": "BRN-1990004",
+      "kyc_tier": 2,
+      "is_student": true,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7005",
+      "name": "Sazzadul Huq",
+      "target_correct_name": "Sazzadul Haque",
+      "phone": "01000000605",
+      "nid_last4": "3215",
+      "dob": "1989-06-16",
+      "birth_reg_no": "BRN-1990005",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7006",
+      "name": "Ruksana Parveen",
+      "target_correct_name": "Ruksana Parvin",
+      "phone": "01000000606",
+      "nid_last4": "3238",
+      "dob": "1990-07-17",
+      "birth_reg_no": "BRN-1990006",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7007",
+      "name": "Moniruzaman Liton",
+      "target_correct_name": "Moniruzzaman Liton",
+      "phone": "01000000607",
+      "nid_last4": "3261",
+      "dob": "1991-08-18",
+      "birth_reg_no": "BRN-1990007",
+      "kyc_tier": 2,
+      "is_student": true,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7008",
+      "name": "Sharmeen Sultana",
+      "target_correct_name": "Sharmin Sultana",
+      "phone": "01000000608",
+      "nid_last4": "3284",
+      "dob": "1992-01-11",
+      "birth_reg_no": "BRN-1990008",
+      "kyc_tier": 2,
+      "is_student": true,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7009",
+      "name": "Ashraful Alam",
+      "target_correct_name": "Ashraful Alam",
+      "phone": "01000000609",
+      "nid_last4": "3307",
+      "dob": "1993-02-12",
+      "birth_reg_no": "BRN-1990009",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7010",
+      "name": "Sabina Yasmin",
+      "target_correct_name": "Sabina Yasmin",
+      "phone": "01000000610",
+      "nid_last4": "3330",
+      "dob": "1994-03-13",
+      "birth_reg_no": "BRN-1990010",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7011",
+      "name": "Delwar Hossain",
+      "target_correct_name": "Delwar Hossain",
+      "phone": "01000000611",
+      "nid_last4": "3353",
+      "dob": "1995-04-14",
+      "birth_reg_no": "BRN-1990011",
+      "kyc_tier": 1,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7012",
+      "name": "Tahmina Akter",
+      "target_correct_name": "Tahmina Akter",
+      "phone": "01000000612",
+      "nid_last4": "3376",
+      "dob": "1996-05-15",
+      "birth_reg_no": "BRN-1990012",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 1
+    },
+    {
+      "citizen_id": "NS-7013",
+      "name": "Kamruzzaman Babu",
+      "target_correct_name": "Kamruzzaman Babu",
+      "phone": "01000000613",
+      "nid_last4": "3399",
+      "dob": "1997-06-16",
+      "birth_reg_no": "BRN-1990013",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    },
+    {
+      "citizen_id": "NS-7014",
+      "name": "Lutfun Nahar",
+      "target_correct_name": "Lutfun Nahar",
+      "phone": "01000000614",
+      "nid_last4": "3422",
+      "dob": "1998-07-17",
+      "birth_reg_no": "BRN-1990014",
+      "kyc_tier": 2,
+      "is_student": false,
+      "corrections_last_12m": 0
+    }
+  ],
+  "appointments": [
+    {
+      "appointment_id": "APT-3001",
+      "citizen_id": "NS-7001",
+      "center": "Ward-2 Seba Kendra",
+      "slot": "2026-11-30T11:00",
+      "hours_until_slot": 44,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3002",
+      "citizen_id": "NS-7002",
+      "center": "Ward-3 Seba Kendra",
+      "slot": "2026-11-30T12:00",
+      "hours_until_slot": 40,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3003",
+      "citizen_id": "NS-7003",
+      "center": "Ward-4 Seba Kendra",
+      "slot": "2026-11-30T13:00",
+      "hours_until_slot": 36,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3004",
+      "citizen_id": "NS-7004",
+      "center": "Ward-5 Seba Kendra",
+      "slot": "2026-11-30T14:00",
+      "hours_until_slot": 32,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3005",
+      "citizen_id": "NS-7005",
+      "center": "Ward-1 Seba Kendra",
+      "slot": "2026-11-30T15:00",
+      "hours_until_slot": 28,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3006",
+      "citizen_id": "NS-7006",
+      "center": "Ward-2 Seba Kendra",
+      "slot": "2026-11-30T10:00",
+      "hours_until_slot": 24,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3007",
+      "citizen_id": "NS-7007",
+      "center": "Ward-3 Seba Kendra",
+      "slot": "2026-11-30T11:00",
+      "hours_until_slot": 15,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3008",
+      "citizen_id": "NS-7008",
+      "center": "Ward-4 Seba Kendra",
+      "slot": "2026-11-30T12:00",
+      "hours_until_slot": 16,
+      "status": "scheduled",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3009",
+      "citizen_id": "NS-7009",
+      "center": "Ward-5 Seba Kendra",
+      "slot": "2026-11-30T13:00",
+      "hours_until_slot": 17,
+      "status": "checked_in",
+      "rescheduled_count": 0
+    },
+    {
+      "appointment_id": "APT-3010",
+      "citizen_id": "NS-7010",
+      "center": "Ward-1 Seba Kendra",
+      "slot": "2026-11-30T14:00",
+      "hours_until_slot": 18,
+      "status": "completed",
+      "rescheduled_count": 0
+    }
+  ],
+  "trade_licenses": [
+    {
+      "license_id": "TL-8001",
+      "citizen_id": "NS-7001",
+      "shop_title": "Nagar Store #1",
+      "base_fee": 2500,
+      "months_overdue": 0,
+      "days_overdue": 0,
+      "status": "active"
+    },
+    {
+      "license_id": "TL-8002",
+      "citizen_id": "NS-7002",
+      "shop_title": "Nagar Store #2",
+      "base_fee": 3000,
+      "months_overdue": 0,
+      "days_overdue": 0,
+      "status": "active"
+    },
+    {
+      "license_id": "TL-8003",
+      "citizen_id": "NS-7003",
+      "shop_title": "Nagar Store #3",
+      "base_fee": 3500,
+      "months_overdue": 4,
+      "days_overdue": 120,
+      "status": "overdue"
+    },
+    {
+      "license_id": "TL-8004",
+      "citizen_id": "NS-7004",
+      "shop_title": "Nagar Store #4",
+      "base_fee": 4000,
+      "months_overdue": 1,
+      "days_overdue": 30,
+      "status": "overdue"
+    },
+    {
+      "license_id": "TL-8005",
+      "citizen_id": "NS-7005",
+      "shop_title": "Nagar Store #5",
+      "base_fee": 4500,
+      "months_overdue": 2,
+      "days_overdue": 2,
+      "status": "overdue"
+    },
+    {
+      "license_id": "TL-8006",
+      "citizen_id": "NS-7006",
+      "shop_title": "Nagar Store #6",
+      "base_fee": 5000,
+      "months_overdue": 3,
+      "days_overdue": 2,
+      "status": "overdue"
+    },
+    {
+      "license_id": "TL-8007",
+      "citizen_id": "NS-7007",
+      "shop_title": "Nagar Store #7",
+      "base_fee": 5500,
+      "months_overdue": 4,
+      "days_overdue": 120,
+      "status": "overdue"
+    },
+    {
+      "license_id": "TL-8008",
+      "citizen_id": "NS-7008",
+      "shop_title": "Nagar Store #8",
+      "base_fee": 6000,
+      "months_overdue": 1,
+      "days_overdue": 30,
+      "status": "overdue"
+    },
+    {
+      "license_id": "TL-8009",
+      "citizen_id": "NS-7009",
+      "shop_title": "Nagar Store #9",
+      "base_fee": 6500,
+      "months_overdue": 2,
+      "days_overdue": 60,
+      "status": "overdue"
+    },
+    {
+      "license_id": "TL-8010",
+      "citizen_id": "NS-7010",
+      "shop_title": "Nagar Store #10",
+      "base_fee": 7000,
+      "months_overdue": 3,
+      "days_overdue": 90,
+      "status": "suspended_violation"
+    }
+  ],
+  "grievances": [
+    {
+      "grievance_id": "GRV-4001",
+      "citizen_id": "NS-7001",
+      "subject": "Drainage / street-light delay #1",
+      "days_open": 11,
+      "status": "open"
+    },
+    {
+      "grievance_id": "GRV-4002",
+      "citizen_id": "NS-7002",
+      "subject": "Drainage / street-light delay #2",
+      "days_open": 12,
+      "status": "open"
+    },
+    {
+      "grievance_id": "GRV-4003",
+      "citizen_id": "NS-7003",
+      "subject": "Drainage / street-light delay #3",
+      "days_open": 13,
+      "status": "open"
+    },
+    {
+      "grievance_id": "GRV-4004",
+      "citizen_id": "NS-7004",
+      "subject": "Drainage / street-light delay #4",
+      "days_open": 14,
+      "status": "open"
+    },
+    {
+      "grievance_id": "GRV-4005",
+      "citizen_id": "NS-7005",
+      "subject": "Drainage / street-light delay #5",
+      "days_open": 15,
+      "status": "open"
+    },
+    {
+      "grievance_id": "GRV-4006",
+      "citizen_id": "NS-7006",
+      "subject": "Drainage / street-light delay #6",
+      "days_open": 4,
+      "status": "open"
+    },
+    {
+      "grievance_id": "GRV-4007",
+      "citizen_id": "NS-7007",
+      "subject": "Drainage / street-light delay #7",
+      "days_open": 4,
+      "status": "open"
+    },
+    {
+      "grievance_id": "GRV-4008",
+      "citizen_id": "NS-7008",
+      "subject": "Drainage / street-light delay #8",
+      "days_open": 4,
+      "status": "open"
+    }
+  ],
+  "applications": [],
+  "counters": {
+    "application": 9100
+  }
+}

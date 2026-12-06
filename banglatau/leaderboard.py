@@ -93,8 +93,18 @@ def _infer_track(data: dict[str, Any]) -> str:
     dom = str(data.get("domain") or "")
     if "safe" in ver or data.get("safety_metrics"):
         return "safety"
+    if "crossborder" in ver or "crossborder" in dom:
+        return "crossborder"
     if cond == "C9" or "knowledge" in ver:
         return "knowledge"
+    if cond == "C10" or "web" in ver:
+        return "web"
+    if cond == "C11" or "terminal" in ver:
+        return "terminal"
+    if cond == "C12" or "duplex" in ver:
+        return "duplex"
+    if cond == "C13" or "swarm" in ver or "forge" in ver:
+        return "swarm_forge"
     if "cross" in dom or data.get("dual_control"):
         return "dual_cross"
     return "core"
@@ -252,11 +262,27 @@ def build_leaderboard(
     for ed in entry_dicts:
         by_version[ed["taskset_version"]].append(ed)
         by_track[ed.get("track", "core")].append(ed)
+
+    from banglatau.arena import build_arena
+    from banglatau.scoring.composite import compute_bti_1000
+
+    unique_models = sorted({str(ed["model"]) for ed in entry_dicts})
+    bti_rows = [compute_bti_1000(m, entry_dicts).as_dict() for m in unique_models]
+    arena_ratings = (
+        build_arena(
+            arena_results_dir=base / "arena",
+            arena_site_dir=(site_root / "arena") if site_root is not None else None,
+        )
+        if (directory is None or site_root is not None)
+        else {"status": "awaiting_human_votes", "ballot_count": 0, "models": []}
+    )
     payload = {
-        "schema_version": 2,
+        "schema_version": 3,
         "banglatau_version": __version__,
         "generated_from": "results/*.json (dry_run=false only)",
         "entries": entry_dicts,
+        "bti_1000": bti_rows,
+        "arena": arena_ratings,
         "by_version": dict(by_version),
         "by_track": dict(by_track),
         "replays": replays[:60],
@@ -382,17 +408,24 @@ _UI_TEMPLATE = """<!doctype html>
 <body>
 <header>
   <div>
-    <h1 id="title-text">BanglaTau 🇧🇩 Leaderboard &amp; Trajectory Replay</h1>
-    <p id="sub-text">Executable Bangla/Banglish agent benchmark across C0–C9 · Zero fabricated numbers</p>
+    <h1 id="title-text">BanglaTau-1000 🇧🇩 Flagship Leaderboard &amp; Trajectory Replay</h1>
+    <p id="sub-text">Executable Bangla/Banglish agent benchmark across 8 domains &amp; C0–C13 · Zero fabricated numbers</p>
   </div>
   <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">বাংলা / English</button>
 </header>
 <main>
   <div class="tabs" id="track-tabs">
     <button class="tab active" data-track="core" onclick="setTrack('core')">Core (C0–C8)</button>
-    <button class="tab" data-track="dual_cross" onclick="setTrack('dual_cross')">Dual-Control &amp; Cross-Domain</button>
-    <button class="tab" data-track="safety" onclick="setTrack('safety')">Safety (v3.0-safe)</button>
-    <button class="tab" data-track="knowledge" onclick="setTrack('knowledge')">Knowledge RAG (C9)</button>
+    <button class="tab" data-track="knowledge" onclick="setTrack('knowledge')">Knowledge C9</button>
+    <button class="tab" data-track="web" onclick="setTrack('web')">Web C10</button>
+    <button class="tab" data-track="terminal" onclick="setTrack('terminal')">Terminal C11</button>
+    <button class="tab" data-track="duplex" onclick="setTrack('duplex')">Duplex C12</button>
+    <button class="tab" data-track="swarm_forge" onclick="setTrack('swarm_forge')">Swarm/Forge C13</button>
+    <button class="tab" data-track="safety" onclick="setTrack('safety')">Safety</button>
+    <button class="tab" data-track="crossborder" onclick="setTrack('crossborder')">Cross-Border</button>
+    <button class="tab" data-track="bti_1000" onclick="setTrack('bti_1000')">BTI-1000</button>
+    <button class="tab" data-track="arena" onclick="setTrack('arena')">Arena</button>
+    <button class="tab" data-track="pareto" onclick="setTrack('pareto')">Pareto Frontier</button>
   </div>
 
   <div class="card" id="table-section"></div>
@@ -478,7 +511,25 @@ function renderAll() {
   });
 
   const box = document.getElementById('table-section');
-  if (!entries.length) {
+  if (TRACK === 'bti_1000') {
+    const brows = DATA.bti_1000 || [];
+    if (!brows.length) {
+      box.innerHTML = `<div class="empty"><strong>${t.empty}</strong></div>`;
+    } else {
+      box.innerHTML = `<pre style="overflow:auto">${JSON.stringify(brows, null, 2)}</pre>`;
+    }
+    return;
+  }
+  if (TRACK === 'arena') {
+    const ar = DATA.arena || {};
+    if (!ar.models || !ar.models.length) {
+      box.innerHTML = `<div class="empty"><strong>Arena: 0 human ballots recorded yet. Open <a href="../arena/index.html">Blind Arena UI</a> to cast ballots.</strong></div>`;
+    } else {
+      box.innerHTML = `<pre style="overflow:auto">${JSON.stringify(ar, null, 2)}</pre>`;
+    }
+    return;
+  }
+  if (!entries.length && TRACK !== 'pareto') {
     box.innerHTML = `<div class="empty"><strong>${t.empty}</strong></div>`;
   } else {
     const enriched = entries.map(e => {

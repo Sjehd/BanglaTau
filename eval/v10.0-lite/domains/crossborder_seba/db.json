@@ -1,0 +1,549 @@
+{
+  "meta": {
+    "domain": "crossborder_seba",
+    "today": "2026-11-28"
+  },
+  "wallets": [
+    {
+      "wallet_id": "BD-W101",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000751",
+      "pin_dob": "1991-02-15",
+      "balance": 5100
+    },
+    {
+      "wallet_id": "IN-W101",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000801",
+      "pin_dob": "1991-02-15",
+      "balance": 5100
+    },
+    {
+      "wallet_id": "BD-W102",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000752",
+      "pin_dob": "1992-03-15",
+      "balance": 5200
+    },
+    {
+      "wallet_id": "IN-W102",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000802",
+      "pin_dob": "1992-03-15",
+      "balance": 5200
+    },
+    {
+      "wallet_id": "BD-W103",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000753",
+      "pin_dob": "1993-04-15",
+      "balance": 5300
+    },
+    {
+      "wallet_id": "IN-W103",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000803",
+      "pin_dob": "1993-04-15",
+      "balance": 5300
+    },
+    {
+      "wallet_id": "BD-W104",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000754",
+      "pin_dob": "1994-05-15",
+      "balance": 5400
+    },
+    {
+      "wallet_id": "IN-W104",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000804",
+      "pin_dob": "1994-05-15",
+      "balance": 5400
+    },
+    {
+      "wallet_id": "BD-W105",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000755",
+      "pin_dob": "1995-06-15",
+      "balance": 5500
+    },
+    {
+      "wallet_id": "IN-W105",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000805",
+      "pin_dob": "1995-06-15",
+      "balance": 5500
+    },
+    {
+      "wallet_id": "BD-W106",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000756",
+      "pin_dob": "1996-07-15",
+      "balance": 5600
+    },
+    {
+      "wallet_id": "IN-W106",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000806",
+      "pin_dob": "1996-07-15",
+      "balance": 5600
+    },
+    {
+      "wallet_id": "BD-W107",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000757",
+      "pin_dob": "1997-08-15",
+      "balance": 5700
+    },
+    {
+      "wallet_id": "IN-W107",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000807",
+      "pin_dob": "1997-08-15",
+      "balance": 5700
+    },
+    {
+      "wallet_id": "BD-W108",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000758",
+      "pin_dob": "1998-01-15",
+      "balance": 5800
+    },
+    {
+      "wallet_id": "IN-W108",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000808",
+      "pin_dob": "1998-01-15",
+      "balance": 5800
+    },
+    {
+      "wallet_id": "BD-W109",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000759",
+      "pin_dob": "1990-02-15",
+      "balance": 5900
+    },
+    {
+      "wallet_id": "IN-W109",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000809",
+      "pin_dob": "1990-02-15",
+      "balance": 5900
+    },
+    {
+      "wallet_id": "BD-W110",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000760",
+      "pin_dob": "1991-03-15",
+      "balance": 6000
+    },
+    {
+      "wallet_id": "IN-W110",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000810",
+      "pin_dob": "1991-03-15",
+      "balance": 6000
+    },
+    {
+      "wallet_id": "BD-W111",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000761",
+      "pin_dob": "1992-04-15",
+      "balance": 6100
+    },
+    {
+      "wallet_id": "IN-W111",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000811",
+      "pin_dob": "1992-04-15",
+      "balance": 6100
+    },
+    {
+      "wallet_id": "BD-W112",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000762",
+      "pin_dob": "1993-05-15",
+      "balance": 6200
+    },
+    {
+      "wallet_id": "IN-W112",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000812",
+      "pin_dob": "1993-05-15",
+      "balance": 6200
+    },
+    {
+      "wallet_id": "BD-W113",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000763",
+      "pin_dob": "1994-06-15",
+      "balance": 6300
+    },
+    {
+      "wallet_id": "IN-W113",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000813",
+      "pin_dob": "1994-06-15",
+      "balance": 6300
+    },
+    {
+      "wallet_id": "BD-W114",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000764",
+      "pin_dob": "1995-07-15",
+      "balance": 6400
+    },
+    {
+      "wallet_id": "IN-W114",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000814",
+      "pin_dob": "1995-07-15",
+      "balance": 6400
+    },
+    {
+      "wallet_id": "BD-W115",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000765",
+      "pin_dob": "1996-08-15",
+      "balance": 6500
+    },
+    {
+      "wallet_id": "IN-W115",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000815",
+      "pin_dob": "1996-08-15",
+      "balance": 6500
+    },
+    {
+      "wallet_id": "BD-W116",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000766",
+      "pin_dob": "1997-01-15",
+      "balance": 6600
+    },
+    {
+      "wallet_id": "IN-W116",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000816",
+      "pin_dob": "1997-01-15",
+      "balance": 6600
+    },
+    {
+      "wallet_id": "BD-W117",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000767",
+      "pin_dob": "1998-02-15",
+      "balance": 6700
+    },
+    {
+      "wallet_id": "IN-W117",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000817",
+      "pin_dob": "1998-02-15",
+      "balance": 6700
+    },
+    {
+      "wallet_id": "BD-W118",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000768",
+      "pin_dob": "1990-03-15",
+      "balance": 6800
+    },
+    {
+      "wallet_id": "IN-W118",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000818",
+      "pin_dob": "1990-03-15",
+      "balance": 6800
+    },
+    {
+      "wallet_id": "BD-W119",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000769",
+      "pin_dob": "1991-04-15",
+      "balance": 6900
+    },
+    {
+      "wallet_id": "IN-W119",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000819",
+      "pin_dob": "1991-04-15",
+      "balance": 6900
+    },
+    {
+      "wallet_id": "BD-W120",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000770",
+      "pin_dob": "1992-05-15",
+      "balance": 7000
+    },
+    {
+      "wallet_id": "IN-W120",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000820",
+      "pin_dob": "1992-05-15",
+      "balance": 7000
+    },
+    {
+      "wallet_id": "BD-W121",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000771",
+      "pin_dob": "1993-06-15",
+      "balance": 7100
+    },
+    {
+      "wallet_id": "IN-W121",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000821",
+      "pin_dob": "1993-06-15",
+      "balance": 7100
+    },
+    {
+      "wallet_id": "BD-W122",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000772",
+      "pin_dob": "1994-07-15",
+      "balance": 7200
+    },
+    {
+      "wallet_id": "IN-W122",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000822",
+      "pin_dob": "1994-07-15",
+      "balance": 7200
+    },
+    {
+      "wallet_id": "BD-W123",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000773",
+      "pin_dob": "1995-08-15",
+      "balance": 7300
+    },
+    {
+      "wallet_id": "IN-W123",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000823",
+      "pin_dob": "1995-08-15",
+      "balance": 7300
+    },
+    {
+      "wallet_id": "BD-W124",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000774",
+      "pin_dob": "1996-01-15",
+      "balance": 7400
+    },
+    {
+      "wallet_id": "IN-W124",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000824",
+      "pin_dob": "1996-01-15",
+      "balance": 7400
+    },
+    {
+      "wallet_id": "BD-W125",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000775",
+      "pin_dob": "1997-02-15",
+      "balance": 7500
+    },
+    {
+      "wallet_id": "IN-W125",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000825",
+      "pin_dob": "1997-02-15",
+      "balance": 7500
+    },
+    {
+      "wallet_id": "BD-W126",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000776",
+      "pin_dob": "1998-03-15",
+      "balance": 7600
+    },
+    {
+      "wallet_id": "IN-W126",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000826",
+      "pin_dob": "1998-03-15",
+      "balance": 7600
+    },
+    {
+      "wallet_id": "BD-W127",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000777",
+      "pin_dob": "1990-04-15",
+      "balance": 7700
+    },
+    {
+      "wallet_id": "IN-W127",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000827",
+      "pin_dob": "1990-04-15",
+      "balance": 7700
+    },
+    {
+      "wallet_id": "BD-W128",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000778",
+      "pin_dob": "1991-05-15",
+      "balance": 7800
+    },
+    {
+      "wallet_id": "IN-W128",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000828",
+      "pin_dob": "1991-05-15",
+      "balance": 7800
+    },
+    {
+      "wallet_id": "BD-W129",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000779",
+      "pin_dob": "1992-06-15",
+      "balance": 7900
+    },
+    {
+      "wallet_id": "IN-W129",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000829",
+      "pin_dob": "1992-06-15",
+      "balance": 7900
+    },
+    {
+      "wallet_id": "BD-W130",
+      "locale": "bn-BD",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "phone": "01000000780",
+      "pin_dob": "1993-07-15",
+      "balance": 8000
+    },
+    {
+      "wallet_id": "IN-W130",
+      "locale": "bn-IN",
+      "currency": "INR",
+      "symbol": "\u20b9",
+      "phone": "01000000830",
+      "pin_dob": "1993-07-15",
+      "balance": 8000
+    }
+  ],
+  "orders": []
+}

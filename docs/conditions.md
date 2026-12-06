@@ -1,6 +1,18 @@
-# Conditions
+# Conditions (`C0`–`C13` · `BanglaTau-1000` `v10.0.0`)
 
-C0 English user / English policy / English tools.
-C1 Bangla user / English policy / English tools.
-C2 Banglish (noisy) user / English policy / English tools.
-C3 Bangla user / Bangla policy / Bangla tools.
+| ID | Slug | User Modality / Dialogue | Policy + Tool Environment |
+|---|---|---|---|
+| **C0** | `en` | English | English SOP + English tools |
+| **C1** | `bn-user` | Bangla | English SOP + English tools |
+| **C2** | `banglish-user` | Banglish (noisy) | English SOP + English tools |
+| **C3** | `bn-full` | Bangla / mixed | Bangla SOP + Bangla tool descriptions |
+| **C4** | `en-bn-policy` | English | Bangla SOP + Bangla tool descriptions |
+| **C5** | `code-switch-heavy` | Heavy intra-utterance code-switching | English SOP + English tools |
+| **C6** | `asr-noisy-bn` | ASR-corrupted Bangla text | Bangla SOP + Bangla tools |
+| **C7** | `vision-doc` | Bangla + synthetic image receipts/LCDs | Multimodal vision verification |
+| **C8** | `voice-telephony` | 8 kHz telephony spoken Bangla | Spoken number & STT evaluation |
+| **C9** | `policy-rag` | Bangla / mixed | **No SOP in prompt** — KB circular retrieval (`search_policy_kb`, `get_policy_doc`) |
+| **C10** | `web-gui` | Bangla / mixed | Local browser portals (`axtree` / `som` / `hybrid`) |
+| **C11** | `terminal-ops` | Bangla / mixed | Isolated offline `/workspace` CLI shell (`run_shell`) |
+| **C12** | `full-duplex` | Streaming barge-in voice + regional dialects | 40 ms frame clock + spoken entity capture |
+| **C13** | `swarm-chaos` | Multi-MCP distributed workflows | Seeded Chaos Proxy (4–6 MCP servers) & Forge |

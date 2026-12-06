@@ -1,0 +1,57 @@
+{
+  "version": "v10.0-crossborder",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "10.0.0",
+  "conditions": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "total_tasks": 60,
+  "per_domain_counts": {
+    "crossborder_seba": 60
+  },
+  "per_domain_splits": {
+    "crossborder_seba": {
+      "script": {
+        "bangla": 30,
+        "mixed": 30
+      },
+      "address_form": {
+        "apni": 20,
+        "tui": 20,
+        "tumi": 20
+      },
+      "noise": {
+        "high": 18,
+        "low": 24,
+        "med": 18
+      },
+      "difficulty": {
+        "easy": 40,
+        "hard": 20
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 3 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v10.0-crossborder/domains/crossborder_seba/tasks.jsonl": "sha256:684a1477b52d61979f053c8fcdfc73789358883181c71c303617a45ccaa52063",
+    "eval/v10.0-crossborder/domains/crossborder_seba/db.json": "sha256:f2dcd6cfebf3283a206cb7b62db4fd4689e1ceabfc7e19015ef300a5e9f9fc1d",
+    "eval/v10.0-crossborder/domains/crossborder_seba/policy.en.md": "sha256:d1fd36bbd645d1770f504433f52a2fef896c195f3d9a0a2abea3db1431db77d2",
+    "eval/v10.0-crossborder/domains/crossborder_seba/policy.bn.md": "sha256:450101f507fa857e7670f76738520159a900b50c6c0b990ae268ba7d7d233442",
+    "eval/v10.0-crossborder/domains/crossborder_seba/tools.py": "sha256:8c48a0c3b22131f563bd3e2c798585a4bb4a6f54d6e300759ecb0ca475305240"
+  },
+  "domains_root": "eval/v10.0-crossborder/domains",
+  "enforce_split_balance": false
+}

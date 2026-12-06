@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "results/submissions/*.json"
+      - "results/submissions/*.tar.gz"
       - ".github/workflows/validate-submission.yml"
 
 jobs:
@@ -14,16 +15,19 @@ jobs:
       - uses: astral-sh/setup-uv@v3
       - run: uv python install 3.12
       - run: uv sync --locked --extra dev --python 3.12
-      - name: Validate submitted result JSON provenance & non-dry-run rules
+      - name: Validate submitted result JSON & cryptographic attestation bundles
         run: |
           uv run --no-sync python -c '
           import json, sys
           from pathlib import Path
+          from banglatau.attest import verify_attestation_bundle
           from banglatau.leaderboard import _validate_provenance, _entry_from_result
 
           sub_dir = Path("results/submissions")
           files = sorted(sub_dir.glob("*.json")) if sub_dir.exists() else []
+          bundles = sorted(sub_dir.glob("*.tar.gz")) if sub_dir.exists() else []
           errors = []
+          badges = {}
           for f in files:
               data = json.loads(f.read_text(encoding="utf-8"))
               if data.get("dry_run"):
@@ -33,9 +37,14 @@ jobs:
                   errors.append(f"{f}: provenance check failed ({reason})")
               if _entry_from_result(data) is None:
                   errors.append(f"{f}: missing required leaderboard fields")
+          for b in bundles:
+              ver = verify_attestation_bundle(b)
+              badges[b.name] = ver.badge
+              if not ver.ok:
+                  errors.extend(f"{b}: {err}" for err in ver.errors)
           if errors:
               for e in errors:
                   print(e, file=sys.stderr)
               raise SystemExit(1)
-          print(f"Validated {len(files)} submission file(s).")
+          print(json.dumps({"validated_json": len(files), "validated_bundles": len(bundles), "badges": badges}, indent=2))
           '

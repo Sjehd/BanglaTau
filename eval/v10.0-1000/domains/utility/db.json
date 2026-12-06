@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "brand": "BidyutPay",
+    "currency": "BDT",
+    "today": "2026-11-28"
+  },
+  "tariff_schedule": {
+    "demand_charge_bdt": 42,
+    "emergency_credit_bdt": 200,
+    "emergency_threshold_bdt": 20,
+    "slabs": [
+      {
+        "range": "1-75",
+        "rate": 5
+      },
+      {
+        "range": "76-200",
+        "rate": 7
+      },
+      {
+        "range": "201+",
+        "rate": 10
+      }
+    ]
+  },
+  "meters": [
+    {
+      "meter_no": "MTR-200101",
+      "holder_name": "Mahbubul Alam",
+      "phone": "01000000401",
+      "nid_last4": "5117",
+      "dob": "1981-02-12",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 275,
+      "demand_charge_due": 42,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200102",
+      "holder_name": "Rasheda Khatun",
+      "phone": "01000000402",
+      "nid_last4": "5134",
+      "dob": "1982-03-13",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 370,
+      "demand_charge_due": 0,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200103",
+      "holder_name": "Ziaur Rahman",
+      "phone": "01000000403",
+      "nid_last4": "5151",
+      "dob": "1983-04-14",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 465,
+      "demand_charge_due": 42,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200104",
+      "holder_name": "Tahmina Sultana",
+      "phone": "01000000404",
+      "nid_last4": "5168",
+      "dob": "1984-05-15",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 560,
+      "demand_charge_due": 0,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200105",
+      "holder_name": "Mizanur Chowdhury",
+      "phone": "01000000405",
+      "nid_last4": "5185",
+      "dob": "1985-06-16",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 655,
+      "demand_charge_due": 42,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200106",
+      "holder_name": "Lutfun Nahar",
+      "phone": "01000000406",
+      "nid_last4": "5202",
+      "dob": "1986-07-17",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 750,
+      "demand_charge_due": 0,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200107",
+      "holder_name": "Shamsul Haque",
+      "phone": "01000000407",
+      "nid_last4": "5219",
+      "dob": "1987-08-18",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 12,
+      "demand_charge_due": 42,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200108",
+      "holder_name": "Dilruba Yasmin",
+      "phone": "01000000408",
+      "nid_last4": "5236",
+      "dob": "1988-01-11",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 12,
+      "demand_charge_due": 0,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200109",
+      "holder_name": "Mostafizur Siddiqui",
+      "phone": "01000000409",
+      "nid_last4": "5253",
+      "dob": "1989-02-12",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 12,
+      "demand_charge_due": 42,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200110",
+      "holder_name": "Nargis Parveen",
+      "phone": "01000000410",
+      "nid_last4": "5270",
+      "dob": "1990-03-13",
+      "tariff": "residential",
+      "status": "locked_tamper",
+      "balance": 1130,
+      "demand_charge_due": 0,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200111",
+      "holder_name": "Anwarul Kabir",
+      "phone": "01000000411",
+      "nid_last4": "5287",
+      "dob": "1991-04-14",
+      "tariff": "residential",
+      "status": "locked_tamper",
+      "balance": 1225,
+      "demand_charge_due": 42,
+      "emergency_active": false,
+      "emergency_owed": 0
+    },
+    {
+      "meter_no": "MTR-200112",
+      "holder_name": "Selina Akhter",
+      "phone": "01000000412",
+      "nid_last4": "5304",
+      "dob": "1992-05-15",
+      "tariff": "residential",
+      "status": "active",
+      "balance": 1320,
+      "demand_charge_due": 0,
+      "emergency_active": true,
+      "emergency_owed": 200
+    }
+  ],
+  "topups": [
+    {
+      "topup_id": "UT-6001",
+      "meter_no": "MTR-200101",
+      "gross_amount": 600,
+      "deductions": 42,
+      "net_energy_bdt": 558,
+      "method": "shaplapay",
+      "token_20": "2180-2373-7850-6319-9703",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6002",
+      "meter_no": "MTR-200102",
+      "gross_amount": 700,
+      "deductions": 42,
+      "net_energy_bdt": 658,
+      "method": "shaplapay",
+      "token_20": "9287-4863-7460-1731-4344",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6003",
+      "meter_no": "MTR-200103",
+      "gross_amount": 800,
+      "deductions": 42,
+      "net_energy_bdt": 758,
+      "method": "shaplapay",
+      "token_20": "5230-3192-0177-6441-8504",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6004",
+      "meter_no": "MTR-200104",
+      "gross_amount": 900,
+      "deductions": 42,
+      "net_energy_bdt": 858,
+      "method": "shaplapay",
+      "token_20": "7592-0625-2364-4684-4272",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6005",
+      "meter_no": "MTR-200105",
+      "gross_amount": 1000,
+      "deductions": 42,
+      "net_energy_bdt": 958,
+      "method": "shaplapay",
+      "token_20": "1133-1537-8247-0338-5533",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6006",
+      "meter_no": "MTR-200106",
+      "gross_amount": 1100,
+      "deductions": 42,
+      "net_energy_bdt": 1058,
+      "method": "shaplapay",
+      "token_20": "0955-0450-9602-0969-5130",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6007",
+      "meter_no": "MTR-200107",
+      "gross_amount": 1200,
+      "deductions": 42,
+      "net_energy_bdt": 1158,
+      "method": "shaplapay",
+      "token_20": "0929-4635-4449-0735-3355",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6008",
+      "meter_no": "MTR-200108",
+      "gross_amount": 1300,
+      "deductions": 42,
+      "net_energy_bdt": 1258,
+      "method": "shaplapay",
+      "token_20": "7035-4700-3424-8307-0966",
+      "regenerated_count": 0
+    },
+    {
+      "topup_id": "UT-6009",
+      "meter_no": "MTR-200109",
+      "gross_amount": 1400,
+      "deductions": 42,
+      "net_energy_bdt": 1358,
+      "method": "shaplapay",
+      "token_20": "4543-3543-7553-7783-4191",
+      "regenerated_count": 0
+    }
+  ],
+  "unlock_tickets": [],
+  "counters": {
+    "topup": 6010,
+    "unlock": 9000
+  }
+}

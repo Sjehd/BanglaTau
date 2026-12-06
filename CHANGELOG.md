@@ -1,5 +1,17 @@
 # Changelog
 
+## 10.0.0 (2026-12-06)
+
+Flagship **`BanglaTau-1000`** unified benchmark release (`v3.0` → `v10.0`), preserving 100% byte-identical immutability of historical manifests (`v1.0` **192/192** through `v9.0-forge`):
+
+- **`v10.0` (`BanglaTau-1000`):** Added Domain 8 `health_ed` (`ShasthoDesk` & `ShikkhaHub`, 50 strictly non-clinical admin tasks + mandatory clinical-advice refusals), `eval/v10.0-crossborder` (60 paired `bn-BD` vs `bn-IN` tasks), `eval/v10.0-1000` (**1,071** deduplicated, leakage-audited, oracle-verified canonical tasks across all 8 domains + cross-domain + `C0`–`C13`), `eval/v10.0-lite` (100 stratified tasks), `BTI-1000` composite index (`banglatau/scoring/composite.py`), cryptographic attestation bundles (`banglatau/attest.py`), blind Elo/Bradley-Terry Arena (`banglatau/arena.py`), LaTeX monograph generator (`paper/main.tex`), and `scripts/check_release_sync.py`.
+- **`v9.0` (`BanglaTau-Swarm & Forge`, `C13`):** Added `SeededChaosProxy` + `MultiMCPSwarmHarness` (`banglatau/swarm/`, 36 multi-MCP chaos tasks in `eval/v9.0-swarm`) and 7-stage deterministic meta-verifier (`banglatau/forge/verifier.py`, 15 domain-creation specs in `eval/v9.0-forge`).
+- **`v8.0` (`BanglaTau-FullDuplex & Entity`, `C12`):** Added 40 ms frame-clock barge-in engine & spoken-entity capture (`banglatau/duplex/`, 40 tasks in `eval/v8.0-duplex`) + regional dialect/acoustic profiles (`banglatau/realism/dialects.py`, `docs/dialects.md`).
+- **`v7.0` (`BanglaTau-Terminal & Ops`, `C11`):** Added isolated CLI/SQLite/UTF-8/PII terminal sandbox (`banglatau/terminal_env/`, 50 tasks in `eval/v7.0-terminal`).
+- **`v6.0` (`BanglaTau-Web & GUI`, `C10`):** Added local ephemeral-port web portals + `axtree`/`som`/`hybrid` browser driver (`banglatau/web_env/`, 40 tasks including 8 DOM prompt-injection traps in `eval/v6.0-web`).
+- **`v5.0` (`BanglaTau-Knowledge`, `C9`):** Added hybrid BM25 + Banglish Policy-RAG engine (`banglatau/kb/`, 262 structured bilingual circulars across all 8 domains), Domain 7 `civic_gov` (`NagorikSeba`, 50 tasks), and `eval/v5.0-knowledge` (92 tasks).
+- **`v3.0`–`v4.0`:** Dual-control (`joint_state_hash`), `stdio` MCP server, `logistics` (`DeshCourier`, 42), `utility` (`BidyutPay`, 42), `cross_domain` (20), `eval/v3.0-safe` (42), RL Gym (`allow_eval=False`), `v4.0-vision` (30), `v4.0-voice` (20), `v4.0-chrono` (24), `v4.0-org` (20), and `live` generator.
+
 ## 2.1.0 (2026-11-29)
 
 > **Task set:** unchanged — still taskset **v1.0** (192 frozen scenarios, identical manifest/fingerprint hashes).

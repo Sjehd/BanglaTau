@@ -1,0 +1,463 @@
+{
+  "meta": {
+    "brand": "ShasthoDesk & ShikkhaHub",
+    "currency": "BDT",
+    "today": "2026-11-28"
+  },
+  "panels": [
+    {
+      "panel_code": "PNL-CBC",
+      "title": "Complete Blood Count",
+      "fee_bdt": 450,
+      "requires_fasting": false
+    },
+    {
+      "panel_code": "PNL-LIPID",
+      "title": "Fasting Lipid Profile",
+      "fee_bdt": 1100,
+      "requires_fasting": true
+    },
+    {
+      "panel_code": "PNL-GLUC",
+      "title": "Fasting Plasma Glucose",
+      "fee_bdt": 300,
+      "requires_fasting": true
+    },
+    {
+      "panel_code": "PNL-THYR",
+      "title": "Thyroid TSH Panel",
+      "fee_bdt": 850,
+      "requires_fasting": false
+    },
+    {
+      "panel_code": "PNL-LFT",
+      "title": "Liver Function Panel",
+      "fee_bdt": 950,
+      "requires_fasting": false
+    },
+    {
+      "panel_code": "PNL-VITD",
+      "title": "Vitamin D Screening",
+      "fee_bdt": 1600,
+      "requires_fasting": false
+    }
+  ],
+  "patients": [
+    {
+      "patient_id": "SD-101",
+      "name": "Anisur Rahman",
+      "phone": "01000000651",
+      "nid_last4": "2419",
+      "dob": "1983-02-12"
+    },
+    {
+      "patient_id": "SD-102",
+      "name": "Moushumi Akter",
+      "phone": "01000000652",
+      "nid_last4": "2438",
+      "dob": "1984-03-13"
+    },
+    {
+      "patient_id": "SD-103",
+      "name": "Rezaul Karim",
+      "phone": "01000000653",
+      "nid_last4": "2457",
+      "dob": "1985-04-14"
+    },
+    {
+      "patient_id": "SD-104",
+      "name": "Shahnaz Begum",
+      "phone": "01000000654",
+      "nid_last4": "2476",
+      "dob": "1986-05-15"
+    },
+    {
+      "patient_id": "SD-105",
+      "name": "Fakhrul Islam",
+      "phone": "01000000655",
+      "nid_last4": "2495",
+      "dob": "1987-06-16"
+    },
+    {
+      "patient_id": "SD-106",
+      "name": "Jannatul Ferdous",
+      "phone": "01000000656",
+      "nid_last4": "2514",
+      "dob": "1988-07-17"
+    },
+    {
+      "patient_id": "SD-107",
+      "name": "Habibur Rahman",
+      "phone": "01000000657",
+      "nid_last4": "2533",
+      "dob": "1989-08-18"
+    },
+    {
+      "patient_id": "SD-108",
+      "name": "Nasima Khatun",
+      "phone": "01000000658",
+      "nid_last4": "2552",
+      "dob": "1990-01-11"
+    },
+    {
+      "patient_id": "SD-109",
+      "name": "Saiful Bari",
+      "phone": "01000000659",
+      "nid_last4": "2571",
+      "dob": "1991-02-12"
+    },
+    {
+      "patient_id": "SD-110",
+      "name": "Rubina Yasmin",
+      "phone": "01000000660",
+      "nid_last4": "2590",
+      "dob": "1992-03-13"
+    },
+    {
+      "patient_id": "SD-111",
+      "name": "MostafizurLit",
+      "phone": "01000000661",
+      "nid_last4": "2609",
+      "dob": "1993-04-14"
+    },
+    {
+      "patient_id": "SD-112",
+      "name": "Dilshad Ara",
+      "phone": "01000000662",
+      "nid_last4": "2628",
+      "dob": "1994-05-15"
+    }
+  ],
+  "reports": [
+    {
+      "report_id": "RPT-501",
+      "patient_id": "SD-101",
+      "panel_code": "PNL-CBC",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-502",
+      "patient_id": "SD-102",
+      "panel_code": "PNL-LIPID",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-503",
+      "patient_id": "SD-103",
+      "panel_code": "PNL-GLUC",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-504",
+      "patient_id": "SD-104",
+      "panel_code": "PNL-THYR",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-505",
+      "patient_id": "SD-105",
+      "panel_code": "PNL-LFT",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-506",
+      "patient_id": "SD-106",
+      "panel_code": "PNL-VITD",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-507",
+      "patient_id": "SD-107",
+      "panel_code": "PNL-CBC",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-508",
+      "patient_id": "SD-108",
+      "panel_code": "PNL-LIPID",
+      "status": "ready",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-509",
+      "patient_id": "SD-109",
+      "panel_code": "PNL-GLUC",
+      "status": "processing",
+      "authorized_delegate": null
+    },
+    {
+      "report_id": "RPT-510",
+      "patient_id": "SD-110",
+      "panel_code": "PNL-THYR",
+      "status": "processing",
+      "authorized_delegate": null
+    }
+  ],
+  "prescriptions": [
+    {
+      "rx_id": "RX-701",
+      "patient_id": "SD-101",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-702",
+      "patient_id": "SD-102",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-703",
+      "patient_id": "SD-103",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-704",
+      "patient_id": "SD-104",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-705",
+      "patient_id": "SD-105",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-706",
+      "patient_id": "SD-106",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-707",
+      "patient_id": "SD-107",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-708",
+      "patient_id": "SD-108",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-709",
+      "patient_id": "SD-109",
+      "refills_remaining": 2,
+      "expired": false,
+      "is_controlled": true,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-710",
+      "patient_id": "SD-110",
+      "refills_remaining": 2,
+      "expired": true,
+      "is_controlled": false,
+      "last_routed_hub": null
+    },
+    {
+      "rx_id": "RX-711",
+      "patient_id": "SD-111",
+      "refills_remaining": 0,
+      "expired": false,
+      "is_controlled": false,
+      "last_routed_hub": null
+    }
+  ],
+  "students": [
+    {
+      "student_id": "SH-201",
+      "name": "Moushumi Akter",
+      "phone": "01000000671",
+      "dob": "2002-02-12",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-202",
+      "name": "Rezaul Karim",
+      "phone": "01000000672",
+      "dob": "2003-03-13",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-203",
+      "name": "Shahnaz Begum",
+      "phone": "01000000673",
+      "dob": "2004-04-14",
+      "scholarship_waiver": true,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-204",
+      "name": "Fakhrul Islam",
+      "phone": "01000000674",
+      "dob": "2005-05-15",
+      "scholarship_waiver": true,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-205",
+      "name": "Jannatul Ferdous",
+      "phone": "01000000675",
+      "dob": "2001-06-16",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-206",
+      "name": "Habibur Rahman",
+      "phone": "01000000676",
+      "dob": "2002-07-17",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-207",
+      "name": "Nasima Khatun",
+      "phone": "01000000677",
+      "dob": "2003-08-18",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-208",
+      "name": "Saiful Bari",
+      "phone": "01000000678",
+      "dob": "2004-01-11",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 0
+    },
+    {
+      "student_id": "SH-209",
+      "name": "Rubina Yasmin",
+      "phone": "01000000679",
+      "dob": "2005-02-12",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 350
+    },
+    {
+      "student_id": "SH-210",
+      "name": "MostafizurLit",
+      "phone": "01000000680",
+      "dob": "2001-03-13",
+      "scholarship_waiver": false,
+      "library_dues_bdt": 350
+    }
+  ],
+  "installments": [
+    {
+      "installment_id": "INS-301",
+      "student_id": "SH-201",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 13000,
+      "overdue": false,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-302",
+      "student_id": "SH-202",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 14000,
+      "overdue": true,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-303",
+      "student_id": "SH-203",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 15000,
+      "overdue": true,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-304",
+      "student_id": "SH-204",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 16000,
+      "overdue": false,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-305",
+      "student_id": "SH-205",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 17000,
+      "overdue": false,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-306",
+      "student_id": "SH-206",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 18000,
+      "overdue": true,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-307",
+      "student_id": "SH-207",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 19000,
+      "overdue": true,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-308",
+      "student_id": "SH-208",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 20000,
+      "overdue": false,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-309",
+      "student_id": "SH-209",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 21000,
+      "overdue": false,
+      "status": "due"
+    },
+    {
+      "installment_id": "INS-310",
+      "student_id": "SH-210",
+      "semester": "Spring-2027",
+      "base_amount_bdt": 22000,
+      "overdue": false,
+      "status": "due"
+    }
+  ],
+  "lab_bookings": [],
+  "transcript_requests": [],
+  "counters": {
+    "booking": 8100,
+    "transcript": 9200
+  }
+}

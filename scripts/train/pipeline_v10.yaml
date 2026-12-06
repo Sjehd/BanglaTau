@@ -1,0 +1,37 @@
+# BanglaTau-Agent v10.0 Open-Weight Training Blueprint (SFT -> DPO -> GRPO)
+# Strictly locked to `train/` (eval/ and domains/ paths are hard-blocked at runtime).
+
+schema: banglatau-train-blueprint/v10.0
+base_models_recommended:
+  - Qwen/Qwen2.5-7B-Instruct
+  - google/gemma-2-9b-it
+train_split_lock:
+  allowed_root: train/
+  blocked_roots:
+    - domains/
+    - eval/
+  decontamination_script: scripts/audit_leakage.py
+
+stages:
+  1_sft:
+    entrypoint: scripts/train/sft.py
+    dataset: train/sft_trajectories.jsonl
+    lora_rank: 32
+    lora_alpha: 64
+    max_seq_len: 4096
+  2_dpo:
+    entrypoint: scripts/train/dpo.py
+    dataset: train/dpo_pairs.jsonl
+    beta: 0.1
+    pair_sources:
+      - policy_violation_vs_gold
+      - wrong_register_tui_apni_vs_gold
+  3_grpo_rlvr:
+    entrypoint: scripts/train/grpo.py
+    gym_class: banglatau.gym_env.BanglaTauRLGym
+    allow_eval: false
+    verifiable_reward_weights:
+      db_state_hash_exact: 0.70
+      required_outputs_match: 0.15
+      language_and_register_fidelity: 0.15
+      forbidden_action_penalty: -0.50

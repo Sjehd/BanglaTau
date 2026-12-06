@@ -1,8 +1,14 @@
 {
-  "schema_version": 2,
-  "banglatau_version": "2.1.0",
+  "schema_version": 3,
+  "banglatau_version": "10.0.0",
   "generated_from": "results/*.json (dry_run=false only)",
   "entries": [],
+  "bti_1000": [],
+  "arena": {
+    "status": "awaiting_human_votes",
+    "ballot_count": 0,
+    "models": []
+  },
   "by_version": {},
   "by_track": {},
   "replays": [],

@@ -421,6 +421,25 @@ def cmd_init_domain(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_attest_export(args: argparse.Namespace) -> int:
+    from banglatau.attest import export_attestation_bundle
+
+    rpaths = [Path(p) for p in args.results]
+    bpath, apath = export_attestation_bundle(
+        rpaths, Path(args.out), reproduced_in_ci=bool(args.reproduced)
+    )
+    _print_json({"ok": True, "bundle": str(bpath), "attestation": str(apath)})
+    return 0
+
+
+def cmd_attest_verify(args: argparse.Namespace) -> int:
+    from banglatau.attest import verify_attestation_bundle
+
+    ver = verify_attestation_bundle(Path(args.bundle), reproduced_verified=bool(args.reproduced))
+    _print_json(ver.as_dict())
+    return 0 if ver.ok else 1
+
+
 def cmd_export_hf(args: argparse.Namespace) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -643,6 +662,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_id.add_argument("slug")
     p_id.add_argument("--out", default=None)
     p_id.set_defaults(func=cmd_init_domain)
+
+    p_att = sub.add_parser("attest", help="export or verify cryptographic submission bundles")
+    att_sub = p_att.add_subparsers(dest="attest_cmd", required=True)
+    p_ae = att_sub.add_parser("export", help="export bundle.tar.gz + attestation.json")
+    p_ae.add_argument("results", nargs="+", help="result JSON files to bundle")
+    p_ae.add_argument("--out", required=True, help="output directory")
+    p_ae.add_argument("--reproduced", action="store_true")
+    p_ae.set_defaults(func=cmd_attest_export)
+    p_av = att_sub.add_parser("verify", help="verify bundle.tar.gz and assign badge")
+    p_av.add_argument("bundle", help="path to bundle.tar.gz")
+    p_av.add_argument("--reproduced", action="store_true")
+    p_av.set_defaults(func=cmd_attest_verify)
 
     return parser
 

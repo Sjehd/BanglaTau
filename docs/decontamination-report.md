@@ -15,7 +15,7 @@ Status: **PASS**
 
 | Metric | Count |
 |---|---:|
-| `eval_tasks_scanned` | 919 |
+| `eval_tasks_scanned` | 2200 |
 | `train_tasks_scanned` | 2560 |
 | `exact_instruction_hits` | 0 |
 | `word_8gram_hits` | 0 |

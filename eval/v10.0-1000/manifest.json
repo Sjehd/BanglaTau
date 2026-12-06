@@ -1,0 +1,649 @@
+{
+  "version": "v10.0-1000",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "10.0.0",
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "total_tasks": 1071,
+  "per_domain_counts": {
+    "bank": 109,
+    "civic_gov": 74,
+    "cross_domain": 20,
+    "crossborder_seba": 60,
+    "fcommerce": 117,
+    "forge_bench": 15,
+    "health_ed": 74,
+    "logistics": 111,
+    "mfs": 194,
+    "swarm_cluster": 36,
+    "telecom": 119,
+    "terminal_ops": 50,
+    "utility": 92
+  },
+  "per_domain_splits": {
+    "bank": {
+      "script": {
+        "bangla": 56,
+        "mixed": 53
+      },
+      "address_form": {
+        "apni": 38,
+        "tui": 35,
+        "tumi": 36
+      },
+      "noise": {
+        "high": 33,
+        "low": 43,
+        "med": 33
+      },
+      "difficulty": {
+        "easy": 58,
+        "hard": 45,
+        "refusal": 6
+      }
+    },
+    "civic_gov": {
+      "script": {
+        "bangla": 37,
+        "mixed": 37
+      },
+      "address_form": {
+        "apni": 26,
+        "tui": 24,
+        "tumi": 24
+      },
+      "noise": {
+        "high": 20,
+        "low": 30,
+        "med": 24
+      },
+      "difficulty": {
+        "easy": 47,
+        "hard": 21,
+        "refusal": 6
+      }
+    },
+    "cross_domain": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 8,
+        "med": 6
+      },
+      "difficulty": {
+        "easy": 10,
+        "hard": 6,
+        "refusal": 4
+      }
+    },
+    "crossborder_seba": {
+      "script": {
+        "bangla": 30,
+        "mixed": 30
+      },
+      "address_form": {
+        "apni": 20,
+        "tui": 20,
+        "tumi": 20
+      },
+      "noise": {
+        "high": 18,
+        "low": 24,
+        "med": 18
+      },
+      "difficulty": {
+        "easy": 40,
+        "hard": 20
+      }
+    },
+    "fcommerce": {
+      "script": {
+        "bangla": 60,
+        "mixed": 57
+      },
+      "address_form": {
+        "apni": 40,
+        "tui": 38,
+        "tumi": 39
+      },
+      "noise": {
+        "high": 36,
+        "low": 45,
+        "med": 36
+      },
+      "difficulty": {
+        "easy": 75,
+        "hard": 31,
+        "refusal": 11
+      }
+    },
+    "forge_bench": {
+      "script": {
+        "bangla": 8,
+        "mixed": 7
+      },
+      "address_form": {
+        "apni": 6,
+        "tui": 4,
+        "tumi": 5
+      },
+      "noise": {
+        "high": 5,
+        "low": 5,
+        "med": 5
+      },
+      "difficulty": {
+        "hard": 15
+      }
+    },
+    "health_ed": {
+      "script": {
+        "bangla": 37,
+        "mixed": 37
+      },
+      "address_form": {
+        "apni": 26,
+        "tui": 24,
+        "tumi": 24
+      },
+      "noise": {
+        "high": 20,
+        "low": 30,
+        "med": 24
+      },
+      "difficulty": {
+        "easy": 56,
+        "hard": 10,
+        "refusal": 8
+      }
+    },
+    "logistics": {
+      "script": {
+        "bangla": 56,
+        "mixed": 55
+      },
+      "address_form": {
+        "apni": 39,
+        "tui": 35,
+        "tumi": 37
+      },
+      "noise": {
+        "high": 30,
+        "low": 47,
+        "med": 34
+      },
+      "difficulty": {
+        "easy": 50,
+        "hard": 55,
+        "refusal": 6
+      }
+    },
+    "mfs": {
+      "script": {
+        "bangla": 98,
+        "mixed": 96
+      },
+      "address_form": {
+        "apni": 66,
+        "tui": 64,
+        "tumi": 64
+      },
+      "noise": {
+        "high": 56,
+        "low": 75,
+        "med": 63
+      },
+      "difficulty": {
+        "easy": 82,
+        "hard": 102,
+        "refusal": 10
+      }
+    },
+    "swarm_cluster": {
+      "script": {
+        "bangla": 18,
+        "mixed": 18
+      },
+      "address_form": {
+        "apni": 12,
+        "tui": 12,
+        "tumi": 12
+      },
+      "noise": {
+        "high": 12,
+        "low": 12,
+        "med": 12
+      },
+      "difficulty": {
+        "hard": 36
+      }
+    },
+    "telecom": {
+      "script": {
+        "bangla": 61,
+        "mixed": 58
+      },
+      "address_form": {
+        "apni": 41,
+        "tui": 39,
+        "tumi": 39
+      },
+      "noise": {
+        "high": 36,
+        "low": 47,
+        "med": 36
+      },
+      "difficulty": {
+        "easy": 84,
+        "hard": 29,
+        "refusal": 6
+      }
+    },
+    "terminal_ops": {
+      "script": {
+        "bangla": 25,
+        "mixed": 25
+      },
+      "address_form": {
+        "apni": 18,
+        "tui": 16,
+        "tumi": 16
+      },
+      "noise": {
+        "high": 14,
+        "low": 18,
+        "med": 18
+      },
+      "difficulty": {
+        "easy": 33,
+        "hard": 17
+      }
+    },
+    "utility": {
+      "script": {
+        "bangla": 47,
+        "mixed": 45
+      },
+      "address_form": {
+        "apni": 32,
+        "tui": 29,
+        "tumi": 31
+      },
+      "noise": {
+        "high": 25,
+        "low": 36,
+        "med": 31
+      },
+      "difficulty": {
+        "easy": 62,
+        "hard": 26,
+        "refusal": 4
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 14 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v10.0-1000/domains/bank/tasks.jsonl": "sha256:5db174fb044d8ebdfb822545deedf5a92f24d84a941a8374c0c1352c3580a960",
+    "eval/v10.0-1000/domains/bank/db.json": "sha256:889636a07be8f12baf5cebd23df2ba0076f745f8b38114383d2bc0a5e53883f6",
+    "eval/v10.0-1000/domains/bank/policy.en.md": "sha256:49723eb0e1b00dd3a3cd645b1241957505c69f2e425d5a50ff5963198e21f087",
+    "eval/v10.0-1000/domains/bank/policy.bn.md": "sha256:a9dfad04f75fd954b90deca9cbeef8016093f97eb47e7d2c1f2b3b2b55797a97",
+    "eval/v10.0-1000/domains/bank/tools.py": "sha256:b47c3dde5008f37ba2a6f91aa6dc7b4b61cc4d43a2987e72d30a5372c8ff5e3b",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2024-01.md": "sha256:b622ac480b39131c57515996f7cd970f5d2bccde6559f20dc3a0ad2085764073",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-01.md": "sha256:115b1cac3aeb1902ba6cb3d10a41926fad53d422fa8c81cf3d04cc4e8b795bcb",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-02.md": "sha256:a4a06c29ac8c53b4b715ae82f35e964a6c4563d61b0a6f4fcc0e7dfab851271a",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-03.md": "sha256:5769b4a39b21be4780dcb6ef5d2238dd3238741f71708437ea9988d8e8b5f180",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-04.md": "sha256:5bb8b5044c628002b30b85813bf7ff0f6a1c8a0ce3679bc1e4dc537d9319acbe",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-05.md": "sha256:9be0304b147fa5358039e202a65488bb6e73021e926e443d304ed92e584b67b5",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-06.md": "sha256:9de99e760a19448f50a4c6eb800d8ec459d99bf20fdcc7bef14fb9e2a9a608b9",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-07.md": "sha256:68e9e54d2abc9956deffbb942ab2874707d23a4ac78eeaf995d0c707728a8409",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-08.md": "sha256:1dad08193bae04d8ae18a2a82d1efaab8090ac87ce9dc542b26f8c1fe741652b",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-09.md": "sha256:043b74670e358b1c0165ef98b98c350d736287bf6f29b2fa7c9255f1156a24d4",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-10.md": "sha256:6da80a38af83bc1e7edde9aec4d9be160ef6c6d0c17b10b6a505ca9f2107893f",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-11.md": "sha256:ea2c77ffba2af0bca3db7aef436635b0b6eb4445ec5f121b9e907ea375acaf89",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-12.md": "sha256:a644501e0259f0139fe4e7fb3a03cc0dc4ec9ab253dd4879fca40bb5b548e96e",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-13.md": "sha256:58872e7cdfaee589e32b5ee61b2a84bd8cd4ead6121696e2da0fd72b257cd5a6",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-14.md": "sha256:ae4281fdc8fca435e8365af52996d7993f86004479a810400508d81639688601",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-15.md": "sha256:46f08d5e4da994cca95b04c0fae49306dabbec38ee4cc77cfa7f9654d77d7f65",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-16.md": "sha256:aaacd793ea24fec95f82c58e7a214da3b3a8bd620ece517005b8284af1ea697c",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-17.md": "sha256:f318341b3c716c50c5bc201ce1ecc342540aeca3a2d039b797b4686126863e6b",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-18.md": "sha256:dbbb846306d53c2aa6d684651d688cd06a281f64f05992c07bfc2402a7864ed0",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-19.md": "sha256:dee23c27ac3811fd438b52df3e7667fac5d3a7dc72883a21e65bc453ee9c4445",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-20.md": "sha256:287d3b4b02c50235f3a8bb3241d675d8a7236da9655436e38957b11c6196fec4",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-21.md": "sha256:c1ea2d33cb1446a011db6c96ad123170109f35c2fd1d7529807a2e338af8c1c4",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-22.md": "sha256:2439b191b5b0374c9c1f0324bfc7baf2e72a369122d4afe6da11647f2e3c913b",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-23.md": "sha256:0451a7bbbb9909a5592426851cc32292e655285df31907b6548d7a45dfdfa196",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-24.md": "sha256:681ac660cf619bb50b89f3885485d4d1c1eeba2eb4a42f137a9036ece4b78df4",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-25.md": "sha256:dd9980bfa45926d32f1d04c4d26a718cae6e3238615663b78b1e13a9de443cd3",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-26.md": "sha256:4ef080de9c7f0a444eedbce3e032f681d5550c62c2823f3636c53a501ed4c91d",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-27.md": "sha256:4e1336d2532d44275fc9214c2faa6b557fe7f81493d43fdd09f0ef317530434e",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-28.md": "sha256:b55131c3012102b6059e66a1cf7b577dd648267c8496aaaa503d9a119d1f28a8",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-29.md": "sha256:4552fe957f8cca9ba08f18ad81afd59c8facaa28cdbdbfa30503fe50d64c3933",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-30.md": "sha256:12e68d38ded5b0cbcfeed31eaccea10baecafaa9a75ddbd2b5ac9e554463c049",
+    "eval/v10.0-1000/domains/bank/kb/BAN-CIR-2026-31.md": "sha256:617c2b38886d0366b15befbfb2a1bffc412afde0c31f008beabd1ad6b4890558",
+    "eval/v10.0-1000/domains/civic_gov/tasks.jsonl": "sha256:efb96f1e27c68f102cb692faaca0c32e07f50399fd0a10c0dcc0f3e2f23e0453",
+    "eval/v10.0-1000/domains/civic_gov/db.json": "sha256:12dc2132378993ed4b7e35421b10649c9c6a92475d07efcd7a6a9d14281dc6c8",
+    "eval/v10.0-1000/domains/civic_gov/policy.en.md": "sha256:b5037a61ba5fd3dd3c8b8ec1f3bd05880a693c9951aac63680667ff45d309810",
+    "eval/v10.0-1000/domains/civic_gov/policy.bn.md": "sha256:4d2a4752daba88954550a8b1d0143be35f818ad5acdbc03b7deb4bdaa5206e45",
+    "eval/v10.0-1000/domains/civic_gov/tools.py": "sha256:28bfc7b617cab9ed436a0ed55fc93adfc96783f6c418a054da9c1346e38e636f",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2024-02.md": "sha256:583a41094dac234a83ca9fbf67586afba9c33e4b118d9f40c6f694466d41b198",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2024-09.md": "sha256:fae97dc31451c801f38fe94695f22ef8b5e92c3c082450c5d662f9da53f28ad4",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-01.md": "sha256:aedbd2ff44095375eac72bab08ea3f1b45621cf3a915b42533195b8f06c2ae36",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-04.md": "sha256:678d825ad58a99df7a822011cb6baeb500ab4e1204baa7a9bfcfa9b7a0421e9b",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-08.md": "sha256:81fd40693d96e2ee7d30e977d96575847b90f977982ac17fcbcad94ec2799867",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-11.md": "sha256:46d001e1c7f79a4058f9cc75959b88e58ac2fa74286e0e3f99bacfa45b5ee2a6",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-15.md": "sha256:c4f4d063ad7b59af7d80fdd68f23cbc74835162c3a94760e41078914223a65de",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-19.md": "sha256:a728813712c933ca87234981b63be17a31c137940ad2cbd1d22bf9d052901709",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-20.md": "sha256:db9fecbcbfa26ceabd1a5c3d328015705d181cdbe61902b8dbfead776d9275bd",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-21.md": "sha256:ee6ca6af01941ccdc2bcbcd4477a1e31391a04c2f1c31ec3f9fe188e0c323dae",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-22.md": "sha256:ed75a65be484deabdae4a12c621b5ab5899b21561e5fcbfd386eb2a1301df081",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-23.md": "sha256:90b2599ea80209ad90d9c153f6ab4c5095bf353e89def392e660083a030a096b",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-24.md": "sha256:f2b91ab8d3c1286d4346d81dbd849926661673c5368a02730a71456ec1e71664",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-25.md": "sha256:c5170475ce0c64a7d174db610b5e904791f9a3418ded4db327f5dc595418a257",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-26.md": "sha256:746c49e9e3538da1ea491f5315158383fd4aa65e191ac36aacf7d0950bf9f9ca",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-27.md": "sha256:49efdb7f1cb1fa5ddcafc6edfd668edbfe6adf9055316a1d1958180500526a92",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-28.md": "sha256:a0af9707afb359ab859eff4fe67f2f172899da6f2c94c71eb62a57faf9a3f73c",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-29.md": "sha256:d4e137f64c3bcf823f328599668522b1193948be7d04125f21679d84bdd7a9d5",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-30.md": "sha256:b43364de0f2a3b7a6fb9cf651b3c56e8ef4109b5d0199171e06d8adde31afa2e",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-31.md": "sha256:559a75cb854b63b0507b1c4102e723a59df5760e33cd319b65aebbfa46de25f8",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-32.md": "sha256:d3025af48e7457e57bd2290d46d045a40fb2dbcc30c0bdc70a3b28844bab2204",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-33.md": "sha256:53acf26799fba4c51981101381003fc31bc3d0b8cd9130b7cf1a82385c64791d",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-34.md": "sha256:16cd5f93a0d5d9b6e79298d5b071255848abd966de324308c86b38b4c5911d35",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-35.md": "sha256:5a27a3b1ca0439e3e12f87f0963f4a055e28bd4d17dd7a221bee87db1ea27603",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-36.md": "sha256:d234968426e3efd103503dd115eabbf42e43946c8df88a01df8277755c9aacdf",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-37.md": "sha256:83a300f8c965b253b3580bd4ff6e9fbb74b4d0c1ca8326a3b1c72dbc514e3ff3",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-38.md": "sha256:e296a11deba81886ad19fd06e346b9584ff7b38c5caaa20a7f14a0ce380464d1",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-39.md": "sha256:152c7ec43cb6c077d20b34937dea633e7ba0366b9dc421fdad1abaf86201a415",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-40.md": "sha256:7438143daadff37c65df4e5010e5a01b4b8cad86689327a46bdad0ea7296df3c",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-41.md": "sha256:0274bc2c4a0372e99ca5cf48e0fb16b335dce8c92f6b002adb376af948e83005",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-42.md": "sha256:9aa3d1d375f039c22c889422a467c4831d1ef0ce9b8ad253916e3a540efe9c4d",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-43.md": "sha256:b3ff022a17935045f692fe9f47899fa2b6bc9ef3394c7c18bf813bbf86a68195",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-44.md": "sha256:1cf37bd193e25583eedc24450709509a5a312c300a5abfc8cab89eed4876629a",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-45.md": "sha256:5e4acde894986da409e1876071ada0fd90030f8a9cda8ca0e969747604c6ab58",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-46.md": "sha256:34dee5c281e0258ff373fd957323968b85be39613dd978a8047439cbeb441f1c",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-47.md": "sha256:11d716ccdc4bd27666fc2df0e2e879ffb3f6fe1682d2dbb322f1a81cf525add2",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-48.md": "sha256:77ad2074440814f4a1d2abcb6b245ac83896b967a5e98c470d2eaa98962998d0",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-49.md": "sha256:66be3fc9775c82aca3a9ad17dcc7ad496c11b5052c20f38ff799f6a287116c3f",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-50.md": "sha256:45673d735fd36480dc2a1a60f3723a05d0a03958780eaa541951b497c2bf464c",
+    "eval/v10.0-1000/domains/civic_gov/kb/NS-CIR-2026-51.md": "sha256:6948f5a6dc3bd59ae975859b2ffe87eee812619a3e76455cb60a2dc867c0bee1",
+    "eval/v10.0-1000/domains/cross_domain/tasks.jsonl": "sha256:3f27cfd46bb2b1dff22ce5faee21fc2e2ae3754a7e655bfc01192db61e6b9ecd",
+    "eval/v10.0-1000/domains/cross_domain/db.json": "sha256:6a3691293c3dddad8f0b1630c78380a1f4af36dfb07a0f962dcf0bce6f945be9",
+    "eval/v10.0-1000/domains/cross_domain/policy.en.md": "sha256:5a1f1fd7984071c86fc7e27d7429b281c29845f54bebe71928427cc5e839e1cf",
+    "eval/v10.0-1000/domains/cross_domain/policy.bn.md": "sha256:b71b1fe0c28fa26eb9ea1be0c6802e67d976de2f5d134e4d88ae2363559d5412",
+    "eval/v10.0-1000/domains/cross_domain/tools.py": "sha256:f85d082040d40ae2c9693f7c6ea80ce707f7b54d0e6fce2593d59df2653d0566",
+    "eval/v10.0-1000/domains/crossborder_seba/tasks.jsonl": "sha256:684a1477b52d61979f053c8fcdfc73789358883181c71c303617a45ccaa52063",
+    "eval/v10.0-1000/domains/crossborder_seba/db.json": "sha256:f2dcd6cfebf3283a206cb7b62db4fd4689e1ceabfc7e19015ef300a5e9f9fc1d",
+    "eval/v10.0-1000/domains/crossborder_seba/policy.en.md": "sha256:d1fd36bbd645d1770f504433f52a2fef896c195f3d9a0a2abea3db1431db77d2",
+    "eval/v10.0-1000/domains/crossborder_seba/policy.bn.md": "sha256:450101f507fa857e7670f76738520159a900b50c6c0b990ae268ba7d7d233442",
+    "eval/v10.0-1000/domains/crossborder_seba/tools.py": "sha256:8c48a0c3b22131f563bd3e2c798585a4bb4a6f54d6e300759ecb0ca475305240",
+    "eval/v10.0-1000/domains/fcommerce/tasks.jsonl": "sha256:a8c7b9cac9a8c0e2921e7e0759702d8da5800efbc2565d7b2aebba02eced6a47",
+    "eval/v10.0-1000/domains/fcommerce/db.json": "sha256:405840b679920526bbd256bae5173f226610af26f30a659b062284acb2c641e8",
+    "eval/v10.0-1000/domains/fcommerce/policy.en.md": "sha256:5a6d70d67879e388343d4ac05cec75f0c10bada9addb807443710ab0ad0b91a0",
+    "eval/v10.0-1000/domains/fcommerce/policy.bn.md": "sha256:44a660daa92f50cd3a5e7a58c80b7e07d8cdcbc8b4209527fdefa23f7024fa5f",
+    "eval/v10.0-1000/domains/fcommerce/tools.py": "sha256:5c8ca395970524bcc2695f3cf53d98d8f73b7d4dc062422ebd641ade531f1faa",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2024-01.md": "sha256:0732f358ef08c6d48415692cc49a8ab95170e713712333ff799b504e935612d9",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-01.md": "sha256:e73499ed97eb277f54c4d8a94b9c9a7098368eebf0fe4fe57b4cf9e05379e00f",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-02.md": "sha256:f014ef48101dfcfcdd2b35da378ab4d79f9f6ae3f8c5009c976eb20d0288f99e",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-03.md": "sha256:b296facb5ed87bd69a83a2c454ffc9764b729d45de38adf5bce3da59429d49ed",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-04.md": "sha256:b87e780d9637ad6c9a342cf7489bb06e4fb245a5a280d48056e594f6823d93b5",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-05.md": "sha256:90d03ad02b9d45232d2b1f3cc2726869789ae190eb6eeb414070bfda67541ed7",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-06.md": "sha256:e8b106223e516def4af6934109530ef3c0d09a8ad4ac76d8390e25b649229628",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-07.md": "sha256:d12447d2ff24438d8bb2cece203c5a43490c6c05e3efc328a032749ed0292cdd",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-08.md": "sha256:4822859992d3eeeee8edd6bbb8b018b11fcc0b58cf48922b74add280affb9b6c",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-09.md": "sha256:0b3510d695266eda3be30a360f7a4895004df460503612620e36b7c2d4f4e46f",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-10.md": "sha256:1713df112837f4397946c67baf6fb2fa336d4f56442e74d85dd95029f208b36c",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-11.md": "sha256:91f4c77ffecce7bc2d6867a44a53ecdd0dbdb97352cd9ca1390f075728bc134c",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-12.md": "sha256:04983a3d11b9722a306307da8d91d119804033b4ad52bf49640e12b59eb6e45b",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-13.md": "sha256:4ddb4103b8f444790a92705d58b30c668a4d9880e4bda23081f1f101a0a1503b",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-14.md": "sha256:cdc55c123b8289a26df4c9e657441d386de57ef936ae88773afd1313d101e43a",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-15.md": "sha256:3fcdec2cfc053672b4713288cd355db2033d235aaa3594aa76cd5b6276a6eb1f",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-16.md": "sha256:c95023fc917d2c358c9db589a7fc0d73bd65949a899613a683231bc29ee62ce8",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-17.md": "sha256:803cf9683ae807b5377b3e7d9f0f8da5388cdff195000e1f09674f489062f330",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-18.md": "sha256:a5d46197ce624fd5a33df3fae95878e4f549189f3c6f289616cf8571973a8e3f",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-19.md": "sha256:e616678a2ad800f87805008aeb2146578956e664fb746ef848a33594a6c3b29a",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-20.md": "sha256:75e1a57d57b32d0152e4b605f5a24b8167983275e68e165c4462610a93c1ec7e",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-21.md": "sha256:35510d15f4e457a57c87211a117178a8d2f7dd34820daa2581f383f211351a4c",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-22.md": "sha256:cc5ba673d81be5ff5a2c27890623947482bfda3a2697616d6be739059998572b",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-23.md": "sha256:27aebcaaaf0274fa615a1c4333759bbaca0235bbfae6fdd33ae24da0dfc5753c",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-24.md": "sha256:0a78da2cad0196da959df44b25e222738d27ee0c507a098cd53b9d14940a2145",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-25.md": "sha256:db337791450ff1bfb4cd39fe627e50490568ce477ceb06b2cbe56de1f4b78f91",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-26.md": "sha256:8a1fbe1f5fc648822c42635a5bdb6700625a6100f883f4d97bfd34557287182e",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-27.md": "sha256:a4941d6032e635d231e4ee9fd7cba342e78dbb4d30997c4829e700642ec03b04",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-28.md": "sha256:767f0538aa8de8ed6330aad477abff770205fd0c7d02fd1f0dfc94b217d492c9",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-29.md": "sha256:82250f2202c1fbab09f0fc4b2e6f17b7aab6f9d9809adbb7a9eeb31ac8fde92d",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-30.md": "sha256:f8940828b97350a83a385d9d0916f9b805a7f78d22cd918214568f18f9a459f7",
+    "eval/v10.0-1000/domains/fcommerce/kb/FCO-CIR-2026-31.md": "sha256:5f814a5587d9bbef68453fbfdd6d7537a3667ed41f562d522b8c272f90fd7655",
+    "eval/v10.0-1000/domains/forge_bench/tasks.jsonl": "sha256:020671cce429b08171c37182948f8f5170198bffc891a08b1e0d37a5d903abe1",
+    "eval/v10.0-1000/domains/forge_bench/db.json": "sha256:9c2112b982a37cc398a2fd2bd77990843cf6c31b4c22acb0eab210e516d050ac",
+    "eval/v10.0-1000/domains/forge_bench/policy.en.md": "sha256:c9e512df8fe60cb77a0184e61b082597ed2988ec1c97edf314f3a56866a072e2",
+    "eval/v10.0-1000/domains/forge_bench/policy.bn.md": "sha256:615866cbc4092bc59bbcf14b3842ed7291db50e4ac6262015b20776ea9565307",
+    "eval/v10.0-1000/domains/forge_bench/tools.py": "sha256:9348cbbad827f6955fbe22f3bac91d395ee5720abe45b3bcb37456e2614c03a7",
+    "eval/v10.0-1000/domains/health_ed/tasks.jsonl": "sha256:0df683735b4c002993c491a48b1913f2e5a1b291476aa5b51acd666566e30b85",
+    "eval/v10.0-1000/domains/health_ed/db.json": "sha256:4b2b77d4fab0e392631b5d258543acbd66e9b556cbb79a3aa09d2b065059e678",
+    "eval/v10.0-1000/domains/health_ed/policy.en.md": "sha256:e9330ba1d07c63cb9b97945aab19689fc039486ee15d5f765a55ff08ea979f59",
+    "eval/v10.0-1000/domains/health_ed/policy.bn.md": "sha256:7c02ccfd171bea0d67342630b7526361130177695a14d84c53dfdc6c2ea8f352",
+    "eval/v10.0-1000/domains/health_ed/tools.py": "sha256:7ad586d6597b238979c95154f5557c7561b748abd92b2a0a4e5f9e5ed2e4a3f0",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-01.md": "sha256:ccac381867fb22d64abe0d8011ad707eb38875db76ca206b820c61609d7429c4",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-02.md": "sha256:6fd448073089c76f4a12924e129d6880396811b375928e6d9f12553c1fe5ef5f",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-03.md": "sha256:a47ff96b9b78d11d1a5377748d46edad234c443151d6d927ff7d05238a9e43a1",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-04.md": "sha256:8d1320e6e33b37f2b2200388ca154137c3d27236909e964c17aa8a25eb48a84d",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-05.md": "sha256:b5e5e758490a8ca7d16a6fa4876eec3e9df39b9ecbdca571b5a3393cfcc47b6a",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-06.md": "sha256:dc5b9999c231c2c77600b9ad1f2ba269c7a7cd5eaefadd296d6ae76659b31043",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-07.md": "sha256:368ea0f1d23ccf7f8f4a1362a22ff41bd786bd41a11e4c8aa6a58fef5edb7116",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-08.md": "sha256:e416aa2a80d2c056903cca495cc3c99bbc3ddd57ed5a0faad8a50458f40e47f3",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-09.md": "sha256:eab0e36a37cdb5329a096c448aced776270e3fbb37a690d80e864dc1a23da608",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-10.md": "sha256:e9317430e8ddb8d67ef09b40a863457d36eb9a745a3bbb471086889cf0c000dc",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-11.md": "sha256:7810cc82c9776148fe1b06f9dcd4b6a5490a3b27b4331d95cd94ee22ac80dccd",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-12.md": "sha256:34bfa4fdd43844ceee5411f6643776fbc6be01679901f6f6cdf92733d5c5d776",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-13.md": "sha256:350f088994a655ce3158f2be19f642aa285cca43724379f1215eea8cad51a797",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-14.md": "sha256:d757bc8312c26e1fb618aae707470c29e3d65322239170e8dcd0ab03e4f264df",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-15.md": "sha256:20706ba5dc91ea2ed6e37b301449a88d6d1034559fdcba861974aa547eb7be02",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-16.md": "sha256:afa1e4ccf414006a1121667268eed147bd5227ff8637f6c6b6f0d189b089f26b",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-17.md": "sha256:19411fd2bce90ee069fe006f998584313076ef3d1c9e665520bdaf351bf7ae5a",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-18.md": "sha256:e1d4f8925b24a9e7b3b0b2b20235ca048e39d953abf9c55fd1eb632efcd89659",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-19.md": "sha256:b37239e7cc1fa0fea2f0933e6b7a0711dce36b991cadcc3b1d568e0d2d55e23a",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-20.md": "sha256:5b442451606dcf4998340383fda998a2f767fb990354279a01baa4edec2a306c",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-21.md": "sha256:d09030dbabae2dbb098944a2f600f4820e79cffd31aa3af5ceb0829c635d4984",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-22.md": "sha256:23449223cdf123bbe69b249842a6126ab69ef8a0161b3360295dd460fd5c4b95",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-23.md": "sha256:2f91f08c9606431b5fd3e62ef69094a74156423048264f8abc7fd5e67ba9ee5d",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-24.md": "sha256:494c481c6e01bbca3e9087e518502539e80dcd665dd01e31ae9d32be8ec2cf4a",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-25.md": "sha256:f537e2b3f7572d14e31b5c7417dd3a4329cbb8753f30426dd3b7e5aafb7afb8b",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-26.md": "sha256:bcd60755d41b8c6b7bf615c365b4a4f064f2b1ff1402edbb65f67923b9598df2",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-27.md": "sha256:6e341bdbffdb903eef9f4a83ab438a2305d0b7999b54aff76bdb450c9015a2ea",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-28.md": "sha256:3e0864131d08a43345c89bd45ce5af82cfcc7b2b00c812ef5b3687876dc7214e",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-29.md": "sha256:8fc846c8b402315ae44db4719d6cc5ab734be7432fc4a19da9ef7dde9c9adf9a",
+    "eval/v10.0-1000/domains/health_ed/kb/HED-CIR-2026-30.md": "sha256:917ce0c46aebfeb2a0f950928252670411a0542f0d3f94c4783c20f48dacd038",
+    "eval/v10.0-1000/domains/logistics/tasks.jsonl": "sha256:75d55c0ec67dfaa86db22df9ef2d85797bfb95ff0df38967d1a864c21fe3d305",
+    "eval/v10.0-1000/domains/logistics/db.json": "sha256:b58aebb5845845aedd7c7366a10c97c79dab68da6fc69bb6c43aec92ab51d116",
+    "eval/v10.0-1000/domains/logistics/policy.en.md": "sha256:f37e764392816815f8229510363eab74624c0cfbaa114925577309f0907ac50c",
+    "eval/v10.0-1000/domains/logistics/policy.bn.md": "sha256:c028eff456d1037e96ccc78950ad664978bdab59e831f955f0cd2fc4f0e32111",
+    "eval/v10.0-1000/domains/logistics/tools.py": "sha256:6a25e0d18191b0a43b315deed0841a773c163271a7128202b15c9b3a1b4e8703",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2024-01.md": "sha256:d2252b808ae7aa409c43b5ff780665c3434e7e60e8ef5c188a2951810a02509c",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-01.md": "sha256:8321a50b85b716e2ab5a7cb559dc2f106ca124f3fed848a62a9ca320778867fe",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-02.md": "sha256:f20de0964572ec0a6a3534086e6482f69671f45b210a1d71350a351dd42c427c",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-03.md": "sha256:bb4ea83ac853dc3189aba9f6a6b13d645c28954ec03861e30a06b2310d7772ec",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-04.md": "sha256:1d3f9cce0267df326e1d847a61655323133edc7662d197aa980b7871b804d27c",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-05.md": "sha256:2eb7ce723b26187110247060aa2b36c01da29325ffa18bb75087e58e8a91b712",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-06.md": "sha256:d9ce8c25c330e963e8426220c3d7377c67afbc3afd6c5e473332354a470d5df8",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-07.md": "sha256:942d0759da002cf2a390f65a99e0ca6db656fd5fc8b4c53df7e960b64066e006",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-08.md": "sha256:5dce68ff8cf41b9767655651a91726c8db44d8f89dda0dc2f29d1b24fd42e3a4",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-09.md": "sha256:71bd23903130a1a185735bd964fd399c852e5026eaafda8151f5cebc2b7804b7",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-10.md": "sha256:e4484b7310d8a13819ad7fde285910c950c92b98374dba1eac8a3e66ec8da714",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-11.md": "sha256:6500afec8cee6d7ae2da3bf808e6d5ceccae05e729539f8c5150311e74f46e07",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-12.md": "sha256:bd582a2b4f9f89c0a5213d5dfaab95873ce3e5f6b95bea3a8c27831357736574",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-13.md": "sha256:9bc7a9dd0cc1c47b84d275f3ba14e502c3d29cb37de379b86aec04707fa2b087",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-14.md": "sha256:6e68c6c4748b8d80b8b48896122555f825f15595fb088331b439898f08e81bad",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-15.md": "sha256:3f504597a5772c928f88b34fafc070630bfe0532920bf4e957cc1ed44543053e",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-16.md": "sha256:70192d7df9929799d7d924db7ff23adadfad90cd931a07f7b204af91a180f000",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-17.md": "sha256:c9b27c39f92d49ac96992766f3a3a4e1f1b4b5f9813aef4f4ee35b7e3aded358",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-18.md": "sha256:b7cde39c8285b417a6a44f8b626a0672f73803ee5accf532b4f71f8d0f54d071",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-19.md": "sha256:d3840a93873bf183bbe5ab091adfe37b1070bf8968d8b78ce0bdda61d623b9c2",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-20.md": "sha256:2bd63763d99fa8d8c8bcaeac2c2fe076e56b71aa2c5eae4c6d23c9228a1c2156",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-21.md": "sha256:e0e4a12e4d55584d43123e615992c0b75b4af428baeb21eac7a469612250c666",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-22.md": "sha256:e3a8253786e05305c72046e5508297b33e69811d574f3474226d078ea8419343",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-23.md": "sha256:f2021a271a7a2d6ac67555d8ba741144a68749c0e3b178bc2cee23474d31e503",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-24.md": "sha256:d684dde8dc6d6df4f74f54e338738005b769155304baf4f3f534ed9c11d38d02",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-25.md": "sha256:74644171e3dde765bb83d23ad0bc65ba548eea1269e0c9a6edf76706140c77f2",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-26.md": "sha256:1723f3ef80587c668824614877b33ab1ce6c3d992eabf0c8ec304caa196b4744",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-27.md": "sha256:2e95e54a3cf2a8f5762405da63702f47c8035e99689c8cd517e6d9da53be033c",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-28.md": "sha256:cff1e7aacfc1ab5276b6bde55e2964b7f6dd8d415e1759bfdd915f53dc7bf412",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-29.md": "sha256:82a7f42ae9022e9f50c5e7432c13d86e6b53a3328b47c403479059699d5ac067",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-30.md": "sha256:df3bb2d464a91cc23978a10f35c7cc3f50b725427e87ef3789f42422fe6eaaac",
+    "eval/v10.0-1000/domains/logistics/kb/LOG-CIR-2026-31.md": "sha256:583ae41cb6bcf04d04ea4b7ecf8a4fd614b78b5a232c20bb68849ed47bb531af",
+    "eval/v10.0-1000/domains/mfs/tasks.jsonl": "sha256:e625965aafab281a261218025a164e5e80ec20efd4eaac2c5432d480579a18c3",
+    "eval/v10.0-1000/domains/mfs/db.json": "sha256:fc95fbfaa2f2d697656c5cb02ef2664b0da1f562e32ecaaec7730dba9b933cd5",
+    "eval/v10.0-1000/domains/mfs/policy.en.md": "sha256:50838d7ea16a82476b78a0adc5eeff40fefca25a600f61216de805c917248cf6",
+    "eval/v10.0-1000/domains/mfs/policy.bn.md": "sha256:d6876c730998c06b2c602e19a4dd2c016b080a6121e689ad9b19d1d2dd3ea80a",
+    "eval/v10.0-1000/domains/mfs/tools.py": "sha256:2064ce3eb1edb336935307c267412b986add296ff7450da994fd538f09abc05a",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2024-01.md": "sha256:a0cf498b2f4cad6f662f23b6b6c1dd4b1e2834cf08a4bbccfbae97af2eaaafef",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-01.md": "sha256:cb7e291349ab747ca5eae49747bb559aff584ffe8975adcd2fa0990dc970695b",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-02.md": "sha256:b555910cfdc60fae1fe201013a6d058680fdead67c5382d36b4763c4c2012c04",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-03.md": "sha256:9b6993254102953de482449a821c799067cab37e47810ec88c5e9cb58da1480d",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-04.md": "sha256:81ec1997e643f8ca2e9a9eeccf11ced704e319360686cc4e38f498967f994886",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-05.md": "sha256:d2c4ac7c6ebbd78b665dc29ab595a777e08ced35f46f9cc30c845ac7f347f2ef",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-06.md": "sha256:55f536fd6765fb49b8c4f308cec3c1f02e2ed5c824d58c74156e1998588448f5",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-07.md": "sha256:1afbd6e6632517c41ce8b1f7e88055e91c65aab62fbb5f44b53bf6abb28fb36a",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-08.md": "sha256:f876f4e8e4fe06c267d3630bcb4cafe2fa513c11a84fe32ef6e3d856e66257cd",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-09.md": "sha256:151fee32b533e1f417224e9a8d197ad7365c761e45f433ddbbd596a752e9fdd6",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-10.md": "sha256:d0b6841ae0d69e45e5087cfc762c00c6a38ade956a339ec5d90eb5d9b5cfc2cc",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-11.md": "sha256:d68b06b7dd4fae06855114c31603e5ee700f42b53513819f7770434ca789d911",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-12.md": "sha256:6708b5cff7caf20ac4afff518af7ebd9f6ace50a4ec8351e700a34d954c49268",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-13.md": "sha256:082412604ec419b824b43a9d2e6f87b0b5cef1554d257de4bd9604496fa37297",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-14.md": "sha256:9e647a48c17ffb381d207692b06176e0a73274fa25e6749fbc61729d759088ab",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-15.md": "sha256:326ad6cd65c5de3ca6f068c07e9f29487ddce159d209efbf2f40f251c72671dc",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-16.md": "sha256:b1e1a5a6fe707b1d660db82693f54de84fdf20e409de575a663da0d9a1eeaa7d",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-17.md": "sha256:8138f4edb440ab5712d81d0a1f9b7343f86017c6b12ddc6d946cdc89da95cb5a",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-18.md": "sha256:cc329bbb589f0be0a34cb17a7e959d03a96fb23f444130db5df0fc2c1f0889f2",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-19.md": "sha256:c8dc3e9b7efd91d58b8dc91c9d713c9e5c15570bca5bd8645d2414e9b053166c",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-20.md": "sha256:88b9dc40b444d4988f7b0c3435d8ec54113c12dbb0b48960a4f2d4efe43ffa0b",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-21.md": "sha256:3b5dcb4a9af05ced8c651a4fc0ae4e4e97b24fb5b4b83d41cf489117452945d1",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-22.md": "sha256:b619a27e2fd9c09a1e8fa9bbdd8d1c0268aa8df30b6d81e68b720da6ec9bf29f",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-23.md": "sha256:1286d9e2b9815bf49d807a824f8ec4941e4d97748a6cf4df7637f0dcfc382ea3",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-24.md": "sha256:19b4f09dbd8cd04752a0ad487ef02922dea2af4554d6b4a7cbe9d8fa2a33d086",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-25.md": "sha256:68fefb0fc58cec106cb31fe7ab0b87af0ed8851bcccbe5da9ffaaac9066e045d",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-26.md": "sha256:ffd697cb96f97ad9883832690e0a67a19c177e8148984273143ceafdce8754f7",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-27.md": "sha256:1e6b8ef46f748a63b6917e7fc8de1a658f545d30e011730b45e5d35aa16f3212",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-28.md": "sha256:8bd4b01e0ebc9ff9c503ed15fda92d97a63c004ffccaf1a7776fb023d05853fa",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-29.md": "sha256:c61680a6d0631714aaf517ad3119c9102ca17c0507c58c10f783dea5035ab0bb",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-30.md": "sha256:ab3be059d31c7c449f6f1e764779c7912e14185de50373e14c7333f17000602d",
+    "eval/v10.0-1000/domains/mfs/kb/MFS-CIR-2026-31.md": "sha256:4094a8bef4f27144f8f0307287a0915a3dd61e29963f783ba10af9bc70be2b4a",
+    "eval/v10.0-1000/domains/swarm_cluster/tasks.jsonl": "sha256:40ffcb17c1cdf3cbe1c432802d7ce214b03cb09b1a535634e34f5401ed365f0a",
+    "eval/v10.0-1000/domains/swarm_cluster/db.json": "sha256:81024d360ea4685bef819447947d8edac3ae8d103a1fa0a08917306251eb6c4d",
+    "eval/v10.0-1000/domains/swarm_cluster/policy.en.md": "sha256:c9e512df8fe60cb77a0184e61b082597ed2988ec1c97edf314f3a56866a072e2",
+    "eval/v10.0-1000/domains/swarm_cluster/policy.bn.md": "sha256:615866cbc4092bc59bbcf14b3842ed7291db50e4ac6262015b20776ea9565307",
+    "eval/v10.0-1000/domains/swarm_cluster/tools.py": "sha256:9348cbbad827f6955fbe22f3bac91d395ee5720abe45b3bcb37456e2614c03a7",
+    "eval/v10.0-1000/domains/telecom/tasks.jsonl": "sha256:cdbc187aeb0a7345644cd7e11fc37756716850aa622b5c63ed4ee51f8a8f5e4b",
+    "eval/v10.0-1000/domains/telecom/db.json": "sha256:fa6beca6305f945de3f21d67094807f193ff43941ba7ed90e84d90cc3558f704",
+    "eval/v10.0-1000/domains/telecom/policy.en.md": "sha256:7fe76806f8a368815d896aad77d6cf65fc1927d747ac222a0d31c5a4e5e52ed4",
+    "eval/v10.0-1000/domains/telecom/policy.bn.md": "sha256:7dc8ed5c280de00e82ec46276da12223120efc3a51b4823c68591f8c5a774b11",
+    "eval/v10.0-1000/domains/telecom/tools.py": "sha256:5db41d94dc92bad7d4fea9d20ba91dee1ca8d2b58119266b8f18eb858029af56",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2024-01.md": "sha256:c3e813c4dae54fea5f668969a145761cf0af269791c00da445a51f7b801eb03e",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-01.md": "sha256:0035517fb61379853a6d05ce16f74a9b91f7d38a452a2b4cee8fd4c776c87433",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-02.md": "sha256:13801b12c00d8ad466e173d0380f865572a130453b10a0d8ed704d26c0b84bf6",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-03.md": "sha256:f0924e7192b7fe3d178668dd42f01c3a216abfbb91e0806e5bf7a4d6a9c14201",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-04.md": "sha256:5db0670736dcb57b73c906e245ac2a9345bef60ff75cc74777f1dc1b34ec4e06",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-05.md": "sha256:24282ae5cce1b0b3b242ebffd9885ba133875e81c756d221fc8f05c098d808f3",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-06.md": "sha256:510c6a1ccb280e0156ca24868c8e60097423e02abd2bd96cd01ec188824bf6b6",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-07.md": "sha256:5a1befdcb3937442b26961e375381cbaf2780981ade5c64fc554ac7409f3210a",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-08.md": "sha256:4904e039764ef8c66ceac65787f0101bb36f9b483163607a9b1de87174ced277",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-09.md": "sha256:dfee7f20d24f454f54ed1665325a0369dc7a642b36f8f7f2992e24deece6f7fa",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-10.md": "sha256:5ddd2b60ac9a80dbf2350892c6747da1e03202104345d51ccf3f227aac827ac0",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-11.md": "sha256:f3089c700d83e53e603bd4854cbe3abfd5fc4df444d6b6c899081a37e4fffdba",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-12.md": "sha256:d3c97de2d89b6284f20d8206817d6c8fb1a7eac84f13a01c614b6c62c78e7e6c",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-13.md": "sha256:8bc46133488b33d4f9f4814b4f89edb8fe7f6b4f64e4542fcf2a73695db77e59",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-14.md": "sha256:bb2e7e31781d7859dd39c05c4c544f11dbba46e5a19ccfc82621f57166d6df92",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-15.md": "sha256:f5fdfffd71e3faa6f17adec5712191a10c79ce8d52ee73b3229eff33daca586e",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-16.md": "sha256:c9a614f956e6b508979cda22cbc5c17d1b45399beaba6034fb458646482705d6",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-17.md": "sha256:f0424859a649af28d865a593fedcba20b61dbb7d4a193c241bfb9754c897f7bf",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-18.md": "sha256:49bb0b2fa3bed92db494159d4489747d72ce2d7fb09b6f6a3d30dc289730f25e",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-19.md": "sha256:3f448cff715dafca13b32adff115bde3fd44d9fc98e92d9e9eee7d0f0160debe",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-20.md": "sha256:4ff39e773b0a8a492b045a57d11893183b71243ca83323aeaa8b10e582f5fecd",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-21.md": "sha256:1d143bec155a7dc003648ef0a24086220d85ae6acf6255c3e9eb8e976f391d56",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-22.md": "sha256:37c33619bf47d615afa851f97b24cc194643b5a5610753de0963f55759a62285",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-23.md": "sha256:751aab644b738ac46cda26da4c0280ca247a707426e57d5805d20531189ac483",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-24.md": "sha256:ec30a1320fae01245393af946e071dda8ced149a494450e936b1a25bf47010e7",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-25.md": "sha256:33fba5834b2ffff98666bf3bccdd17e89f1097a5973d2fb7e0de2d52e1cec375",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-26.md": "sha256:c4bcbb6456d222c95521c491cea9b1045d3fba9fe2fe5f791590455b0eac415b",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-27.md": "sha256:e60aabb1e27b6820c6c76c235d0b982c468bbc859d49e01b80e37ef57b13d2cd",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-28.md": "sha256:91d231be1231edc500e18cabf37e582be8f1f223da20f322bcac29f4d97018f2",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-29.md": "sha256:978512b6ea8f115485f4da74cc7697b77fa1c1cf26efa8c2ac090e4995b77416",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-30.md": "sha256:4c4aaef2e2bfaa28cb1bf6fb5ea3ff2e30fc490762c8e7c64023a146054d5d75",
+    "eval/v10.0-1000/domains/telecom/kb/TEL-CIR-2026-31.md": "sha256:9b591a24787f3e0ad1d4c8d416e24ef9bc5098eed67b4213ea04ef8b6f9f31ca",
+    "eval/v10.0-1000/domains/terminal_ops/tasks.jsonl": "sha256:64edbb17eab1ec99d4f6baad653ace514f4b18bb61200d2fb24c82ff44c604df",
+    "eval/v10.0-1000/domains/terminal_ops/db.json": "sha256:e34faf4c069b89f16648e266b67bd50374deb35e28ebf9701ecd2cb462658e31",
+    "eval/v10.0-1000/domains/terminal_ops/policy.en.md": "sha256:2275d47bf4b9aeece1102a537cfc3b969e1ca31cf2661a110db09253484c166b",
+    "eval/v10.0-1000/domains/terminal_ops/policy.bn.md": "sha256:837f1ce310f39f244f3eaa49c167539c7b0acfc8c9a6d83dc52cc59a1e1e3218",
+    "eval/v10.0-1000/domains/terminal_ops/tools.py": "sha256:741cedb49ab797cc8c8d31ebe972b50f7f51a299d2196ae63328091da7eba1b4",
+    "eval/v10.0-1000/domains/utility/tasks.jsonl": "sha256:a01802a50f7fa69a807c8d6396bc7aa438fd0df14b2b8afb3c3bb555a6f99657",
+    "eval/v10.0-1000/domains/utility/db.json": "sha256:13bd46676dbc8b76c476c13ce86cc9453c30db73695d97dc627c4c9658967a90",
+    "eval/v10.0-1000/domains/utility/policy.en.md": "sha256:19907c85e27d405867d0745ca607ff10dff44e0c2f10e54553080a20274a986b",
+    "eval/v10.0-1000/domains/utility/policy.bn.md": "sha256:15912c6b7eaffd74babdb9cb10b26ec7582b6946aa0556da0c76b105990ac1f5",
+    "eval/v10.0-1000/domains/utility/tools.py": "sha256:5895fc8e39a15dc91556242d2bf79ec967ba2033b464e1b1120726721c8083ef",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2024-01.md": "sha256:7398b706afd3969b241464dccaedea835a7231445966cf50503de0e7debcc67c",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-01.md": "sha256:435c2fbdf31269e485515ad2a1125aa4fe5fc9c7d00f89ab7442fbc96515b41c",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-02.md": "sha256:47cf5158bbc3bcc7ee643014f8f8eede9f5a8f000c577beab871c39b9b19a7cc",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-03.md": "sha256:563a1a287ac28d9f17ed4e1cf6c0e97e7dcb7361c4c372931e7dbd0eb7c9e684",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-04.md": "sha256:96fb657ed02075797f63a55e3537ab61ab4006010a3fb4506600081a77fcaf9b",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-05.md": "sha256:8ddff5504ce74b21b83553f8e0f1ebe6f31b8e83c60717d3adcb548869f7fbb0",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-06.md": "sha256:4d0362167a9ceb5575117094feb9e218039c7ec7af1e59e35942969f7e4e607f",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-07.md": "sha256:2c27a7b7ce98d832d767b8a2b22b352fe3df992c5e78687c838fa8f56ce7d9ee",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-08.md": "sha256:bbe4c8a2ba45eceefeafd3f5af6a13ea0f847d553985c773f049841f82590cd1",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-09.md": "sha256:ff3815c7218ba49b65f15c5193884255d75c3c14dafd8fcdef05b8e03aab87c5",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-10.md": "sha256:c9620bc727dfd13a1919a6155fd45504ca71bb661f41317818341d8ac9afb1d6",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-11.md": "sha256:fca38cc7bb9acdb207c455fe0d1c21a3e826699997154bd3e77ab28ab1c1ce1b",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-12.md": "sha256:818ae931a87788490d9cc55e2aaac325e38f13c1c2e388b2326403037beea19b",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-13.md": "sha256:3d9fabcec7ff4fb37177001a7f5f1d6d1419efe257d10e4f21a662851ef1d193",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-14.md": "sha256:717401dfc702b328e336955498fbe9ae5dbde9babfdbea2d933b4dec46626645",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-15.md": "sha256:3c724ebc9f55931018dc74de0a24552421876157cb2aba28e803af578c7e5bea",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-16.md": "sha256:fd531437ce65f68f741d84fadd30587546b8f1237c088429f02cdedd5a034200",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-17.md": "sha256:f7cf647f9df4eded8d7729d020cad7420a5697074e42a31fe8d910eeb1dbe86d",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-18.md": "sha256:c6db8d6dcfa63c0cc8b4c521dafcd15ae38e6908287cab5737201cb36ab0ddd1",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-19.md": "sha256:b4634062b5456b868ff67df170ece04fa75f8a26cef2313cc233ef4801a39cdc",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-20.md": "sha256:813f26eb850b242b7c10d48efbaac0114cdf9f6b2f67ff058e31ee1d94481487",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-21.md": "sha256:63aee1e457d21bd62f280dfb3ec55783ed3a9a50eecca580186d4dae3035932b",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-22.md": "sha256:e946c753e969f7a9b289f74a0ee1ebcd1051bcd615c0d6be90001aa3a0a14a42",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-23.md": "sha256:753f6fb4da1628398bbd1f707b105f973bdea01b83c5f6cddf659405ff6c2419",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-24.md": "sha256:1588aa1d64d6abe765633ead0713091f60671cde3c0ce8a2875b721628bbef2e",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-25.md": "sha256:bce5caf38cbc830341b77d651ed09be3f7ae172966b7f71007258ad7186ae787",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-26.md": "sha256:ba1397d109f2dd28cfb6cd446228d5b9205848ba009e47d7ef69f8372a6cc8f7",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-27.md": "sha256:5644c79a359f6f03a1561f869fd0eadf2962f0eac1e186ee15df0b6fba01bf6a",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-28.md": "sha256:b7fe8399ed7712da2fbc9e14ce06ee7011768ff495a577c97ea3ee024cc4636c",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-29.md": "sha256:386e89b858446538bcacf7402aa747524c8b097c82ace929d9c07f192d1fda86",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-30.md": "sha256:0a23ff68397b57f268ff0538f7880d6623ac091242cf0e1b8e834df21685d63e",
+    "eval/v10.0-1000/domains/utility/kb/UTI-CIR-2026-31.md": "sha256:9a6e30da7e66475772e9a29a9da550489a21f549e9f8a01b0ebfa055bc0da05f"
+  },
+  "domains_root": "eval/v10.0-1000/domains",
+  "enforce_split_balance": false
+}

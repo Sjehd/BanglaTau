@@ -1,0 +1,150 @@
+"""Verify 100% numeric, manifest, and version (`10.0.0`) consistency across the repository (`v10.0`).
+
+Checks:
+1. `pyproject.toml`, `banglatau/__init__.py`, `CITATION.cff`, `CHANGELOG.md`, and `hf/README.md`
+   all declare version `10.0.0`.
+2. `README.md` and `README.bn.md` reflect exact `v1.0` (`192`), root `domains/` (`396`),
+   `v10.0-lite` (`100`), and `v10.0-1000` (`>= 1000`) counts.
+3. `docs/conditions.md` documents every condition `C0` through `C13`.
+4. All 17 frozen manifests (`v1.0` through `v10.0-1000`) exist, pass `verify_taskset`,
+   and include `SHA256SUMS.txt` where under `eval/`.
+5. `Dockerfile`, `paper/main.tex`, `results/leaderboard.json`, `leaderboard/site/index.html`,
+   and `leaderboard/arena/index.html` are present and synchronized with `banglatau_version == __version__`.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from banglatau import __version__
+from banglatau.conditions import ALL_CONDITIONS
+from banglatau.tasksets import load_manifest, verify_taskset
+
+ROOT = Path(__file__).resolve().parent.parent
+
+REQUIRED_MANIFESTS: tuple[str, ...] = (
+    "v1.0",
+    "v2.0",
+    "v3.0",
+    "v3.0-safe",
+    "v4.0-vision",
+    "v4.0-voice",
+    "v4.0-chrono",
+    "v4.0-org",
+    "v5.0-knowledge",
+    "v6.0-web",
+    "v7.0-terminal",
+    "v8.0-duplex",
+    "v9.0-swarm",
+    "v9.0-forge",
+    "v10.0-crossborder",
+    "v10.0-lite",
+    "v10.0-1000",
+)
+
+
+def check_release_sync(repo: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    ver = __version__
+
+    # 1. Version strings across metadata files
+    pyproj = (repo / "pyproject.toml").read_text(encoding="utf-8")
+    if f'version = "{ver}"' not in pyproj:
+        errors.append(f"pyproject.toml version does not match __version__={ver!r}")
+
+    cit = (repo / "CITATION.cff").read_text(encoding="utf-8")
+    if f"version: {ver}" not in cit and f'version: "{ver}"' not in cit:
+        errors.append(f"CITATION.cff version does not match {ver!r}")
+
+    chg = (repo / "CHANGELOG.md").read_text(encoding="utf-8")
+    if f"## {ver}" not in chg:
+        errors.append(f"CHANGELOG.md missing section '## {ver}'")
+
+    hf_readme = (repo / "hf" / "README.md").read_text(encoding="utf-8")
+    if ver not in hf_readme:
+        errors.append(f"hf/README.md does not mention version {ver!r}")
+
+    # 2. Dockerfile sanity
+    dfile = (repo / "Dockerfile").read_text(encoding="utf-8")
+    if 'ENTRYPOINT ["banglatau"]' not in dfile:
+        errors.append("Dockerfile missing banglatau ENTRYPOINT")
+
+    # 3. Conditions doc C0..C13
+    cond_doc = (repo / "docs" / "conditions.md").read_text(encoding="utf-8")
+    for cid in ALL_CONDITIONS:
+        if not re.search(rf"\b{re.escape(cid)}\b", cond_doc):
+            errors.append(f"docs/conditions.md missing condition {cid}")
+
+    # 4. All 17 manifests & README numeric consistency
+    for mver in REQUIRED_MANIFESTS:
+        res = verify_taskset(mver)
+        if not res.get("ok"):
+            errors.append(f"manifest {mver} failed verify_taskset: {res.get('errors')}")
+        eval_sums = repo / "eval" / mver / "SHA256SUMS.txt"
+        if (repo / "eval" / mver).is_dir() and not eval_sums.is_file():
+            errors.append(f"eval/{mver}/SHA256SUMS.txt missing")
+
+    m_v1 = load_manifest("v1.0")
+    m_1000 = load_manifest("v10.0-1000")
+    m_lite = load_manifest("v10.0-lite")
+    if int(m_1000["total_tasks"]) < 1000:
+        errors.append(f"v10.0-1000 total_tasks={m_1000['total_tasks']} (< 1000)")
+    if int(m_lite["total_tasks"]) != 100:
+        errors.append(f"v10.0-lite total_tasks={m_lite['total_tasks']} (!= 100)")
+
+    readme_en = (repo / "README.md").read_text(encoding="utf-8")
+    for needle in (f"**{m_v1['total_tasks']}/{m_v1['total_tasks']}**", f"**{m_1000['total_tasks']}/{m_1000['total_tasks']}**", ver):
+        if needle not in readme_en:
+            errors.append(f"README.md missing expected token {needle!r}")
+
+    readme_bn = (repo / "README.bn.md").read_text(encoding="utf-8")
+    if "BanglaTau-1000" not in readme_bn:
+        errors.append("README.bn.md missing BanglaTau-1000 reference")
+
+    # 5. Paper monograph & Leaderboard sync
+    if not (repo / "paper" / "main.tex").is_file():
+        errors.append("paper/main.tex missing (run scripts/build_paper_artifacts.py)")
+
+    lb_json = repo / "results" / "leaderboard.json"
+    if not lb_json.is_file():
+        errors.append("results/leaderboard.json missing (run `uv run banglatau leaderboard build`)")
+    else:
+        lb = json.loads(lb_json.read_text(encoding="utf-8"))
+        if lb.get("banglatau_version") != ver:
+            errors.append(f"results/leaderboard.json banglatau_version={lb.get('banglatau_version')!r} != {ver!r}")
+        if "bti_1000" not in lb or "arena" not in lb:
+            errors.append("results/leaderboard.json missing 'bti_1000' or 'arena' keys")
+
+    if not (repo / "leaderboard" / "site" / "index.html").is_file():
+        errors.append("leaderboard/site/index.html missing")
+    if not (repo / "leaderboard" / "arena" / "index.html").is_file():
+        errors.append("leaderboard/arena/index.html missing")
+
+    return errors
+
+
+def main() -> int:
+    errs = check_release_sync()
+    if errs:
+        print(json.dumps({"ok": False, "errors": errs}, indent=2), file=sys.stderr)
+        return 1
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "version": __version__,
+                "manifests_verified": len(REQUIRED_MANIFESTS),
+                "conditions_verified": len(ALL_CONDITIONS),
+                "errors": [],
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

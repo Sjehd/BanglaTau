@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BanglaTau Blind Arena · বাংলাটাউ ব্লাইন্ড অ্যারেনা</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1100px;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a}
+.card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+button{padding:.5rem 1rem;border-radius:6px;border:1px solid #047857;background:#047857;color:#fff;cursor:pointer;margin-right:.5rem}
+button.secondary{background:#fff;color:#0f172a;border-color:#94a3b8}
+pre{white-space:pre-wrap;font-size:.85rem;background:#f1f5f9;padding:.75rem;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>BanglaTau Blind Trajectory Arena · বাংলাটাউ ব্লাইন্ড অ্যারেনা</h1>
+<p>Zero-backend blind head-to-head comparison for Bangla &amp; Banglish agent trajectories. Model identities remain hidden until a ballot is recorded; export ballots as JSONL into <code>results/arena/ballots.jsonl</code> and run <code>uv run banglatau leaderboard build</code>.</p>
+<div class="card" id="ratings-box"></div>
+<div class="card">
+  <h3>Cast Blind Ballot / ব্লাইন্ড ভোট দিন</h3>
+  <div id="pair-box"></div>
+  <div style="margin-top:.75rem">
+    <button onclick="castVote('a')">Agent A Better (এজেন্ট A শ্রেয়)</button>
+    <button onclick="castVote('b')">Agent B Better (এজেন্ট B শ্রেয়)</button>
+    <button class="secondary" onclick="castVote('tie')">Tie (সমান)</button>
+    <button class="secondary" onclick="exportBallots()">Export Ballots JSONL</button>
+  </div>
+</div>
+<script>
+const ARENA_RATINGS = {"status": "awaiting_human_votes", "ballot_count": 0, "models": []};
+const BALLOTS = [];
+const rbox = document.getElementById('ratings-box');
+if (!ARENA_RATINGS.models || !ARENA_RATINGS.models.length) {
+  rbox.innerHTML = '<strong>Current Arena Standings:</strong> No human Arena ballots recorded yet (0 votes — honest empty state).';
+} else {
+  rbox.innerHTML = '<strong>Current Arena Standings (' + ARENA_RATINGS.ballot_count + ' ballots):</strong><pre>' + JSON.stringify(ARENA_RATINGS.models, null, 2) + '</pre>';
+}
+document.getElementById('pair-box').innerHTML = '<p style="color:#475569">Load two trajectory JSON files or use replays from <code>../data/banglatau-data.json</code> to start a blind session.</p>';
+function castVote(w) { BALLOTS.push({winner: w, ts: new Date().toISOString()}); alert('Recorded blind vote: ' + w + ' (' + BALLOTS.length + ' queued)'); }
+function exportBallots() {
+  const blob = new Blob([BALLOTS.map(b => JSON.stringify(b)).join('\n') + '\n'], {type:'application/jsonl'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ballots.jsonl'; a.click();
+}
+</script>
+</body>
+</html>

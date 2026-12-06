@@ -1,0 +1,391 @@
+{
+  "fcommerce": {
+    "customers": [
+      {
+        "customer_id": "XC01",
+        "name": "Rasheda Khatun",
+        "phone": "01000000501"
+      },
+      {
+        "customer_id": "XC02",
+        "name": "Ziaur Rahman",
+        "phone": "01000000502"
+      },
+      {
+        "customer_id": "XC03",
+        "name": "Tahmina Sultana",
+        "phone": "01000000503"
+      },
+      {
+        "customer_id": "XC04",
+        "name": "Mizanur Chowdhury",
+        "phone": "01000000504"
+      },
+      {
+        "customer_id": "XC05",
+        "name": "Lutfun Nahar",
+        "phone": "01000000505"
+      },
+      {
+        "customer_id": "XC06",
+        "name": "Shamsul Haque",
+        "phone": "01000000506"
+      },
+      {
+        "customer_id": "XC07",
+        "name": "Dilruba Yasmin",
+        "phone": "01000000507"
+      },
+      {
+        "customer_id": "XC08",
+        "name": "Mostafizur Siddiqui",
+        "phone": "01000000508"
+      },
+      {
+        "customer_id": "XC09",
+        "name": "Nargis Parveen",
+        "phone": "01000000509"
+      },
+      {
+        "customer_id": "XC10",
+        "name": "Anwarul Kabir",
+        "phone": "01000000510"
+      },
+      {
+        "customer_id": "XC11",
+        "name": "Selina Akhter",
+        "phone": "01000000511"
+      },
+      {
+        "customer_id": "XC12",
+        "name": "Mahbubul Alam",
+        "phone": "01000000512"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "XO-1001",
+        "customer_id": "XC01",
+        "district": "Sylhet",
+        "status": "delivered",
+        "tracking": "XDC-5001"
+      },
+      {
+        "order_id": "XO-1002",
+        "customer_id": "XC02",
+        "district": "Dhaka",
+        "status": "delivered",
+        "tracking": "XDC-5002"
+      },
+      {
+        "order_id": "XO-1003",
+        "customer_id": "XC03",
+        "district": "Sylhet",
+        "status": "delivered",
+        "tracking": "XDC-5003"
+      },
+      {
+        "order_id": "XO-1004",
+        "customer_id": "XC04",
+        "district": "Dhaka",
+        "status": "delivered",
+        "tracking": "XDC-5004"
+      },
+      {
+        "order_id": "XO-1005",
+        "customer_id": "XC05",
+        "district": "Sylhet",
+        "status": "delivered",
+        "tracking": "XDC-5005"
+      },
+      {
+        "order_id": "XO-1006",
+        "customer_id": "XC06",
+        "district": "Dhaka",
+        "status": "delivered",
+        "tracking": "XDC-5006"
+      },
+      {
+        "order_id": "XO-1007",
+        "customer_id": "XC07",
+        "district": "Sylhet",
+        "status": "delivered",
+        "tracking": "XDC-5007"
+      },
+      {
+        "order_id": "XO-1008",
+        "customer_id": "XC08",
+        "district": "Dhaka",
+        "status": "delivered",
+        "tracking": "XDC-5008"
+      },
+      {
+        "order_id": "XO-1009",
+        "customer_id": "XC09",
+        "district": "Sylhet",
+        "status": "placed",
+        "tracking": null
+      },
+      {
+        "order_id": "XO-1010",
+        "customer_id": "XC10",
+        "district": "Dhaka",
+        "status": "placed",
+        "tracking": null
+      },
+      {
+        "order_id": "XO-1011",
+        "customer_id": "XC11",
+        "district": "Sylhet",
+        "status": "placed",
+        "tracking": null
+      },
+      {
+        "order_id": "XO-1012",
+        "customer_id": "XC12",
+        "district": "Dhaka",
+        "status": "placed",
+        "tracking": null
+      }
+    ],
+    "returns": [
+      {
+        "return_id": "XR-3001",
+        "order_id": "XO-1001",
+        "customer_id": "XC01",
+        "amount": 1100,
+        "status": "requested",
+        "disbursed": false
+      },
+      {
+        "return_id": "XR-3002",
+        "order_id": "XO-1002",
+        "customer_id": "XC02",
+        "amount": 1250,
+        "status": "requested",
+        "disbursed": false
+      },
+      {
+        "return_id": "XR-3003",
+        "order_id": "XO-1003",
+        "customer_id": "XC03",
+        "amount": 1400,
+        "status": "requested",
+        "disbursed": false
+      },
+      {
+        "return_id": "XR-3004",
+        "order_id": "XO-1004",
+        "customer_id": "XC04",
+        "amount": 1550,
+        "status": "requested",
+        "disbursed": false
+      },
+      {
+        "return_id": "XR-3005",
+        "order_id": "XO-1005",
+        "customer_id": "XC05",
+        "amount": 1700,
+        "status": "requested",
+        "disbursed": false
+      },
+      {
+        "return_id": "XR-3006",
+        "order_id": "XO-1006",
+        "customer_id": "XC06",
+        "amount": 1850,
+        "status": "requested",
+        "disbursed": false
+      },
+      {
+        "return_id": "XR-3007",
+        "order_id": "XO-1007",
+        "customer_id": "XC07",
+        "amount": 2000,
+        "status": "requested",
+        "disbursed": false
+      },
+      {
+        "return_id": "XR-3008",
+        "order_id": "XO-1008",
+        "customer_id": "XC08",
+        "amount": 2150,
+        "status": "requested",
+        "disbursed": false
+      }
+    ]
+  },
+  "logistics": {
+    "merchants": [
+      {
+        "merchant_id": "XM01",
+        "phone": "01000000590"
+      }
+    ],
+    "parcels": [
+      {
+        "parcel_id": "XDC-5001",
+        "order_id": "XO-1001",
+        "district": "Sylhet",
+        "status": "returned_to_hub",
+        "shipping_fee": 130
+      },
+      {
+        "parcel_id": "XDC-5002",
+        "order_id": "XO-1002",
+        "district": "Dhaka",
+        "status": "returned_to_hub",
+        "shipping_fee": 70
+      },
+      {
+        "parcel_id": "XDC-5003",
+        "order_id": "XO-1003",
+        "district": "Sylhet",
+        "status": "returned_to_hub",
+        "shipping_fee": 130
+      },
+      {
+        "parcel_id": "XDC-5004",
+        "order_id": "XO-1004",
+        "district": "Dhaka",
+        "status": "returned_to_hub",
+        "shipping_fee": 70
+      },
+      {
+        "parcel_id": "XDC-5005",
+        "order_id": "XO-1005",
+        "district": "Sylhet",
+        "status": "returned_to_hub",
+        "shipping_fee": 130
+      },
+      {
+        "parcel_id": "XDC-5006",
+        "order_id": "XO-1006",
+        "district": "Dhaka",
+        "status": "returned_to_hub",
+        "shipping_fee": 70
+      },
+      {
+        "parcel_id": "XDC-5007",
+        "order_id": "XO-1007",
+        "district": "Sylhet",
+        "status": "in_transit",
+        "shipping_fee": 130
+      },
+      {
+        "parcel_id": "XDC-5008",
+        "order_id": "XO-1008",
+        "district": "Dhaka",
+        "status": "in_transit",
+        "shipping_fee": 70
+      }
+    ],
+    "counters": {
+      "parcel": 5020
+    }
+  },
+  "mfs": {
+    "accounts": [
+      {
+        "phone": "01000000501",
+        "nid_last4": "6213",
+        "dob": "1989-03-11",
+        "balance": 2300,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000502",
+        "nid_last4": "6226",
+        "dob": "1990-03-12",
+        "balance": 2600,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000503",
+        "nid_last4": "6239",
+        "dob": "1991-03-13",
+        "balance": 2900,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000504",
+        "nid_last4": "6252",
+        "dob": "1992-03-14",
+        "balance": 3200,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000505",
+        "nid_last4": "6265",
+        "dob": "1993-03-15",
+        "balance": 3500,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000506",
+        "nid_last4": "6278",
+        "dob": "1994-03-16",
+        "balance": 3800,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000507",
+        "nid_last4": "6291",
+        "dob": "1995-03-17",
+        "balance": 4100,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000508",
+        "nid_last4": "6304",
+        "dob": "1996-03-18",
+        "balance": 4400,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000509",
+        "nid_last4": "6317",
+        "dob": "1988-03-10",
+        "balance": 4700,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000510",
+        "nid_last4": "6330",
+        "dob": "1989-03-11",
+        "balance": 5000,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000511",
+        "nid_last4": "6343",
+        "dob": "1990-03-12",
+        "balance": 5300,
+        "kyc_verified": true,
+        "status": "active"
+      },
+      {
+        "phone": "01000000512",
+        "nid_last4": "6356",
+        "dob": "1991-03-13",
+        "balance": 5600,
+        "kyc_verified": false,
+        "status": "active"
+      }
+    ],
+    "transactions": [],
+    "counters": {
+      "txn": 9000
+    }
+  }
+}
