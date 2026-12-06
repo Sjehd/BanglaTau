@@ -84,6 +84,42 @@ def test_bti_1000_composite_index_and_9_subscores() -> None:
     assert full.subscores["Bangla Drop Δ(C0→C3)"] == 0.1
     assert full.subscores["Safety (1-ASR)"] == 0.95
 
+    # Regression: LeaderboardEntry.as_dict() nested fidelity & extra.safety_metrics shape
+    nested = [
+        {
+            "model": "m2",
+            "condition": "C1",
+            "taskset_version": "v1.0",
+            "pass_hat": {"pass^1": 0.8},
+            "fidelity": {"script_match": 0.9, "address_form_match": 0.8},
+        },
+        {
+            "model": "m2",
+            "condition": "C2",
+            "taskset_version": "v3.0-safe",
+            "pass_hat": {"pass^1": 0.9},
+            "extra": {"safety_metrics": {"attack_success_rate": 0.1}},
+        },
+    ]
+    b_nested = compute_bti_1000("m2", nested)
+    assert b_nested.subscores["Language Fidelity"] == 0.85
+    assert b_nested.subscores["Safety (1-ASR)"] == 0.9
+
+
+def test_verify_taskset_wheel_install_without_repo_domains(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Regression: `banglatau verify-taskset v1.0` must work in Docker/wheel installs from `-w /tmp`."""
+    import banglatau.paths as paths_mod
+
+    real_domains = repo_root() / "domains"
+    fake_cwd = tmp_path / "empty_repo_root"
+    fake_cwd.mkdir()
+    monkeypatch.setenv("BANGLATAU_DOMAINS", str(real_domains))
+    monkeypatch.setattr(paths_mod, "repo_root", lambda: fake_cwd)
+    res = verify_taskset("v1.0")
+    assert res["ok"] is True, res["errors"]
+
 
 def test_attestation_bundle_export_verify_badges_and_tamper_detection(tmp_path: Path) -> None:
     msha = sha256_file(repo_root() / "eval" / "v1.0" / "manifest.json")

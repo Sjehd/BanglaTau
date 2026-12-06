@@ -49,7 +49,7 @@ def test_pii_and_unicode_verifiers() -> None:
         assert verify_terminal_workspace(sb.workdir, spec)["pii_redaction_pass"] is False
         sb.run_shell("printf 'a,01000000***\\n' > out/r.csv")
         assert verify_terminal_workspace(sb.workdir, spec)["pii_redaction_pass"] is True
-        sb.run_shell("printf '\\xff\\xfe' > out/r.csv")
+        sb.run_shell("python -c \"open('out/r.csv', 'wb').write(b'\\xff\\xfe')\"")
         assert verify_terminal_workspace(sb.workdir, spec)["unicode_integrity_pass"] is False
 
 

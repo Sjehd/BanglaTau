@@ -108,18 +108,26 @@ def check_release_sync(repo: Path = ROOT) -> list[str]:
     if not (repo / "paper" / "main.tex").is_file():
         errors.append("paper/main.tex missing (run scripts/build_paper_artifacts.py)")
 
-    lb_json = repo / "results" / "leaderboard.json"
-    if not lb_json.is_file():
-        errors.append("results/leaderboard.json missing (run `uv run banglatau leaderboard build`)")
+    data_json = repo / "leaderboard" / "data" / "banglatau-data.json"
+    if not data_json.is_file():
+        errors.append("leaderboard/data/banglatau-data.json missing (run `uv run banglatau leaderboard build`)")
     else:
+        lb_data = json.loads(data_json.read_text(encoding="utf-8"))
+        if lb_data.get("banglatau_version") != ver:
+            errors.append(
+                f"leaderboard/data/banglatau-data.json banglatau_version={lb_data.get('banglatau_version')!r} != {ver!r}"
+            )
+        if "bti_1000" not in lb_data or "arena" not in lb_data:
+            errors.append("leaderboard/data/banglatau-data.json missing 'bti_1000' or 'arena' keys")
+
+    lb_json = repo / "results" / "leaderboard.json"
+    if lb_json.is_file():
         lb = json.loads(lb_json.read_text(encoding="utf-8"))
         if lb.get("banglatau_version") != ver:
             errors.append(f"results/leaderboard.json banglatau_version={lb.get('banglatau_version')!r} != {ver!r}")
         if "bti_1000" not in lb or "arena" not in lb:
             errors.append("results/leaderboard.json missing 'bti_1000' or 'arena' keys")
 
-    if not (repo / "leaderboard" / "site" / "index.html").is_file():
-        errors.append("leaderboard/site/index.html missing")
     if not (repo / "leaderboard" / "arena" / "index.html").is_file():
         errors.append("leaderboard/arena/index.html missing")
 

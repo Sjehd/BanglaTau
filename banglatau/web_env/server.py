@@ -33,7 +33,7 @@ BD_LOCATIONS: dict[str, dict[str, list[str]]] = {
         "Gazipur": ["Tongi (টঙ্গী)", "Joydebpur (জয়দেবপুর)"],
     },
     "Chattogram (চট্টগ্রাম বিভাগ)": {
-        "Chattogram": ["Panchlaish (পাঁচলাইশ)", "Agrাবাদ (আগ্রাবাদ)"],
+        "Chattogram": ["Panchlaish (পাঁচলাইশ)", "Agrabad (আগ্রাবাদ)"],
         "Cox's Bazar": ["Sadar (সদর)", "Teknaf (টেকনাফ)"],
     },
     "Sylhet (সিলেট বিভাগ)": {

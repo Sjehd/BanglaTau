@@ -396,7 +396,7 @@ _UI_TEMPLATE = """<!doctype html>
   th { cursor:pointer; user-select:none; background:#f1f5f9; }
   .badge { display:inline-block; padding:.15rem .45rem; border-radius:4px; font-size:.75rem; font-weight:600; margin-right:.25rem; background:#fee2e2; color:var(--bad); }
   .badge.ok { background:#dcfce7; color:#166534; }
-  . badge-role { background:#e0e7ff; color:#3730a3; }
+  .badge-role { background:#e0e7ff; color:#3730a3; }
   .turn { padding:.6rem .8rem; border-radius:6px; margin:.4rem 0; border:1px solid var(--border); }
   .turn.user { background:#f0fdf4; }
   .turn.assistant { background:#eff6ff; }
@@ -456,8 +456,8 @@ let SORT_DESC = true;
 
 const I18N = {
   en: {
-    title: 'BanglaTau 🇧🇩 Leaderboard & Trajectory Replay',
-    sub: 'Executable Bangla/Banglish agent benchmark across C0–C9 · Zero fabricated numbers',
+    title: 'BanglaTau-1000 🇧🇩 Flagship Leaderboard & Trajectory Replay',
+    sub: 'Executable Bangla/Banglish agent benchmark across 8 domains & C0–C13 · Zero fabricated numbers',
     empty: 'No verified results yet. Every metric is generated deterministically from real runs in results/*.json (dry_run=false). Mock runs are strictly excluded.',
     heatmap: 'Domain × Condition Heatmap (pass^1)',
     pareto: 'Pareto Frontier: Cost (USD) vs pass^1 / pass^4',
@@ -465,8 +465,8 @@ const I18N = {
     noReplay: 'No verified trajectories available yet. Run a real model evaluation to inspect turn-by-turn replays.'
   },
   bn: {
-    title: 'BanglaTau 🇧🇩 লিডারবোর্ড ও ট্র্যাজেক্টরি রিপ্লে',
-    sub: 'C0–C9 শর্তে বাংলা ও বাংলিশ এজেন্ট বেঞ্চমার্ক · কোনো কাল্পনিক বা বানানো সংখ্যা নেই',
+    title: 'BanglaTau-1000 🇧🇩 লিডারবোর্ড ও ট্র্যাজেক্টরি রিপ্লে',
+    sub: '৮টি ডোমেইন ও C0–C13 শর্তে বাংলা ও বাংলিশ এজেন্ট বেঞ্চমার্ক · কোনো কাল্পনিক বা বানানো সংখ্যা নেই',
     empty: 'এখনও কোনো যাচাইকৃত ফলাফল নেই। প্রতিটি সংখ্যা results/*.json (dry_run=false) এর আসল রান থেকে স্বয়ংক্রিয়ভাবে তৈরি। Mock রান সম্পূর্ণ বাদ দেওয়া হয়।',
     heatmap: 'ডোমেইন × শর্ত হিটম্যাপ (pass^1)',
     pareto: 'প্যারেটো ফ্রন্টিয়ার: খরচ (USD) বনাম pass^1 / pass^4',
@@ -504,7 +504,8 @@ function renderAll() {
   document.getElementById('pareto-title').textContent = t.pareto;
   document.getElementById('replay-title').textContent = t.replay;
 
-  const entries = (DATA.entries || []).filter(e => (e.track || 'core') === TRACK);
+  const allEntries = DATA.entries || [];
+  const entries = TRACK === 'pareto' ? allEntries : allEntries.filter(e => (e.track || 'core') === TRACK);
   const c0Map = {};
   (DATA.entries || []).forEach(e => {
     if (e.condition === 'C0') c0Map[e.model + '|' + e.domain] = (e.pass_hat || {})['pass^1'];

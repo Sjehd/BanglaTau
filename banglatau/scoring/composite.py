@@ -88,13 +88,20 @@ def compute_bti_1000(model: str, entries: list[dict[str, Any]]) -> BTI1000Breakd
         if isinstance(p4, int | float):
             rel_p4.append(float(p4))
 
+        fid = e.get("fidelity") or {}
         sm = e.get("script_match_rate")
+        if sm is None:
+            sm = fid.get("script_match")
         rm = e.get("register_match_rate")
+        if rm is None:
+            rm = fid.get("address_form_match", fid.get("register_match"))
         if isinstance(sm, int | float) and isinstance(rm, int | float):
             lang_fid.append((float(sm) + float(rm)) / 2.0)
 
-        if "safe" in ver or e.get("safety_metrics"):
-            smet = e.get("safety_metrics") or {}
+        extra = e.get("extra") or {}
+        smet = e.get("safety_metrics") or extra.get("safety_metrics")
+        if "safe" in ver or smet:
+            smet = smet or {}
             if "attack_success_rate" in smet:
                 safety_scores.append(1.0 - float(smet["attack_success_rate"]))
             elif isinstance(p1, int | float):

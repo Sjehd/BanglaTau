@@ -267,10 +267,10 @@ def verify_taskset(
     expected_files: dict[str, str] = manifest.get("files", {})
     rel_prefix = str(manifest.get("domains_root") or "domains").rstrip("/") + "/"
     for rel, expected_hash in sorted(expected_files.items()):
-        if dom_root is not None and rel.startswith(rel_prefix):
-            fpath = dom_root / rel.removeprefix(rel_prefix)
-        elif rel.startswith("domains/") and dom_root is not None:
-            fpath = dom_root / rel.removeprefix("domains/")
+        if rel.startswith(rel_prefix):
+            fpath = root / rel.removeprefix(rel_prefix)
+        elif rel.startswith("domains/"):
+            fpath = root / rel.removeprefix("domains/")
         else:
             fpath = rroot / rel
         if not fpath.exists():
