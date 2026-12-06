@@ -1,0 +1,85 @@
+{
+  "version": "v12.0-b2b",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "12.0.0",
+  "conditions": [
+    "C16"
+  ],
+  "total_tasks": 100,
+  "per_domain_counts": {
+    "fcommerce": 34,
+    "logistics": 33,
+    "mfs": 33
+  },
+  "per_domain_splits": {
+    "fcommerce": {
+      "script": {
+        "bangla": 17,
+        "mixed": 17
+      },
+      "address_form": {
+        "apni": 12,
+        "tui": 11,
+        "tumi": 11
+      },
+      "noise": {
+        "high": 11,
+        "low": 12,
+        "med": 11
+      },
+      "difficulty": {
+        "easy": 22,
+        "hard": 12
+      }
+    },
+    "logistics": {
+      "script": {
+        "bangla": 17,
+        "mixed": 16
+      },
+      "address_form": {
+        "apni": 11,
+        "tui": 11,
+        "tumi": 11
+      },
+      "noise": {
+        "high": 11,
+        "low": 11,
+        "med": 11
+      },
+      "difficulty": {
+        "easy": 22,
+        "hard": 11
+      }
+    },
+    "mfs": {
+      "script": {
+        "bangla": 17,
+        "mixed": 16
+      },
+      "address_form": {
+        "apni": 11,
+        "tui": 11,
+        "tumi": 11
+      },
+      "noise": {
+        "high": 11,
+        "low": 11,
+        "med": 11
+      },
+      "difficulty": {
+        "easy": 22,
+        "hard": 11
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "domains_root": "eval/v12.0-b2b/domains",
+  "enforce_split_balance": false,
+  "files": {
+    "eval/v12.0-b2b/domains/fcommerce/tasks.jsonl": "sha256:175939f486b82a00e23fb9dcb11aa7e532848410515f83479a31701786a243f1",
+    "eval/v12.0-b2b/domains/logistics/tasks.jsonl": "sha256:9803e8876bc4f42bc7b3009e647901ba8afc8aa9eb73746a897880696d5fbf06",
+    "eval/v12.0-b2b/domains/mfs/tasks.jsonl": "sha256:11ccc2be8aa34ca5f1d0bd57a95e9e76ca56bf51e6dbe655035bf8a0a09e94cc"
+  }
+}

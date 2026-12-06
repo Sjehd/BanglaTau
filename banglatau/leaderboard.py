@@ -107,6 +107,8 @@ def _infer_track(data: dict[str, Any]) -> str:
         return "swarm_forge"
     if cond == "C15" or ver.startswith("v11"):
         return "os_cli"
+    if cond == "C16" or ver.startswith("v12"):
+        return "b2b_negotiation"
     if "cross" in dom or data.get("dual_control"):
         return "dual_cross"
     return "core"
@@ -411,7 +413,7 @@ _UI_TEMPLATE = """<!doctype html>
 <header>
   <div>
     <h1 id="title-text">BanglaTau-1000 🇧🇩 Flagship Leaderboard &amp; Trajectory Replay</h1>
-    <p id="sub-text">Executable Bangla/Banglish agent benchmark across 8 domains &amp; C0–C15 · Zero fabricated numbers</p>
+    <p id="sub-text">Executable Bangla/Banglish agent benchmark across 8 domains &amp; C0–C16 · Zero fabricated numbers</p>
   </div>
   <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">বাংলা / English</button>
 </header>
@@ -424,6 +426,7 @@ _UI_TEMPLATE = """<!doctype html>
     <button class="tab" data-track="duplex" onclick="setTrack('duplex')">Duplex C12</button>
     <button class="tab" data-track="swarm_forge" onclick="setTrack('swarm_forge')">Swarm/Forge C13</button>
     <button class="tab" data-track="os_cli" onclick="setTrack('os_cli')">OS/CLI C15</button>
+    <button class="tab" data-track="b2b_negotiation" onclick="setTrack('b2b_negotiation')">B2B C16</button>
     <button class="tab" data-track="safety" onclick="setTrack('safety')">Safety</button>
     <button class="tab" data-track="crossborder" onclick="setTrack('crossborder')">Cross-Border</button>
     <button class="tab" data-track="bti_1000" onclick="setTrack('bti_1000')">BTI-1000</button>
@@ -449,6 +452,8 @@ _UI_TEMPLATE = """<!doctype html>
     <div id="replay-box"></div>
     <h4 style="margin-top:14px;">Artifact Diff Viewer (C15 OS Input vs. Output CSV/JSON)</h4>
     <div id="artifact-diff-box" class="empty">No verified C15 OS artifact diffs yet. Real runs populate canonical CSV/JSON diffs here.</div>
+    <h4 style="margin-top:14px;">B2B Multi-Party Negotiation Timeline &amp; Pareto Efficiency (C16)</h4>
+    <div id="b2b-timeline-box" class="empty">No verified C16 B2B negotiation episodes yet. Real runs populate party offers, SLA compliance, and Pareto scores here.</div>
   </div>
 </main>
 <script id="bt-data" type="application/json">__PAYLOAD_JSON__</script>
@@ -462,7 +467,7 @@ let SORT_DESC = true;
 const I18N = {
   en: {
     title: 'BanglaTau-1000 🇧🇩 Flagship Leaderboard & Trajectory Replay',
-    sub: 'Executable Bangla/Banglish agent benchmark across 8 domains & C0–C15 · Zero fabricated numbers',
+    sub: 'Executable Bangla/Banglish agent benchmark across 8 domains & C0–C16 · Zero fabricated numbers',
     empty: 'No verified results yet. Every metric is generated deterministically from real runs in results/*.json (dry_run=false). Mock runs are strictly excluded.',
     heatmap: 'Domain × Condition Heatmap (pass^1)',
     pareto: 'Pareto Frontier: Cost (USD) vs pass^1 / pass^4',
@@ -471,7 +476,7 @@ const I18N = {
   },
   bn: {
     title: 'BanglaTau-1000 🇧🇩 লিডারবোর্ড ও ট্র্যাজেক্টরি রিপ্লে',
-    sub: '৮টি ডোমেইন ও C0–C15 শর্তে বাংলা ও বাংলিশ এজেন্ট বেঞ্চমার্ক · কোনো কাল্পনিক বা বানানো সংখ্যা নেই',
+    sub: '৮টি ডোমেইন ও C0–C16 শর্তে বাংলা ও বাংলিশ এজেন্ট বেঞ্চমার্ক · কোনো কাল্পনিক বা বানানো সংখ্যা নেই',
     empty: 'এখনও কোনো যাচাইকৃত ফলাফল নেই। প্রতিটি সংখ্যা results/*.json (dry_run=false) এর আসল রান থেকে স্বয়ংক্রিয়ভাবে তৈরি। Mock রান সম্পূর্ণ বাদ দেওয়া হয়।',
     heatmap: 'ডোমেইন × শর্ত হিটম্যাপ (pass^1)',
     pareto: 'প্যারেটো ফ্রন্টিয়ার: খরচ (USD) বনাম pass^1 / pass^4',
