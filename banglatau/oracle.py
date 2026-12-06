@@ -94,6 +94,16 @@ def execute_joint_actions(
             outputs.append(
                 {"side": "user", "tool": uaction.tool, "args": uaction.args, "result": uresult}
             )
+        if task.expected_web_actions and not task.expected_actions:
+            from banglatau.web_env import PortalApp, WebDriver, make_web_tools
+
+            drv = WebDriver(PortalApp(domain, db), obs_mode=task.web_obs_mode or "hybrid")
+            wtools = make_web_tools(drv)
+            for waction in task.expected_web_actions:
+                wres = _call_tool(wtools, waction.tool, waction.args, db)
+                outputs.append(
+                    {"side": "web", "tool": waction.tool, "args": waction.args, "result": wres}
+                )
     except OracleFailure as exc:
         return db, user_state, outputs, str(exc)
     return db, user_state, outputs, None

@@ -177,6 +177,7 @@ def _extract_replays(data: dict[str, Any], limit_per_file: int = 8) -> list[dict
                 "role_history": detail.get("role_history", []),
                 "session_markers": detail.get("session_markers", []),
                 "attachments": detail.get("attachments", []),
+                "web_step_traces": detail.get("web_step_traces", []),
                 "transcript": detail.get("transcript", []),
             }
         )
@@ -573,12 +574,16 @@ function showReplay(idx) {
     Expected DB: ${r.expected_db_hash || '—'}<br>
     Actual DB:&nbsp;&nbsp; ${r.actual_db_hash || '—'} (${r.db_match ? 'MATCH' : 'MISMATCH'})
   </div>`;
+  const webBox = (r.web_step_traces || []).length
+    ? `<div style="margin:.5rem 0;padding:.5rem;background:#eef2ff;border-radius:4px;font-size:.8rem"><strong>C10 Viewport / SoM Trace:</strong> ` +
+      r.web_step_traces.map(s => `[#${s.step} ${s.action} ${s.selector || ''} SoM:${s.som_count || 0}]`).join(' → ') + `</div>`
+    : '';
   const turns = (r.transcript || []).map((m, ti) => {
     const sess = (r.session_markers || []).includes(ti) ? `<div style="text-align:center;font-size:.75rem;color:#64748b;margin:.4rem 0">— Session Boundary —</div>` : '';
     const cls = m.role === 'user' ? 'user' : (m.role === 'assistant' ? 'assistant' : 'tool');
     return `${sess}<div class="turn ${cls}"><strong>${m.role}${m.name ? ' ('+m.name+')' : ''}:</strong> ${String(m.content || '').replace(/</g,'&lt;')}</div>`;
   }).join('');
-  document.getElementById('rep-detail').innerHTML = `<div>${badges} ${roles}</div>${dbDiff}${turns}`;
+  document.getElementById('rep-detail').innerHTML = `<div>${badges} ${roles}</div>${dbDiff}${webBox}${turns}`;
 }
 
 renderAll();

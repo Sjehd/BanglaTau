@@ -100,6 +100,17 @@ class Task(BaseModel):
     required_clause_ids: list[str] = Field(default_factory=list)
     stale_clause_ids: list[str] = Field(default_factory=list)
     as_of_date: str | None = None
+    expected_web_actions: list[ExpectedAction] = Field(default_factory=list)
+    web_obs_mode: Literal["axtree", "som", "hybrid"] | None = None
+    expected_shell_commands: list[str] = Field(default_factory=list)
+    terminal_workspace_spec: dict[str, Any] = Field(default_factory=dict)
+    duplex_events: list[dict[str, Any]] = Field(default_factory=list)
+    expected_entities: dict[str, Any] = Field(default_factory=dict)
+    dialect_profile: str | None = None
+    chaos_profile: dict[str, Any] = Field(default_factory=dict)
+    forge_spec: dict[str, Any] = Field(default_factory=dict)
+    locale_variant: Literal["bn-BD", "bn-IN"] | None = None
+    paired_task_id: str | None = None
     model_config = {"extra": "forbid"}
 
     @field_validator("id")

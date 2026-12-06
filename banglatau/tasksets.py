@@ -60,7 +60,15 @@ def find_duplicates(tasks_by_domain: dict[str, list[Task]]) -> list[DuplicateGro
         by_act: dict[str, list[str]] = defaultdict(list)
         for task in tasks:
             by_inst[normalize_instructions(task.user.instructions)].append(task.id)
-            if task.expected_actions:
+            has_any_actions = bool(
+                task.expected_actions
+                or task.expected_web_actions
+                or task.expected_shell_commands
+                or task.duplex_events
+                or task.chaos_profile
+                or task.forge_spec
+            )
+            if has_any_actions:
                 act_payload: dict[str, Any] = {
                     "actions": [a.model_dump() for a in task.expected_actions]
                 }
@@ -70,6 +78,20 @@ def find_duplicates(tasks_by_domain: dict[str, list[Task]]) -> list[DuplicateGro
                     ]
                 if task.attachments:
                     act_payload["attachments"] = [a.sha256 for a in task.attachments]
+                if task.expected_web_actions:
+                    act_payload["web_actions"] = [
+                        a.model_dump() for a in task.expected_web_actions
+                    ]
+                if task.expected_shell_commands:
+                    act_payload["shell"] = list(task.expected_shell_commands)
+                if task.duplex_events:
+                    act_payload["duplex"] = list(task.duplex_events)
+                if task.chaos_profile:
+                    act_payload["chaos"] = dict(task.chaos_profile)
+                if task.forge_spec:
+                    act_payload["forge"] = dict(task.forge_spec)
+                if task.locale_variant:
+                    act_payload["locale_variant"] = task.locale_variant
                 act_key = json.dumps(act_payload, sort_keys=True)
                 by_act[act_key].append(task.id)
 
