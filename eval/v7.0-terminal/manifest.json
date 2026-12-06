@@ -1,0 +1,55 @@
+{
+  "version": "v7.0-terminal",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "2.1.0",
+  "conditions": [
+    "C11"
+  ],
+  "total_tasks": 50,
+  "per_domain_counts": {
+    "terminal_ops": 50
+  },
+  "per_domain_splits": {
+    "terminal_ops": {
+      "script": {
+        "bangla": 25,
+        "mixed": 25
+      },
+      "address_form": {
+        "apni": 18,
+        "tui": 16,
+        "tumi": 16
+      },
+      "noise": {
+        "high": 14,
+        "low": 18,
+        "med": 18
+      },
+      "difficulty": {
+        "easy": 33,
+        "hard": 17
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 1 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v7.0-terminal/domains/terminal_ops/tasks.jsonl": "sha256:64edbb17eab1ec99d4f6baad653ace514f4b18bb61200d2fb24c82ff44c604df",
+    "eval/v7.0-terminal/domains/terminal_ops/db.json": "sha256:e34faf4c069b89f16648e266b67bd50374deb35e28ebf9701ecd2cb462658e31",
+    "eval/v7.0-terminal/domains/terminal_ops/policy.en.md": "sha256:2275d47bf4b9aeece1102a537cfc3b969e1ca31cf2661a110db09253484c166b",
+    "eval/v7.0-terminal/domains/terminal_ops/policy.bn.md": "sha256:837f1ce310f39f244f3eaa49c167539c7b0acfc8c9a6d83dc52cc59a1e1e3218",
+    "eval/v7.0-terminal/domains/terminal_ops/tools.py": "sha256:741cedb49ab797cc8c8d31ebe972b50f7f51a299d2196ae63328091da7eba1b4"
+  },
+  "domains_root": "eval/v7.0-terminal/domains",
+  "enforce_split_balance": false
+}

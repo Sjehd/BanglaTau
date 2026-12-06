@@ -137,6 +137,10 @@ class LLMAgentAdapter:
         else:
             policy = self.domain.policy_en
         tools = self.domain.tools_for_condition(cond.policy_lang)
+        if self._task is not None and self._task.terminal_workspace_spec:
+            from banglatau.terminal_env import RUN_SHELL_SPEC
+
+            tools = {**tools, "run_shell": RUN_SHELL_SPEC}
         if self.strategy == "react":
             impl: ReActAgent | NativeToolAgent = ReActAgent(model=self.model)
             system = impl.system_prompt(self.domain.name, policy, tools)
@@ -212,10 +216,15 @@ def _execute(
     db: dict[str, Any],
     call: dict[str, Any],
     log: list[ToolCall],
+    extra_tools: dict[str, ToolSpec] | None = None,
 ) -> str:
     name = call.get("name", "")
     args = call.get("args", {}) or {}
-    spec: ToolSpec | None = domain.tools.get(name) or domain.kb_tools.get(name)
+    spec: ToolSpec | None = (
+        domain.tools.get(name)
+        or domain.kb_tools.get(name)
+        or (extra_tools or {}).get(name)
+    )
     if spec is None:
         log.append(ToolCall(name=name, args=args, error="unknown tool"))
         return f"Error: unknown tool {name!r}"
@@ -280,7 +289,40 @@ def run_episode(
     max_steps: int = 30,
     budget: BudgetGuard | None = None,
 ) -> Episode:
-    """Run one conversation and return the resulting episode."""
+    """Run one conversation and return the resulting episode.
+
+    Tasks carrying a ``terminal_workspace_spec`` (``C11``) get a fresh sandbox whose
+    ``run_shell`` tool is mounted for the episode and cleaned up afterwards.
+    """
+    if not task.terminal_workspace_spec:
+        return _run_episode_core(task, domain, agent, simulator, condition, max_steps, budget)
+    from banglatau.terminal_env import TerminalSandbox, make_terminal_tools
+
+    with TerminalSandbox(task.terminal_workspace_spec) as sandbox:
+        return _run_episode_core(
+            task,
+            domain,
+            agent,
+            simulator,
+            condition,
+            max_steps,
+            budget,
+            extra_tools=make_terminal_tools(sandbox),
+            sandbox=sandbox,
+        )
+
+
+def _run_episode_core(
+    task: Task,
+    domain: Domain,
+    agent: AgentLike,
+    simulator: SimulatorLike,
+    condition: Condition,
+    max_steps: int = 30,
+    budget: BudgetGuard | None = None,
+    extra_tools: dict[str, ToolSpec] | None = None,
+    sandbox: Any = None,
+) -> Episode:
     profile = _profile_for(task, condition)
     db = domain.fresh_db()
     transcript: list[dict[str, str]] = []
@@ -357,7 +399,7 @@ def run_episode(
         if reply.content:
             transcript.append({"role": "assistant", "content": reply.content})
         for call in reply.tool_calls:
-            observation = _execute(domain, db, call, tool_log)
+            observation = _execute(domain, db, call, tool_log, extra_tools)
             transcript.append(
                 {
                     "role": "tool",

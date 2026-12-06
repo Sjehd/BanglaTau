@@ -94,6 +94,21 @@ def execute_joint_actions(
             outputs.append(
                 {"side": "user", "tool": uaction.tool, "args": uaction.args, "result": uresult}
             )
+        if task.expected_shell_commands:
+            from banglatau.terminal_env import TerminalSandbox, make_terminal_tools
+
+            with TerminalSandbox(task.terminal_workspace_spec) as sandbox:
+                shell_tools = make_terminal_tools(sandbox)
+                for cmd in task.expected_shell_commands:
+                    sres = _call_tool(shell_tools, "run_shell", {"command": cmd}, db)
+                    outputs.append(
+                        {"side": "shell", "tool": "run_shell", "args": {"command": cmd}, "result": sres}
+                    )
+                    if sres.get("exit_code") != 0:
+                        raise OracleFailure(
+                            f"golden shell command failed (exit {sres.get('exit_code')}): "
+                            f"{str(sres.get('stderr'))[:200]}"
+                        )
         if task.expected_web_actions and not task.expected_actions:
             from banglatau.web_env import PortalApp, WebDriver, make_web_tools
 

@@ -150,6 +150,10 @@ class MockAgent:
             calls: list[dict[str, Any]] = [
                 {"name": a.tool, "args": dict(a.args)} for a in self._task.expected_actions
             ]
+            calls.extend(
+                {"name": "run_shell", "args": {"command": cmd}}
+                for cmd in self._task.expected_shell_commands
+            )
             existing_docs = {
                 str(dict(c["args"]).get("doc_id", "")).upper()
                 for c in calls
