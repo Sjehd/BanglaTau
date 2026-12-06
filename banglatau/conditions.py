@@ -78,6 +78,7 @@ class Condition:
             "C18": "C18 · Meta-agent tool synthesis & red-team",
             "C19": "C19 · MCP + A2A peer interop & zero-trust",
             "C20": "C20 · Trajectory invariants & causal attribution",
+            "C21": "C21 · South Asian multi-script parity (MSPI)",
         }[self.id]
 
     @property
@@ -104,6 +105,7 @@ class Condition:
             "C18": "C18 · মেটা-এজেন্ট টুল সিন্থেসিস ও রেড-টিম",
             "C19": "C19 · MCP + A2A পিয়ার ইন্টারঅপ ও জিরো-ট্রাস্ট",
             "C20": "C20 · ট্র্যাজেক্টরি ইনভ্যারিয়েন্ট ও কজাল অ্যাট্রিবিউশন",
+            "C21": "C21 · দক্ষিণ এশীয় বহু-লিপি সমতা (MSPI)",
         }[self.id]
 
 
@@ -300,6 +302,15 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="causal_invariants",
     ),
+    "C21": Condition(
+        id="C21",
+        key="southasia-parity",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="southasia_parity",
+    ),
 }
 
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
@@ -332,6 +343,7 @@ _ALIASES["continual"] = "C17"
 _ALIASES["meta"] = "C18"
 _ALIASES["a2a"] = "C19"
 _ALIASES["causal"] = "C20"
+_ALIASES["southasia"] = "C21"
 
 
 def get_condition(name: str) -> Condition:

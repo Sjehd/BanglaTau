@@ -23,3 +23,4 @@
 | **C18** | `meta-agent` | Bangla / mixed | Autonomous Python tool/oracle synthesis (`pytest`+`mypy` verified) & adaptive Bangla/Banglish red-team probes |
 | **C19** | `a2a-interop` | Bangla / mixed | Vertical MCP tools + horizontal A2A peer discovery (`/.well-known/agent.json`, Tasks/Artifacts) & zero-trust boundary audit |
 | **C20** | `causal-invariants` | Bangla / mixed | Formal temporal pre-condition state-machine invariants (`outcome_pass` vs `trajectory_pass`) & causal fault attribution |
+| **C21** | `southasia-parity` | Multi-script South Asian | Parallel isomorphic tasks across Bangla, Sylheti/Chittagonian/Chakma, Assamese, Hindi/Hinglish & Urdu/Roman-Urdu (`MSPI`) |

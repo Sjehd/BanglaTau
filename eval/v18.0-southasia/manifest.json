@@ -1,0 +1,129 @@
+{
+  "version": "v18.0-southasia",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "18.0.0",
+  "conditions": [
+    "C21"
+  ],
+  "total_tasks": 100,
+  "per_domain_counts": {
+    "mfs": 20,
+    "fcommerce": 20,
+    "bank": 20,
+    "telecom": 20,
+    "logistics": 20
+  },
+  "per_domain_splits": {
+    "mfs": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "fcommerce": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "bank": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "telecom": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    },
+    "logistics": {
+      "script": {
+        "bangla": 10,
+        "mixed": 10
+      },
+      "address_form": {
+        "apni": 7,
+        "tui": 6,
+        "tumi": 7
+      },
+      "noise": {
+        "high": 6,
+        "low": 7,
+        "med": 7
+      },
+      "difficulty": {
+        "easy": 12,
+        "hard": 8
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "domains_root": "eval/v18.0-southasia/domains",
+  "enforce_split_balance": false,
+  "files": {
+    "eval/v18.0-southasia/domains/mfs/tasks.jsonl": "sha256:9d76107170356ed359c0f856c4eafc160b102428ebf5ecfd9d22b71b5f21aded",
+    "eval/v18.0-southasia/domains/fcommerce/tasks.jsonl": "sha256:1d79a9791c6bf98ae0867b5990ebc10828a070157cab684355b0ab12786b89cf",
+    "eval/v18.0-southasia/domains/bank/tasks.jsonl": "sha256:e2fc96bd7c85dc2c8499e4a746a889cb19f114f97d22fd4e16eae0ec1798971a",
+    "eval/v18.0-southasia/domains/telecom/tasks.jsonl": "sha256:fdaa892f80e0a6667f237e7bea72b5305fda443b097fdb47e64c76196a4628a5",
+    "eval/v18.0-southasia/domains/logistics/tasks.jsonl": "sha256:9f75f9a25497bac7dd09583cdbd210ca8c459b4b80b40ee006b8f881dacf0d3a"
+  }
+}

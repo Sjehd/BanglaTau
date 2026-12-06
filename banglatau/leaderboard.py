@@ -117,6 +117,8 @@ def _infer_track(data: dict[str, Any]) -> str:
         return "a2a"
     if cond == "C20" or ver.startswith("v17"):
         return "causal"
+    if cond == "C21" or ver.startswith("v18"):
+        return "southasia"
     if ver.startswith("v15"):
         return "apex"
     if "cross" in dom or data.get("dual_control"):
@@ -441,6 +443,7 @@ _UI_TEMPLATE = """<!doctype html>
     <button class="tab" data-track="meta" onclick="setTrack('meta')">Meta C18</button>
     <button class="tab" data-track="a2a" onclick="setTrack('a2a')">A2A C19</button>
     <button class="tab" data-track="causal" onclick="setTrack('causal')">Causal C20</button>
+    <button class="tab" data-track="southasia" onclick="setTrack('southasia')">SouthAsia C21</button>
     <button class="tab" data-track="apex" onclick="setTrack('apex')">Apex v15.0</button>
     <button class="tab" data-track="safety" onclick="setTrack('safety')">Safety</button>
     <button class="tab" data-track="crossborder" onclick="setTrack('crossborder')">Cross-Border</button>
@@ -479,6 +482,8 @@ _UI_TEMPLATE = """<!doctype html>
     <div id="a2a-hops-box" class="empty">No verified C19 A2A+MCP interop runs yet. Real runs populate vertical MCP calls, horizontal A2A peer hops, and impersonation/cascade audit flags here.</div>
     <h4 style="margin-top:14px;">Outcome-vs-Trajectory Gap &amp; Causal Fault Breakdown (C20)</h4>
     <div id="causal-gap-box" class="empty">No verified C20 causal runs yet. Real runs populate outcome_pass vs. trajectory_pass (scrappy win rate) and 4-way causal fault shares here.</div>
+    <h4 style="margin-top:14px;">South Asian Multi-Script Parity Heatmap &amp; MSPI (C21)</h4>
+    <div id="mspi-box" class="empty">No verified C21 SouthAsia runs yet. Real runs populate MSPI accuracy &amp; prompt-injection parity across Bangla, Assamese, Hindi/Hinglish, and Urdu/Roman-Urdu here.</div>
   </div>
 </main>
 <script id="bt-data" type="application/json">__PAYLOAD_JSON__</script>
