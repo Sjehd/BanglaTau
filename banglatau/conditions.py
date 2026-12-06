@@ -74,6 +74,7 @@ class Condition:
             "C14": "C14 · Cross-border & tool forge",
             "C15": "C15 · Sandboxed OS & file reconciliation",
             "C16": "C16 · Multi-party B2B negotiation & escrow",
+            "C17": "C17 · Continual 30-day stream & policy drift",
         }[self.id]
 
     @property
@@ -96,6 +97,7 @@ class Condition:
             "C14": "C14 · ক্রস-বর্ডার ও টুল ফোর্জ",
             "C15": "C15 · স্যান্ডবক্সড ওএস ও ফাইল রিকনসিলিয়েশন",
             "C16": "C16 · মাল্টি-পার্টি বিটুবি নেগোসিয়েশন ও এসক্রো",
+            "C17": "C17 · ৩০-দিনের কন্টিনিউয়াল স্ট্রিম ও পলিসি ড্রিফট",
         }[self.id]
 
 
@@ -256,6 +258,15 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="b2b_negotiation",
     ),
+    "C17": Condition(
+        id="C17",
+        key="continual-stream",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="rag",
+        tool_desc_lang="en",
+        surface_mode="continual_stream",
+    ),
 }
 
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
@@ -284,6 +295,7 @@ _ALIASES["swarm"] = "C13"
 _ALIASES["crossborder"] = "C14"
 _ALIASES["os"] = "C15"
 _ALIASES["b2b"] = "C16"
+_ALIASES["continual"] = "C17"
 
 
 def get_condition(name: str) -> Condition:

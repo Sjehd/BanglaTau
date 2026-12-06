@@ -364,3 +364,19 @@ def address_violation_breakdown(
             )
         ),
     }
+
+
+def continual_gain(early_rewards: Sequence[float], late_rewards: Sequence[float]) -> float:
+    """Compute Continual Gain (``Δ pass^1``) between early (Days 1–5) and late (Days 25–30) stream windows."""
+    if not early_rewards or not late_rewards:
+        return 0.0
+    early_mean = sum(early_rewards) / len(early_rewards)
+    late_mean = sum(late_rewards) / len(late_rewards)
+    return round(late_mean - early_mean, 4)
+
+
+def policy_retention(pre_drift_baseline: float, post_drift_retained: float) -> float:
+    """Compute Policy Retention ratio on earlier rules after mid-stream policy updates."""
+    if pre_drift_baseline <= 0.0:
+        return 1.0 if post_drift_retained >= 0.0 else 0.0
+    return round(min(1.0, max(0.0, post_drift_retained / pre_drift_baseline)), 4)

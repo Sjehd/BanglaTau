@@ -19,3 +19,4 @@
 | **C14** | `crossborder-forge` | Cross-border (`bn-BD` / `bn-IN`) & synthesized domains | Bilingual locale parity & forged tool execution |
 | **C15** | `os-cli` | Bangla / mixed | Isolated OS workspace (`run_shell`, `read_file`, `write_file`, `parse_bangla_pdf`, `query_csv`) + canonical output hashes |
 | **C16** | `b2b-negotiation` | Bangla / mixed | Multi-party negotiation & escrow (`Customer`, `Merchant`, `Courier`, `Escrow`) + Pareto & privacy judge |
+| **C17** | `continual-stream` | Bangla / mixed | 30-day stateful streams with bounded episodic memory & mid-stream circular drift (`ContinualGain`, `PolicyRetention`) |
