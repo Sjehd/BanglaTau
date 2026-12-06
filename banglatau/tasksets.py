@@ -61,9 +61,16 @@ def find_duplicates(tasks_by_domain: dict[str, list[Task]]) -> list[DuplicateGro
         for task in tasks:
             by_inst[normalize_instructions(task.user.instructions)].append(task.id)
             if task.expected_actions:
-                act_key = json.dumps(
-                    [a.model_dump() for a in task.expected_actions], sort_keys=True
-                )
+                act_payload: dict[str, Any] = {
+                    "actions": [a.model_dump() for a in task.expected_actions]
+                }
+                if task.expected_user_actions:
+                    act_payload["user_actions"] = [
+                        a.model_dump() for a in task.expected_user_actions
+                    ]
+                if task.attachments:
+                    act_payload["attachments"] = [a.sha256 for a in task.attachments]
+                act_key = json.dumps(act_payload, sort_keys=True)
                 by_act[act_key].append(task.id)
 
         for _, ids in sorted(by_inst.items()):

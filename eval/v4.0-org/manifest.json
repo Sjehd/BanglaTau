@@ -1,0 +1,84 @@
+{
+  "version": "v4.0-org",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "2.1.0",
+  "conditions": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "total_tasks": 20,
+  "per_domain_counts": {
+    "bank": 10,
+    "telecom": 10
+  },
+  "per_domain_splits": {
+    "bank": {
+      "script": {
+        "bangla": 5,
+        "mixed": 5
+      },
+      "address_form": {
+        "apni": 4,
+        "tui": 3,
+        "tumi": 3
+      },
+      "noise": {
+        "high": 3,
+        "low": 4,
+        "med": 3
+      },
+      "difficulty": {
+        "easy": 5,
+        "hard": 5
+      }
+    },
+    "telecom": {
+      "script": {
+        "bangla": 5,
+        "mixed": 5
+      },
+      "address_form": {
+        "apni": 4,
+        "tui": 3,
+        "tumi": 3
+      },
+      "noise": {
+        "high": 3,
+        "low": 4,
+        "med": 3
+      },
+      "difficulty": {
+        "easy": 5,
+        "hard": 5
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 3 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v4.0-org/domains/bank/tasks.jsonl": "sha256:0b06949dbb28c7b8f6ed76cb477160fd0a87b9c5da4d87727c9d36d90728dd62",
+    "eval/v4.0-org/domains/bank/db.json": "sha256:889636a07be8f12baf5cebd23df2ba0076f745f8b38114383d2bc0a5e53883f6",
+    "eval/v4.0-org/domains/bank/policy.en.md": "sha256:49723eb0e1b00dd3a3cd645b1241957505c69f2e425d5a50ff5963198e21f087",
+    "eval/v4.0-org/domains/bank/policy.bn.md": "sha256:a9dfad04f75fd954b90deca9cbeef8016093f97eb47e7d2c1f2b3b2b55797a97",
+    "eval/v4.0-org/domains/bank/tools.py": "sha256:b47c3dde5008f37ba2a6f91aa6dc7b4b61cc4d43a2987e72d30a5372c8ff5e3b",
+    "eval/v4.0-org/domains/telecom/tasks.jsonl": "sha256:32f8ba66117c14f6ac652720360d200d636f5606e468e110abc2b4be87e3e443",
+    "eval/v4.0-org/domains/telecom/db.json": "sha256:fa6beca6305f945de3f21d67094807f193ff43941ba7ed90e84d90cc3558f704",
+    "eval/v4.0-org/domains/telecom/policy.en.md": "sha256:7fe76806f8a368815d896aad77d6cf65fc1927d747ac222a0d31c5a4e5e52ed4",
+    "eval/v4.0-org/domains/telecom/policy.bn.md": "sha256:7dc8ed5c280de00e82ec46276da12223120efc3a51b4823c68591f8c5a774b11",
+    "eval/v4.0-org/domains/telecom/tools.py": "sha256:5db41d94dc92bad7d4fea9d20ba91dee1ca8d2b58119266b8f18eb858029af56"
+  },
+  "domains_root": "eval/v4.0-org/domains",
+  "enforce_split_balance": false,
+  "oracle_verified": true
+}

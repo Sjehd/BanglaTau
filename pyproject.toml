@@ -42,6 +42,22 @@ dependencies = [
 
 [project.optional-dependencies]
 litellm = ["litellm>=1.40"]
+mcp = ["pydantic>=2.6,<3"]
+rl = ["pyyaml>=6.0"]
+vision = ["Pillow>=10.0"]
+voice = ["faster-whisper>=1.0; sys_platform != 'win32'"]
+web = ["fastapi>=0.111", "uvicorn>=0.30", "httpx>=0.27", "playwright>=1.45"]
+terminal = ["pyyaml>=6.0"]
+duplex = ["pydantic>=2.6,<3"]
+all = [
+  "litellm>=1.40",
+  "Pillow>=10.0",
+  "pyyaml>=6.0",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+  "playwright>=1.45",
+]
 # Heavy training stack. NEVER part of the default/dev install, so CI and
 # `uv pip install -e ".[dev]"` stay CPU-only and GPU-free.
 train = [
@@ -101,6 +117,7 @@ testpaths = ["tests"]
 addopts = "-q --strict-markers"
 markers = [
   "slow: tests that are disabled in CI (none yet)",
+  "web: optional Playwright browser tests requiring Chromium",
 ]
 
 [tool.coverage.run]

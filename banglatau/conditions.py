@@ -1,11 +1,12 @@
-"""Language conditions C0–C9 (core C0–C3 + extended surface/multimodal/RAG ablations).
+"""Language & modality conditions C0–C13 (`BanglaTau-1000`).
 
 Core ``v1.0`` conditions (``CORE_CONDITIONS = C0..C3``) remain byte-for-byte
 identical so frozen ``v1.0`` fingerprints never drift.  Extended conditions
-``C4``–``C9`` are opt-in for ``v2.0+`` suites:
+``C4``–``C13`` cover surface ablations, vision, voice, Policy-RAG, Web GUI,
+Terminal Ops, Full-Duplex Barge-In, and Multi-MCP Chaos Swarm:
 
 ======== =================== ======================== ====================
-condition key                user dialogue            policy + tool schema
+condition key                user / modality          policy + tool schema
 ======== =================== ======================== ====================
 C0        en                 English                  English + English
 C1        bn-user            Bangla / mixed           English + English
@@ -17,6 +18,10 @@ C6        asr-noisy-bangla   ASR-noisy Bangla speech  English + English
 C7        vision-grounded    Bangla/Banglish + PNG    English + English
 C8        voice-telephony    8kHz telephony speech    English + English
 C9        policy-rag         Bangla/Banglish (no SOP) KB RAG + English
+C10       web-gui            Local browser portal GUI English + Bangla DOM
+C11       terminal-ops       Back-office CLI shell    SOP + Shell Sandbox
+C12       full-duplex        Streaming barge-in voice English + English
+C13       swarm-chaos        Multi-MCP chaos network  English + Multi-MCP
 ======== =================== ======================== ====================
 """
 
@@ -42,12 +47,12 @@ __all__ = [
 class Condition:
     id: str
     key: str
-    user_dialogue: str  # "english" | "bangla" | "banglish" | "mixed"
+    user_dialogue: str
     user_scripts: tuple[str, ...]
-    policy_lang: str  # "en" | "bn" | "rag"
-    tool_desc_lang: str  # "en" | "bn"
+    policy_lang: str
+    tool_desc_lang: str
     bn_user_noise: str | None = None
-    surface_mode: str = "standard"  # "standard" | "code_switch_heavy" | "asr_noisy" | "vision" | "voice" | "policy_rag"
+    surface_mode: str = "standard"
 
     @property
     def label_en(self) -> str:
@@ -62,6 +67,10 @@ class Condition:
             "C7": "C7 · Multimodal vision receipt/label",
             "C8": "C8 · Telephony voice",
             "C9": "C9 · Policy-RAG (no prompt SOP)",
+            "C10": "C10 · Web & GUI portals",
+            "C11": "C11 · Terminal & back-office ops",
+            "C12": "C12 · Full-duplex streaming & entity",
+            "C13": "C13 · Multi-MCP chaos swarm",
         }[self.id]
 
     @property
@@ -77,6 +86,10 @@ class Condition:
             "C7": "C7 · মাল্টিমোডাল ভিশন (রসিদ/লেবেল)",
             "C8": "C8 · টেলিফোনি ভয়েস",
             "C9": "C9 · পলিসি-র‍্যাগ (সার্কুলার অনুসন্ধান)",
+            "C10": "C10 · ওয়েব ও জিইউআই পোর্টাল",
+            "C11": "C11 · টার্মিনাল ও ব্যাক-অফিস অপস",
+            "C12": "C12 · ফুল-ডুপ্লেক্স বার্জ-ইন ও এনটিটি",
+            "C13": "C13 · মাল্টি-এমসিপি কেওস সোয়ার্ম",
         }[self.id]
 
 
@@ -85,7 +98,7 @@ CORE_CONDITIONS: dict[str, Condition] = {
         id="C0",
         key="en",
         user_dialogue="english",
-        user_scripts=("bangla", "banglish", "mixed"),  # overridden by runner for C0
+        user_scripts=("bangla", "banglish", "mixed"),
         policy_lang="en",
         tool_desc_lang="en",
     ),
@@ -173,10 +186,45 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="policy_rag",
     ),
+    "C10": Condition(
+        id="C10",
+        key="web-gui",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "banglish", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="web_gui",
+    ),
+    "C11": Condition(
+        id="C11",
+        key="terminal-ops",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="terminal_ops",
+    ),
+    "C12": Condition(
+        id="C12",
+        key="full-duplex",
+        user_dialogue="bangla",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        bn_user_noise="high",
+        surface_mode="full_duplex",
+    ),
+    "C13": Condition(
+        id="C13",
+        key="swarm-chaos",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "banglish", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="swarm_chaos",
+    ),
 }
 
-# CONDITIONS preserves the canonical 4 core conditions for backward-compatibility
-# with v1.0 callers/tests; ALL_CONDITIONS exposes C0..C9.
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
 ALL_CONDITIONS: dict[str, Condition] = {**CORE_CONDITIONS, **EXTENDED_CONDITIONS}
 
@@ -196,11 +244,14 @@ _ALIASES["asr"] = "C6"
 _ALIASES["vision"] = "C7"
 _ALIASES["voice"] = "C8"
 _ALIASES["rag"] = "C9"
+_ALIASES["web"] = "C10"
+_ALIASES["terminal"] = "C11"
+_ALIASES["duplex"] = "C12"
+_ALIASES["swarm"] = "C13"
 
 
 def get_condition(name: str) -> Condition:
-    """Resolve any condition C0–C9 by id (``C4``), key (``bn-tools-only``) or alias."""
-    # Check CONDITIONS first so monkeypatches in tests on CONDITIONS["C2"] take effect.
+    """Resolve any condition C0–C13 by id, key or alias."""
     norm = _ALIASES.get(name) or _ALIASES.get(name.lower())
     if norm is None:
         raise KeyError(
@@ -213,7 +264,7 @@ def get_condition(name: str) -> Condition:
 
 
 def list_conditions(*, include_extended: bool = False) -> list[Condition]:
-    """Return core C0–C3 by default, or C0–C9 when ``include_extended=True``."""
+    """Return core C0–C3 by default, or C0–C13 when ``include_extended=True``."""
     if include_extended:
         return [CONDITIONS.get(cid, cond) for cid, cond in ALL_CONDITIONS.items()]
     return list(CONDITIONS.values())

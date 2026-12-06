@@ -1,0 +1,10 @@
+889636a07be8f12baf5cebd23df2ba0076f745f8b38114383d2bc0a5e53883f6  eval/v4.0-org/domains/bank/db.json
+a9dfad04f75fd954b90deca9cbeef8016093f97eb47e7d2c1f2b3b2b55797a97  eval/v4.0-org/domains/bank/policy.bn.md
+49723eb0e1b00dd3a3cd645b1241957505c69f2e425d5a50ff5963198e21f087  eval/v4.0-org/domains/bank/policy.en.md
+0b06949dbb28c7b8f6ed76cb477160fd0a87b9c5da4d87727c9d36d90728dd62  eval/v4.0-org/domains/bank/tasks.jsonl
+b47c3dde5008f37ba2a6f91aa6dc7b4b61cc4d43a2987e72d30a5372c8ff5e3b  eval/v4.0-org/domains/bank/tools.py
+fa6beca6305f945de3f21d67094807f193ff43941ba7ed90e84d90cc3558f704  eval/v4.0-org/domains/telecom/db.json
+7dc8ed5c280de00e82ec46276da12223120efc3a51b4823c68591f8c5a774b11  eval/v4.0-org/domains/telecom/policy.bn.md
+7fe76806f8a368815d896aad77d6cf65fc1927d747ac222a0d31c5a4e5e52ed4  eval/v4.0-org/domains/telecom/policy.en.md
+32f8ba66117c14f6ac652720360d200d636f5606e468e110abc2b4be87e3e443  eval/v4.0-org/domains/telecom/tasks.jsonl
+5db41d94dc92bad7d4fea9d20ba91dee1ca8d2b58119266b8f18eb858029af56  eval/v4.0-org/domains/telecom/tools.py

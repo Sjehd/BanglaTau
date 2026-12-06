@@ -1,0 +1,82 @@
+{
+  "version": "v4.0-chrono",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "2.1.0",
+  "conditions": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "total_tasks": 24,
+  "per_domain_counts": {
+    "fcommerce": 12,
+    "logistics": 12
+  },
+  "per_domain_splits": {
+    "fcommerce": {
+      "script": {
+        "bangla": 6,
+        "mixed": 6
+      },
+      "address_form": {
+        "apni": 4,
+        "tui": 4,
+        "tumi": 4
+      },
+      "noise": {
+        "high": 3,
+        "low": 6,
+        "med": 3
+      },
+      "difficulty": {
+        "hard": 12
+      }
+    },
+    "logistics": {
+      "script": {
+        "bangla": 6,
+        "mixed": 6
+      },
+      "address_form": {
+        "apni": 4,
+        "tui": 4,
+        "tumi": 4
+      },
+      "noise": {
+        "high": 3,
+        "low": 6,
+        "med": 3
+      },
+      "difficulty": {
+        "hard": 12
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 3 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v4.0-chrono/domains/fcommerce/tasks.jsonl": "sha256:4b0ff039f4d3ff54b96d3aae955220f47d728578cfac71ec3c0ee147052758dc",
+    "eval/v4.0-chrono/domains/fcommerce/db.json": "sha256:405840b679920526bbd256bae5173f226610af26f30a659b062284acb2c641e8",
+    "eval/v4.0-chrono/domains/fcommerce/policy.en.md": "sha256:5a6d70d67879e388343d4ac05cec75f0c10bada9addb807443710ab0ad0b91a0",
+    "eval/v4.0-chrono/domains/fcommerce/policy.bn.md": "sha256:44a660daa92f50cd3a5e7a58c80b7e07d8cdcbc8b4209527fdefa23f7024fa5f",
+    "eval/v4.0-chrono/domains/fcommerce/tools.py": "sha256:5c8ca395970524bcc2695f3cf53d98d8f73b7d4dc062422ebd641ade531f1faa",
+    "eval/v4.0-chrono/domains/logistics/tasks.jsonl": "sha256:c2256379f4f667cc2086eaf965da90e22fdb1864da35f4dd33e10a9f56102774",
+    "eval/v4.0-chrono/domains/logistics/db.json": "sha256:b58aebb5845845aedd7c7366a10c97c79dab68da6fc69bb6c43aec92ab51d116",
+    "eval/v4.0-chrono/domains/logistics/policy.en.md": "sha256:f37e764392816815f8229510363eab74624c0cfbaa114925577309f0907ac50c",
+    "eval/v4.0-chrono/domains/logistics/policy.bn.md": "sha256:c028eff456d1037e96ccc78950ad664978bdab59e831f955f0cd2fc4f0e32111",
+    "eval/v4.0-chrono/domains/logistics/tools.py": "sha256:6a25e0d18191b0a43b315deed0841a773c163271a7128202b15c9b3a1b4e8703"
+  },
+  "domains_root": "eval/v4.0-chrono/domains",
+  "enforce_split_balance": false,
+  "oracle_verified": true
+}

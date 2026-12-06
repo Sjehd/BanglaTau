@@ -1,0 +1,15 @@
+b58aebb5845845aedd7c7366a10c97c79dab68da6fc69bb6c43aec92ab51d116  eval/v4.0-vision/domains/logistics/db.json
+c028eff456d1037e96ccc78950ad664978bdab59e831f955f0cd2fc4f0e32111  eval/v4.0-vision/domains/logistics/policy.bn.md
+f37e764392816815f8229510363eab74624c0cfbaa114925577309f0907ac50c  eval/v4.0-vision/domains/logistics/policy.en.md
+c8baac106396ec7af9a798c567da16a8e73c41c1ab4b635f7025a3bd275e71cd  eval/v4.0-vision/domains/logistics/tasks.jsonl
+6a25e0d18191b0a43b315deed0841a773c163271a7128202b15c9b3a1b4e8703  eval/v4.0-vision/domains/logistics/tools.py
+fc95fbfaa2f2d697656c5cb02ef2664b0da1f562e32ecaaec7730dba9b933cd5  eval/v4.0-vision/domains/mfs/db.json
+d6876c730998c06b2c602e19a4dd2c016b080a6121e689ad9b19d1d2dd3ea80a  eval/v4.0-vision/domains/mfs/policy.bn.md
+50838d7ea16a82476b78a0adc5eeff40fefca25a600f61216de805c917248cf6  eval/v4.0-vision/domains/mfs/policy.en.md
+8b76bd79a5123dd798473f18bb68c40130298ba15610f57a9219195df818c27d  eval/v4.0-vision/domains/mfs/tasks.jsonl
+2064ce3eb1edb336935307c267412b986add296ff7450da994fd538f09abc05a  eval/v4.0-vision/domains/mfs/tools.py
+13bd46676dbc8b76c476c13ce86cc9453c30db73695d97dc627c4c9658967a90  eval/v4.0-vision/domains/utility/db.json
+15912c6b7eaffd74babdb9cb10b26ec7582b6946aa0556da0c76b105990ac1f5  eval/v4.0-vision/domains/utility/policy.bn.md
+19907c85e27d405867d0745ca607ff10dff44e0c2f10e54553080a20274a986b  eval/v4.0-vision/domains/utility/policy.en.md
+7c43c516c4c7d8258ebc2573c9b57b6ba4a6912ca7a59b4a960a4ba2ce090332  eval/v4.0-vision/domains/utility/tasks.jsonl
+5895fc8e39a15dc91556242d2bf79ec967ba2033b464e1b1120726721c8083ef  eval/v4.0-vision/domains/utility/tools.py

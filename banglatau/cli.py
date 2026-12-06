@@ -33,7 +33,7 @@ from banglatau.compare import (
     render_compare_markdown,
 )
 from banglatau.conditions import conditions_as_json
-from banglatau.domains import list_domains, load_domain
+from banglatau.domains import list_all_domains, list_domains, load_domain
 from banglatau.leaderboard import build_leaderboard, render_markdown, write_leaderboard
 from banglatau.oracle import run_oracle, run_oracle_all, summarize
 from banglatau.paths import results_dir
@@ -71,7 +71,7 @@ def _domains_root(root: str | None) -> Path | None:
 def cmd_oracle(args: argparse.Namespace) -> int:
     root = _domains_root(getattr(args, "root", None))
     if args.all or not args.domain:
-        report = run_oracle_all(root=root)
+        report = run_oracle_all(root=root, include_expanded=True)
         summary = summarize(report)
         _print_json(summary)
         return 0 if summary["ok"] else 1
@@ -370,6 +370,57 @@ def cmd_export_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_serve_mcp(args: argparse.Namespace) -> int:
+    from banglatau.mcp_server import serve_stdio
+
+    root = _domains_root(getattr(args, "root", None))
+    return serve_stdio(
+        domain_name=args.domain,
+        task_id=args.task_id,
+        condition_name=args.condition,
+        domains_root=root,
+    )
+
+
+def cmd_generate_live(args: argparse.Namespace) -> int:
+    from banglatau.live import generate_live_suite
+
+    res = generate_live_suite(args.seed, Path(args.out), count_per_domain=args.count)
+    _print_json(res)
+    return 0
+
+
+def cmd_verify_live(args: argparse.Namespace) -> int:
+    from banglatau.live import verify_live_suite
+
+    res = verify_live_suite(Path(args.live_dir))
+    _print_json(res)
+    return 0 if res["ok"] else 1
+
+
+def cmd_init_domain(args: argparse.Namespace) -> int:
+    from banglatau.paths import domains_dir
+
+    slug = args.slug.strip().lower()
+    target = (Path(args.out) if args.out else domains_dir()) / slug
+    target.mkdir(parents=True, exist_ok=True)
+    db_sample = {"meta": {"brand": f"Synthetic {slug.title()}", "currency": "BDT", "today": "2026-12-06"}, "records": []}
+    (target / "db.json").write_text(json.dumps(db_sample, indent=2) + "\n", encoding="utf-8")
+    (target / "policy.en.md").write_text(f"# Synthetic {slug.title()} Policy\n", encoding="utf-8")
+    (target / "policy.bn.md").write_text(f"# কৃত্রিম {slug.title()} নীতিমালা\n", encoding="utf-8")
+    (target / "tools.py").write_text(
+        'from __future__ import annotations\nfrom typing import Any\nfrom pydantic import BaseModel\n'
+        'from banglatau.domain_api import ToolSpec, tool\n\nREAD: dict[str, ToolSpec] = {}\n'
+        'WRITE: dict[str, ToolSpec] = {}\nTOOLS: dict[str, ToolSpec] = {}\n\nclass PingArgs(BaseModel):\n    pass\n\n'
+        '@tool(READ, "ping", description="Read status.", description_bn="অবস্থা দেখুন।", mutating=False)\n'
+        'def ping(db: dict[str, Any], args: PingArgs) -> dict[str, Any]:\n    return {"ok": True}\n\n'
+        'TOOLS.update(READ)\n',
+        encoding="utf-8",
+    )
+    _print_json({"ok": True, "domain_dir": str(target)})
+    return 0
+
+
 def cmd_export_hf(args: argparse.Namespace) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -451,7 +502,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_oracle.set_defaults(func=cmd_oracle)
 
     p_run = sub.add_parser("run", help="run an experiment")
-    p_run.add_argument("--domain", required=True, choices=list_domains())
+    p_run.add_argument("--domain", required=True, choices=list_all_domains())
     p_run.add_argument(
         "--condition",
         default="C2",
@@ -570,6 +621,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_es.add_argument("paths", nargs="*", help="result files or directories (default: results/)")
     p_es.add_argument("--out", default=None)
     p_es.set_defaults(func=cmd_export_summary)
+
+    p_mcp = sub.add_parser("serve-mcp", help="expose a task episode over stdio MCP JSON-RPC")
+    p_mcp.add_argument("--domain", required=True)
+    p_mcp.add_argument("--task-id", default=None)
+    p_mcp.add_argument("--condition", default="C2")
+    p_mcp.add_argument("--root", default=None)
+    p_mcp.set_defaults(func=cmd_serve_mcp)
+
+    p_gl = sub.add_parser("generate-live", help="generate a seeded anti-contamination live suite")
+    p_gl.add_argument("--seed", required=True)
+    p_gl.add_argument("--out", required=True)
+    p_gl.add_argument("--count", type=int, default=4)
+    p_gl.set_defaults(func=cmd_generate_live)
+
+    p_vl = sub.add_parser("verify-live", help="verify a generated live suite")
+    p_vl.add_argument("live_dir")
+    p_vl.set_defaults(func=cmd_verify_live)
+
+    p_id = sub.add_parser("init-domain", help="scaffold a new synthetic domain directory")
+    p_id.add_argument("slug")
+    p_id.add_argument("--out", default=None)
+    p_id.set_defaults(func=cmd_init_domain)
 
     return parser
 

@@ -13,14 +13,15 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from banglatau.domain_api import ToolError, ToolSpec
-from banglatau.domains import Domain, list_domains, load_domain
-from banglatau.hashing import db_hash, verify_hash
+from banglatau.domains import Domain, list_all_domains, load_domain
+from banglatau.hashing import joint_state_hash
 from banglatau.schema import Task, validate_tasks
 
 __all__ = [
     "OracleFailure",
     "OracleResult",
     "execute_actions",
+    "execute_joint_actions",
     "replay",
     "run_oracle",
     "run_oracle_all",
@@ -72,40 +73,55 @@ def _call_tool(
     return result
 
 
-def execute_actions(
+def execute_joint_actions(
     task: Task, domain: Domain
-) -> tuple[dict[str, Any], list[dict[str, Any]], str | None]:
-    """Run ``task.expected_actions`` on a fresh DB.
+) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], str | None]:
+    """Run ``task.expected_actions`` (backend) and ``task.expected_user_actions`` (device)."""
+    import json
 
-    Returns ``(final_db, tool_outputs, error)`` without any hash comparison —
-    used by both the oracle and the task generators (which *compute* the hash).
-    """
     db = domain.fresh_db()
+    user_state: dict[str, Any] = (
+        json.loads(json.dumps(task.initial_user_state)) if task.initial_user_state else {}
+    )
     outputs: list[dict[str, Any]] = []
     try:
         for action in task.expected_actions:
             result = _call_tool(domain.tools, action.tool, action.args, db)
-            outputs.append({"tool": action.tool, "args": action.args, "result": result})
+            outputs.append({"side": "agent", "tool": action.tool, "args": action.args, "result": result})
+        for uaction in task.expected_user_actions:
+            uresult = _call_tool(domain.user_tools, uaction.tool, uaction.args, user_state)
+            outputs.append(
+                {"side": "user", "tool": uaction.tool, "args": uaction.args, "result": uresult}
+            )
     except OracleFailure as exc:
-        return db, outputs, str(exc)
-    return db, outputs, None
+        return db, user_state, outputs, str(exc)
+    return db, user_state, outputs, None
+
+
+def execute_actions(
+    task: Task, domain: Domain
+) -> tuple[dict[str, Any], list[dict[str, Any]], str | None]:
+    """Run ``task.expected_actions`` on a fresh DB (backward-compatible helper)."""
+    db, _ustate, outputs, err = execute_joint_actions(task, domain)
+    return db, outputs, err
 
 
 def replay(task: Task, domain: Domain) -> OracleResult:
-    """Replay ``task.expected_actions`` and compare against ``final_db_hash``."""
-    db, outputs, error = execute_actions(task, domain)
+    """Replay ``task.expected_actions`` (+ ``expected_user_actions``) and compare hash."""
+    db, user_state, outputs, error = execute_joint_actions(task, domain)
     expected_hash = task.final_db_hash
+    use_joint = bool(task.initial_user_state or task.expected_user_actions)
+    actual = joint_state_hash(db, user_state if use_joint else None)
     if error is not None:
         return OracleResult(
             task_id=task.id,
             ok=False,
-            replayed_hash=db_hash(db),
+            replayed_hash=actual,
             expected_hash=expected_hash,
             tool_outputs=outputs,
             error=error,
         )
-    actual = db_hash(db)
-    ok = verify_hash(db, expected_hash)
+    ok = actual == expected_hash
     return OracleResult(
         task_id=task.id,
         ok=ok,
@@ -122,13 +138,16 @@ def run_oracle(domain_name: str, root: Any = None) -> list[OracleResult]:
     return [replay(task, domain) for task in domain.tasks]
 
 
-def run_oracle_all(root: Any = None) -> dict[str, list[OracleResult]]:
+def run_oracle_all(root: Any = None, *, include_expanded: bool = False) -> dict[str, list[OracleResult]]:
     """Run the oracle over every task of every domain (plus schema validation)."""
-    # Schema validation first: a malformed task file must fail loudly.
     validate_tasks(root=root)
     report: dict[str, list[OracleResult]] = {}
-    for name in list_domains(root=root):
-        report[name] = run_oracle(name, root=root)
+    from banglatau.domains import list_domains
+
+    names = list_all_domains(root=root) if (include_expanded or root is not None) else list_domains(root=root)
+    for name in names:
+        if (load_domain(name, root=root).root / "tasks.jsonl").exists():
+            report[name] = run_oracle(name, root=root)
     return report
 
 

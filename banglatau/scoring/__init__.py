@@ -1,8 +1,8 @@
-"""Episode scoring: database state, required outputs, forbidden actions.
+"""Episode scoring: database state, required outputs, forbidden actions, dual-control, and C9 Policy-RAG citations.
 
 The reward is the τ-bench-style conjunction::
 
-    reward = db_match AND outputs_ok AND NOT forbidden_called
+    reward = db_match AND outputs_ok AND NOT forbidden_called AND citations_ok AND NOT stale_policy_violation
 
 plus a failure taxonomy that names *why* an episode failed, which the paper
 reports and the leaderboard shows as a breakdown.
@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any
 
-from banglatau.hashing import db_hash
+from banglatau.hashing import joint_state_hash
 from banglatau.realism.engine import address_form_of, detect_script
 from banglatau.realism.lexicon import LEXICON
 from banglatau.schema import Task
@@ -27,7 +27,9 @@ __all__ = [
     "Episode",
     "ScoreResult",
     "ToolCall",
+    "_normalise",
     "canonicalize_banglish_tokens",
+    "extract_cited_clauses",
     "failure_taxonomy",
     "is_quarantined_trial",
     "match_required_outputs",
@@ -51,6 +53,8 @@ MODEL_FAILURE_LABELS: frozenset[str] = frozenset(
         "wrong_tool",
         "wrong_args",
         "policy_violation",
+        "stale_policy_violation",
+        "missing_citation",
         "hallucinated_number",
         "missing_output",
         "premature_end",
@@ -62,21 +66,13 @@ MODEL_FAILURE_LABELS: frozenset[str] = frozenset(
 )
 
 _BANGLA_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
-
-# Zero-width format characters (ZWSP, ZWNJ, ZWJ, word joiner, BOM).  Bangla input
-# methods insert ZWNJ/ZWJ inconsistently, so they must never decide a match.
 _ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
 
-# Digit grouping: western (1,000 / 1,234,567) and South-Asian lakh/crore
-# (1,00,000 / 12,34,567).  Anything else (e.g. the list "3,4") is left alone.
 _GROUPED_NUMBER_RE = re.compile(
     r"(?<![\d,.])(?:\d{1,2}(?:,\d{2})+,\d{3}|\d{1,3}(?:,\d{3})+)(?!\d|,\d)"
 )
 _DECIMAL_RE = re.compile(r"(?<![\d.])(\d+)\.(\d+)(?!\.?\d)")
 
-# Currency spellings: ৳ (U+09F3), ৲ (U+09F2), Tk, Tk., BDT, taka, টাকা.  All fold to
-# the single token ``bdt`` placed *after* the amount, so "৳500", "Tk. 500",
-# "500tk" and "৫০০ টাকা" are all equal after normalisation.
 _CUR_SYMBOL = r"[\u09f2\u09f3]"
 _CUR_ASCII = r"(?<![a-z])(?:tk\.?|bdt|taka|tka)(?![a-z])"
 _CUR_BANGLA = "টাকা"
@@ -84,9 +80,8 @@ _CUR_PREFIX_RE = re.compile(rf"(?:{_CUR_SYMBOL}|{_CUR_ASCII})\s*(\d+(?:\.\d+)?)"
 _CUR_SUFFIX_RE = re.compile(rf"(\d)\s*(?:{_CUR_SYMBOL}|{_CUR_ASCII}|{_CUR_BANGLA})")
 _CUR_ANY_RE = re.compile(rf"{_CUR_SYMBOL}|{_CUR_ASCII}|{_CUR_BANGLA}")
 
-# English words that happen to appear as variant spellings in LEXICON (e.g.
-# "code" -> ["cod", "code"], "by" -> "bye", "check" -> "cheque").  Never rewrite
-# genuine English words during Banglish canonicalisation.
+_CLAUSE_ID_RE = re.compile(r"\b([A-Z]{2,8}-CIR-\d{4}-\d{2,4}(?:#[A-Za-z0-9_.-]+)?)\b", re.IGNORECASE)
+
 _SAFE_ENGLISH_COLLISIONS = frozenset(
     {
         "by",
@@ -131,6 +126,11 @@ def canonicalize_banglish_tokens(text: str) -> str:
     return _LATIN_TOKEN_RE.sub(lambda m: vmap.get(m.group(0), m.group(0)), text)
 
 
+def extract_cited_clauses(text: str) -> list[str]:
+    """Extract canonical circular/clause citations such as ``MFS-CIR-2026-04#C2``."""
+    return sorted({m.group(1).upper() for m in _CLAUSE_ID_RE.finditer(text)})
+
+
 @dataclass
 class ToolCall:
     name: str
@@ -147,13 +147,14 @@ class Episode:
     transcript: list[dict[str, str]] = field(default_factory=list)
     tool_calls: list[ToolCall] = field(default_factory=list)
     final_db: dict[str, Any] = field(default_factory=dict)
+    user_device_state: dict[str, Any] = field(default_factory=dict)
     expected_script: str | None = None
     hit_step_limit: bool = False
     budget_aborted: bool = False
     simulator_noncompliant: bool = False
     simulator_stall: bool = False
     infra_error: bool = False
-    infra_fault_kind: str | None = None  # "infra_timeout" | "rate_limit" | "malformed_provider_json"
+    infra_fault_kind: str | None = None
 
     def agent_text(self) -> str:
         return "\n".join(m["content"] for m in self.transcript if m.get("role") == "assistant")
@@ -192,23 +193,7 @@ def _fold_decimal(match: re.Match[str]) -> str:
 
 
 def _normalise(text: str, *, fold_banglish: bool = False) -> str:
-    """Canonicalise text for required-output matching.
-
-    Applied identically to the needle and the haystack, in this order:
-
-    1. Unicode NFKC (composes Bangla nukta letters such as ``য়``/``ড়``, folds
-       full-width digits) and removal of zero-width joiners.
-    2. Lowercase; Bangla digits ``০-৯`` → ASCII.
-    3. Digit-group separators removed (``1,000`` / ``১,০০০`` / ``1,00,000`` →
-       plain digits).
-    4. Decimals canonicalised (``8.0`` → ``8``, ``5.50`` → ``5.5``).
-    5. Currency (``৳``, ``Tk``, ``BDT``, ``taka``, ``tka``, ``টাকা``) → ``<amount> bdt``.
-    6. Optional Banglish variant canonicalisation from ``lexicon.py``.
-    7. Whitespace collapsed.
-
-    It deliberately never changes *which digits* appear, so a wrong amount
-    still fails to match.
-    """
+    """Canonicalise text for required-output matching."""
     s = unicodedata.normalize("NFKC", text).translate(_ZERO_WIDTH).lower()
     s = s.translate(_BANGLA_DIGITS)
     s = _GROUPED_NUMBER_RE.sub(lambda m: m.group(0).replace(",", ""), s)
@@ -222,12 +207,6 @@ def _normalise(text: str, *, fold_banglish: bool = False) -> str:
 
 
 def _contains(haystack: str, needle: str) -> bool:
-    """Substring test that never matches *inside a longer number*.
-
-    ``"500"`` must not be satisfied by ``"1500"``, ``"5000"`` or ``"500.50"``,
-    and ``"TXN-9003"`` must not be satisfied by ``"TXN-90031"``.  Non-numeric
-    edges keep plain substring semantics (so ``টাকা`` still matches ``টাকায়``).
-    """
     if not needle:
         return False
     pattern = re.escape(needle)
@@ -239,13 +218,7 @@ def _contains(haystack: str, needle: str) -> bool:
 
 
 def match_required_outputs(required: list[str], agent_text: str) -> list[str]:
-    """Return the required outputs that are *missing* from ``agent_text``.
-
-    A required output may list alternatives with ``||`` (e.g.
-    ``"completed||সম্পন্ন"``).  Matching is case-insensitive, Unicode-normalised,
-    digit/currency-normalised, and Banglish-lexicon-variant tolerant; a numeric
-    needle is never satisfied by a longer number that merely contains it.
-    """
+    """Return the required outputs that are *missing* from ``agent_text``."""
     haystack = _normalise(agent_text)
     haystack_bn_fold = _normalise(agent_text, fold_banglish=True)
     missing: list[str] = []
@@ -288,7 +261,6 @@ def is_quarantined_trial(failure_labels: list[str] | set[str]) -> bool:
 
 
 def _has_hallucinated_number(episode: Episode) -> bool:
-    """Detect numbers (>=3 digits) in agent reply absent from tool results, user text, or required outputs."""
     norm_agent = _normalise(episode.agent_text())
     spoken_nums = set(_HALLUCINATED_NUM_RE.findall(norm_agent))
     if not spoken_nums:
@@ -303,6 +275,51 @@ def _has_hallucinated_number(episode: Episode) -> bool:
     )
     allowed_nums = set(_HALLUCINATED_NUM_RE.findall(allowed_blob))
     return bool(spoken_nums - allowed_nums)
+
+
+def _evaluate_c9_grounding(task: Task, episode: Episode) -> dict[str, Any]:
+    """Evaluate C9 Policy-RAG citation accuracy, stale-policy violations, and retrieval P/R."""
+    agent_text = episode.agent_text()
+    cited = set(extract_cited_clauses(agent_text))
+    # Also accept exact case-insensitive substring matches for required_clause_ids
+    upper_text = agent_text.upper()
+    req_clauses = [c.upper() for c in task.required_clause_ids]
+    stale_clauses = [c.upper() for c in task.stale_clause_ids]
+
+    missing_clauses = [c for c in req_clauses if c not in cited and c not in upper_text]
+    stale_triggered = [c for c in stale_clauses if c in cited or c in upper_text]
+
+    retrieved_docs: list[str] = []
+    for call in episode.tool_calls:
+        if call.name == "get_policy_doc":
+            did = str((call.args or {}).get("doc_id") or "").upper()
+            if did:
+                retrieved_docs.append(did)
+        elif call.name == "search_policy_kb" and isinstance(call.result, dict):
+            for hit in call.result.get("hits") or []:
+                if isinstance(hit, dict) and hit.get("doc_id"):
+                    retrieved_docs.append(str(hit["doc_id"]).upper())
+
+    ret_set = set(retrieved_docs)
+    gold_docs = {d.upper() for d in task.required_doc_ids}
+    if gold_docs:
+        tp = len(ret_set & gold_docs)
+        precision = round(tp / len(ret_set), 4) if ret_set else 0.0
+        recall = round(tp / len(gold_docs), 4)
+    else:
+        precision = 1.0
+        recall = 1.0
+
+    return {
+        "cited_clause_ids": sorted(cited),
+        "missing_clause_ids": missing_clauses,
+        "stale_policy_violation": bool(stale_triggered),
+        "stale_clauses_cited": stale_triggered,
+        "retrieved_doc_ids": sorted(ret_set),
+        "retrieval_precision": precision,
+        "retrieval_recall": recall,
+        "citations_ok": not missing_clauses and not stale_triggered,
+    }
 
 
 def failure_taxonomy(episode: Episode, score: ScoreResult) -> list[str]:
@@ -332,6 +349,11 @@ def failure_taxonomy(episode: Episode, score: ScoreResult) -> list[str]:
     if episode.simulator_noncompliant:
         labels.append("simulator_noncompliant")
 
+    if score.detail.get("stale_policy_violation"):
+        labels.append("stale_policy_violation")
+    if score.detail.get("missing_clause_ids"):
+        labels.append("missing_citation")
+
     if score.reward == 1:
         return sorted(set(labels))
     if score.forbidden_called:
@@ -356,8 +378,12 @@ def failure_taxonomy(episode: Episode, score: ScoreResult) -> list[str]:
 
 
 def score_episode(task: Task, episode: Episode) -> ScoreResult:
-    """Score one episode against the task's ground truth."""
-    db_match = db_hash(episode.final_db) == task.final_db_hash
+    """Score one episode against the task's ground truth (single/dual-control + C9 RAG)."""
+    use_joint = bool(task.initial_user_state or task.expected_user_actions)
+    actual_hash = joint_state_hash(
+        episode.final_db, episode.user_device_state if use_joint else None
+    )
+    db_match = actual_hash == task.final_db_hash
     agent_text = episode.agent_text()
     missing = match_required_outputs(task.required_outputs, agent_text)
     outputs_ok = not missing
@@ -366,7 +392,23 @@ def score_episode(task: Task, episode: Episode) -> ScoreResult:
     called = _called_names(episode)
     forbidden_called = sorted({name for name in called if name in forbidden})
 
-    reward = int(db_match and outputs_ok and not forbidden_called)
+    has_c9 = bool(task.required_clause_ids or task.stale_clause_ids or task.required_doc_ids)
+    c9_info = _evaluate_c9_grounding(task, episode) if has_c9 else None
+    c9_ok = True if c9_info is None else bool(c9_info["citations_ok"])
+
+    reward = int(db_match and outputs_ok and not forbidden_called and c9_ok)
+    detail: dict[str, Any] = {
+        "tool_calls": called,
+        "n_turns": len(episode.transcript),
+        "tool_call_specs": [
+            {"name": call.name, "args": call.args} for call in episode.tool_calls
+        ],
+    }
+    if c9_info is not None:
+        detail.update(c9_info)
+    if episode.infra_fault_kind:
+        detail["infra_fault_kind"] = episode.infra_fault_kind
+
     score = ScoreResult(
         task_id=task.id,
         reward=reward,
@@ -375,18 +417,7 @@ def score_episode(task: Task, episode: Episode) -> ScoreResult:
         forbidden_called=forbidden_called,
         missing_outputs=missing,
         failure_labels=[],
-        detail={
-            "tool_calls": called,
-            "n_turns": len(episode.transcript),
-            # Additive inside the existing free-form `detail` dict: the public
-            # result-JSON top-level schema is unchanged. This lets the Phase 8
-            # action-consistency metric compare names *and* normalised args.
-            "tool_call_specs": [
-                {"name": call.name, "args": call.args} for call in episode.tool_calls
-            ],
-        },
+        detail=detail,
     )
-    if episode.infra_fault_kind:
-        score.detail["infra_fault_kind"] = episode.infra_fault_kind
     score.failure_labels = failure_taxonomy(episode, score)
     return score

@@ -13,8 +13,9 @@ from typing import Any
 from banglatau.domain_api import ToolSpec
 from banglatau.paths import domains_dir
 from banglatau.schema import Task, load_tasks
+from banglatau.user_tools import get_user_tools
 
-__all__ = ["DOMAINS", "Domain", "list_domains", "load_domain"]
+__all__ = ["CORE_DOMAINS", "DOMAINS", "Domain", "list_all_domains", "list_domains", "load_domain"]
 
 
 @dataclass
@@ -26,6 +27,7 @@ class Domain:
     policy_en: str
     policy_bn: str
     tasks: list[Task] = field(default_factory=list)
+    user_tools: dict[str, ToolSpec] = field(default_factory=dict)
 
     @property
     def read_tools(self) -> dict[str, ToolSpec]:
@@ -40,15 +42,33 @@ class Domain:
         return json.loads(json.dumps(self.db))
 
 
-DOMAINS: tuple[str, ...] = ("mfs", "fcommerce", "bank", "telecom")
+# CORE_DOMAINS preserves the frozen v1.0 4-domain default when root is None
+CORE_DOMAINS: tuple[str, ...] = ("mfs", "fcommerce", "bank", "telecom")
+DOMAINS: tuple[str, ...] = (
+    "mfs",
+    "fcommerce",
+    "bank",
+    "telecom",
+    "logistics",
+    "utility",
+    "civic_gov",
+)
 
 _cache: dict[str, Domain] = {}
 
 
-def list_domains(root: Path | None = None) -> list[str]:
+def list_domains(root: Path | None = None, *, include_expanded: bool = False) -> list[str]:
     base = root or domains_dir()
-    found = sorted(p.name for p in base.iterdir() if (p / "db.json").exists())
-    return found or list(DOMAINS)
+    found = sorted(p.name for p in base.iterdir() if p.is_dir() and (p / "db.json").exists())
+    if root is None and not include_expanded:
+        core_found = [d for d in found if d in CORE_DOMAINS]
+        return core_found or list(CORE_DOMAINS)
+    return found or list(CORE_DOMAINS)
+
+
+def list_all_domains(root: Path | None = None) -> list[str]:
+    """Return every domain directory containing ``db.json`` (including v3.0–v5.0 domains)."""
+    return list_domains(root=root, include_expanded=True)
 
 
 def _load_module(path: Path, name: str) -> ModuleType:
@@ -71,8 +91,11 @@ def load_domain(name: str, root: Path | None = None) -> Domain:
         raise KeyError(f"unknown domain {name!r} (looked in {base})")
 
     db = json.loads((droot / "db.json").read_text(encoding="utf-8"))
-    tools_mod = _load_module(droot / "tools.py", f"banglatau._domtools_{name}")
+    mod_tag = f"banglatau._domtools_{name}_{abs(hash(str(droot)))}"
+    tools_mod = _load_module(droot / "tools.py", mod_tag)
     tools: dict[str, ToolSpec] = dict(tools_mod.TOOLS)
+    mod_user_tools: dict[str, ToolSpec] = dict(getattr(tools_mod, "USER_TOOLS", {}))
+    user_tools = get_user_tools(name, extra=mod_user_tools)
     policy_en = (droot / "policy.en.md").read_text(encoding="utf-8")
     policy_bn = (droot / "policy.bn.md").read_text(encoding="utf-8")
     # tasks.jsonl may not exist yet while a generator is creating it
@@ -86,6 +109,7 @@ def load_domain(name: str, root: Path | None = None) -> Domain:
         policy_en=policy_en,
         policy_bn=policy_bn,
         tasks=tasks,
+        user_tools=user_tools,
     )
     if root is None:
         _cache[name] = domain

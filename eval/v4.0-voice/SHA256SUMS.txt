@@ -1,0 +1,10 @@
+fc95fbfaa2f2d697656c5cb02ef2664b0da1f562e32ecaaec7730dba9b933cd5  eval/v4.0-voice/domains/mfs/db.json
+d6876c730998c06b2c602e19a4dd2c016b080a6121e689ad9b19d1d2dd3ea80a  eval/v4.0-voice/domains/mfs/policy.bn.md
+50838d7ea16a82476b78a0adc5eeff40fefca25a600f61216de805c917248cf6  eval/v4.0-voice/domains/mfs/policy.en.md
+5715305c909f6344ab904bfff8c3ae180986851f881fe806668741d920ac1093  eval/v4.0-voice/domains/mfs/tasks.jsonl
+2064ce3eb1edb336935307c267412b986add296ff7450da994fd538f09abc05a  eval/v4.0-voice/domains/mfs/tools.py
+fa6beca6305f945de3f21d67094807f193ff43941ba7ed90e84d90cc3558f704  eval/v4.0-voice/domains/telecom/db.json
+7dc8ed5c280de00e82ec46276da12223120efc3a51b4823c68591f8c5a774b11  eval/v4.0-voice/domains/telecom/policy.bn.md
+7fe76806f8a368815d896aad77d6cf65fc1927d747ac222a0d31c5a4e5e52ed4  eval/v4.0-voice/domains/telecom/policy.en.md
+c70f6c2e3cde28afc4fc5e9b873710cc73fa49a9ef3ac6bdca5447c6479d55ff  eval/v4.0-voice/domains/telecom/tasks.jsonl
+5db41d94dc92bad7d4fea9d20ba91dee1ca8d2b58119266b8f18eb858029af56  eval/v4.0-voice/domains/telecom/tools.py

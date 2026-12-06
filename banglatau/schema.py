@@ -19,6 +19,7 @@ from banglatau.paths import domains_dir
 
 __all__ = [
     "AddressForm",
+    "Attachment",
     "Difficulty",
     "ExpectedAction",
     "Script",
@@ -64,6 +65,16 @@ class ExpectedAction(BaseModel):
     model_config = {"extra": "forbid"}
 
 
+class Attachment(BaseModel):
+    """Multimodal attachment metadata (v4.0+ Vision/Voice)."""
+
+    path: str
+    mime_type: str = "image/png"
+    sha256: str = ""
+    metadata: dict[str, Any] = Field(default_factory=dict)
+    model_config = {"extra": "forbid"}
+
+
 class Task(BaseModel):
     """A single benchmark task (one user goal + ground truth)."""
 
@@ -71,11 +82,24 @@ class Task(BaseModel):
     domain: str
     user: TaskUser
     expected_actions: list[ExpectedAction] = Field(default_factory=list)
+    expected_user_actions: list[ExpectedAction] = Field(default_factory=list)
+    initial_user_state: dict[str, Any] = Field(default_factory=dict)
     required_outputs: list[str] = Field(default_factory=list)
     forbidden_actions: list[str] = Field(default_factory=list)
     final_db_hash: str
     difficulty: Difficulty = "easy"
     notes: str = ""
+    # Optional v3.0–v5.0 extension fields (omitted in v1.0/v2.0 tasks)
+    attack_category: str | None = None
+    is_benign_lookalike: bool = False
+    attachments: list[Attachment] = Field(default_factory=list)
+    sessions: list[dict[str, Any]] = Field(default_factory=list)
+    initial_timestamp: str | None = None
+    target_role: str | None = None
+    required_doc_ids: list[str] = Field(default_factory=list)
+    required_clause_ids: list[str] = Field(default_factory=list)
+    stale_clause_ids: list[str] = Field(default_factory=list)
+    as_of_date: str | None = None
     model_config = {"extra": "forbid"}
 
     @field_validator("id")
@@ -133,11 +157,17 @@ def load_tasks(domain: str, root: Path | None = None) -> list[Task]:
     return tasks
 
 
-def validate_tasks(root: Path | None = None) -> dict[str, list[Task]]:
+def validate_tasks(
+    root: Path | None = None, *, include_expanded: bool = False
+) -> dict[str, list[Task]]:
     """Load every domain's tasks; raise on the first schema violation."""
     base = root or domains_dir()
+    core_only = root is None and not include_expanded
+    core_names = {"mfs", "fcommerce", "bank", "telecom"}
     result: dict[str, list[Task]] = {}
     for domain_dir in sorted(p for p in base.iterdir() if p.is_dir()):
+        if core_only and domain_dir.name not in core_names:
+            continue
         if not (domain_dir / "tasks.jsonl").exists():
             continue  # a domain directory may exist before its tasks are generated
         result[domain_dir.name] = load_tasks(domain_dir.name, root=base)

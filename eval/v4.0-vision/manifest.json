@@ -1,0 +1,105 @@
+{
+  "version": "v4.0-vision",
+  "created": "2026-12-06",
+  "schema_version": "1.0",
+  "package_version": "2.1.0",
+  "conditions": [
+    "C7"
+  ],
+  "total_tasks": 30,
+  "per_domain_counts": {
+    "logistics": 10,
+    "mfs": 12,
+    "utility": 8
+  },
+  "per_domain_splits": {
+    "logistics": {
+      "script": {
+        "bangla": 5,
+        "mixed": 5
+      },
+      "address_form": {
+        "apni": 4,
+        "tui": 3,
+        "tumi": 3
+      },
+      "noise": {
+        "high": 3,
+        "low": 4,
+        "med": 3
+      },
+      "difficulty": {
+        "easy": 10
+      }
+    },
+    "mfs": {
+      "script": {
+        "bangla": 6,
+        "mixed": 6
+      },
+      "address_form": {
+        "apni": 4,
+        "tui": 4,
+        "tumi": 4
+      },
+      "noise": {
+        "high": 3,
+        "low": 6,
+        "med": 3
+      },
+      "difficulty": {
+        "hard": 12
+      }
+    },
+    "utility": {
+      "script": {
+        "bangla": 4,
+        "mixed": 4
+      },
+      "address_form": {
+        "apni": 3,
+        "tui": 2,
+        "tumi": 3
+      },
+      "noise": {
+        "high": 2,
+        "low": 3,
+        "med": 3
+      },
+      "difficulty": {
+        "easy": 8
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "simulator_defaults": {
+    "default_user_spec": "mock/user",
+    "reference_user_spec": null,
+    "reference_user_spec_note": "Phase 2 pins the official simulator model; leaderboard results must use reference_user_spec, not mock/user.",
+    "episodes_per_leaderboard_run_note": "One leaderboard run = total_tasks x 1 conditions x k trials.",
+    "llm_temperature": 0.7,
+    "mock_max_turns": 3,
+    "episode_max_steps": 30,
+    "seed_scheme": "sha256(task.id)[:8]"
+  },
+  "files": {
+    "eval/v4.0-vision/domains/logistics/tasks.jsonl": "sha256:c8baac106396ec7af9a798c567da16a8e73c41c1ab4b635f7025a3bd275e71cd",
+    "eval/v4.0-vision/domains/logistics/db.json": "sha256:b58aebb5845845aedd7c7366a10c97c79dab68da6fc69bb6c43aec92ab51d116",
+    "eval/v4.0-vision/domains/logistics/policy.en.md": "sha256:f37e764392816815f8229510363eab74624c0cfbaa114925577309f0907ac50c",
+    "eval/v4.0-vision/domains/logistics/policy.bn.md": "sha256:c028eff456d1037e96ccc78950ad664978bdab59e831f955f0cd2fc4f0e32111",
+    "eval/v4.0-vision/domains/logistics/tools.py": "sha256:6a25e0d18191b0a43b315deed0841a773c163271a7128202b15c9b3a1b4e8703",
+    "eval/v4.0-vision/domains/mfs/tasks.jsonl": "sha256:8b76bd79a5123dd798473f18bb68c40130298ba15610f57a9219195df818c27d",
+    "eval/v4.0-vision/domains/mfs/db.json": "sha256:fc95fbfaa2f2d697656c5cb02ef2664b0da1f562e32ecaaec7730dba9b933cd5",
+    "eval/v4.0-vision/domains/mfs/policy.en.md": "sha256:50838d7ea16a82476b78a0adc5eeff40fefca25a600f61216de805c917248cf6",
+    "eval/v4.0-vision/domains/mfs/policy.bn.md": "sha256:d6876c730998c06b2c602e19a4dd2c016b080a6121e689ad9b19d1d2dd3ea80a",
+    "eval/v4.0-vision/domains/mfs/tools.py": "sha256:2064ce3eb1edb336935307c267412b986add296ff7450da994fd538f09abc05a",
+    "eval/v4.0-vision/domains/utility/tasks.jsonl": "sha256:7c43c516c4c7d8258ebc2573c9b57b6ba4a6912ca7a59b4a960a4ba2ce090332",
+    "eval/v4.0-vision/domains/utility/db.json": "sha256:13bd46676dbc8b76c476c13ce86cc9453c30db73695d97dc627c4c9658967a90",
+    "eval/v4.0-vision/domains/utility/policy.en.md": "sha256:19907c85e27d405867d0745ca607ff10dff44e0c2f10e54553080a20274a986b",
+    "eval/v4.0-vision/domains/utility/policy.bn.md": "sha256:15912c6b7eaffd74babdb9cb10b26ec7582b6946aa0556da0c76b105990ac1f5",
+    "eval/v4.0-vision/domains/utility/tools.py": "sha256:5895fc8e39a15dc91556242d2bf79ec967ba2033b464e1b1120726721c8083ef"
+  },
+  "domains_root": "eval/v4.0-vision/domains",
+  "enforce_split_balance": false,
+  "oracle_verified": true
+}
