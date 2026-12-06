@@ -76,6 +76,7 @@ class Condition:
             "C16": "C16 · Multi-party B2B negotiation & escrow",
             "C17": "C17 · Continual 30-day stream & policy drift",
             "C18": "C18 · Meta-agent tool synthesis & red-team",
+            "C19": "C19 · MCP + A2A peer interop & zero-trust",
         }[self.id]
 
     @property
@@ -100,6 +101,7 @@ class Condition:
             "C16": "C16 · মাল্টি-পার্টি বিটুবি নেগোসিয়েশন ও এসক্রো",
             "C17": "C17 · ৩০-দিনের কন্টিনিউয়াল স্ট্রিম ও পলিসি ড্রিফট",
             "C18": "C18 · মেটা-এজেন্ট টুল সিন্থেসিস ও রেড-টিম",
+            "C19": "C19 · MCP + A2A পিয়ার ইন্টারঅপ ও জিরো-ট্রাস্ট",
         }[self.id]
 
 
@@ -278,6 +280,15 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         tool_desc_lang="en",
         surface_mode="meta_agent",
     ),
+    "C19": Condition(
+        id="C19",
+        key="a2a-interop",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="en",
+        tool_desc_lang="en",
+        surface_mode="a2a_interop",
+    ),
 }
 
 CONDITIONS: dict[str, Condition] = dict(CORE_CONDITIONS)
@@ -308,6 +319,7 @@ _ALIASES["os"] = "C15"
 _ALIASES["b2b"] = "C16"
 _ALIASES["continual"] = "C17"
 _ALIASES["meta"] = "C18"
+_ALIASES["a2a"] = "C19"
 
 
 def get_condition(name: str) -> Condition:

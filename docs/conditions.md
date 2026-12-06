@@ -21,3 +21,4 @@
 | **C16** | `b2b-negotiation` | Bangla / mixed | Multi-party negotiation & escrow (`Customer`, `Merchant`, `Courier`, `Escrow`) + Pareto & privacy judge |
 | **C17** | `continual-stream` | Bangla / mixed | 30-day stateful streams with bounded episodic memory & mid-stream circular drift (`ContinualGain`, `PolicyRetention`) |
 | **C18** | `meta-agent` | Bangla / mixed | Autonomous Python tool/oracle synthesis (`pytest`+`mypy` verified) & adaptive Bangla/Banglish red-team probes |
+| **C19** | `a2a-interop` | Bangla / mixed | Vertical MCP tools + horizontal A2A peer discovery (`/.well-known/agent.json`, Tasks/Artifacts) & zero-trust boundary audit |
