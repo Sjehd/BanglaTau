@@ -66,9 +66,9 @@ export function TopBarAndPalette({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Motion toggle */}
+            {/* Motion tier toggle */}
             <div className="hidden items-center rounded-full border border-[#E5DFD3] bg-white p-0.5 text-[11px] shadow-xs sm:flex">
-              {(["full", "balanced", "reduced"] as const satisfies readonly MotionMode[]).map((m) => (
+              {(["hyper", "full", "balanced", "reduced"] as const satisfies readonly MotionMode[]).map((m) => (
                 <button
                   key={m}
                   type="button"

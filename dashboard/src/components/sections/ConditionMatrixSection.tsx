@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Copy, Check, X, Layers, Terminal, Database } from "lucide-react";
 import type { ConditionSpec, ObservatoryPayload } from "@/types/observatory";
 import { useObservatoryUI } from "@/components/motion/MotionProvider";
+import { BorderBeam } from "@/components/motion/BorderBeam";
 
 const CATEGORIES = [
   "All",
@@ -16,6 +17,99 @@ const CATEGORIES = [
   "Federated",
 ] as const;
 
+function ConditionMicroViz({ id }: { id: string }) {
+  // Voice / Duplex equalizer bars
+  if (id === "C8" || id === "C12") {
+    return (
+      <svg viewBox="0 0 28 16" className="h-4 w-7 shrink-0" aria-hidden="true">
+        {[4, 10, 16, 22].map((x, i) => (
+          <motion.rect
+            key={x}
+            x={x}
+            y={3}
+            width={3}
+            height={10}
+            rx={1.5}
+            fill={i % 2 === 0 ? "#006A4E" : "#D92B3A"}
+            animate={{ scaleY: [0.35, 1, 0.45, 0.9, 0.35] }}
+            transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.16 }}
+            style={{ transformOrigin: `${x + 1.5}px 13px` }}
+          />
+        ))}
+      </svg>
+    );
+  }
+  // OS / CLI blinking cursor waveform
+  if (id === "C11" || id === "C15") {
+    return (
+      <svg viewBox="0 0 28 16" className="h-4 w-7 shrink-0" aria-hidden="true">
+        <path d="M 3 4 L 9 8 L 3 12" fill="none" stroke="#006A4E" strokeWidth="1.8" strokeLinecap="round" />
+        <motion.rect
+          x={13}
+          y={10}
+          width={9}
+          height={2.2}
+          rx={1}
+          fill="#C26D2D"
+          animate={{ opacity: [1, 0.15, 1] }}
+          transition={{ duration: 0.95, repeat: Infinity }}
+        />
+      </svg>
+    );
+  }
+  // Multi-agent / Swarm / A2A orbiting nodes
+  if (id === "C13" || id === "C16" || id === "C19") {
+    return (
+      <svg viewBox="0 0 28 16" className="h-4 w-7 shrink-0" aria-hidden="true">
+        <circle cx={14} cy={8} r={2.2} fill="#006A4E" />
+        <motion.g
+          animate={{ rotate: 360 }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+          style={{ transformOrigin: "14px 8px" }}
+        >
+          <circle cx={6} cy={8} r={1.8} fill="#D92B3A" />
+          <circle cx={22} cy={8} r={1.8} fill="#C26D2D" />
+        </motion.g>
+      </svg>
+    );
+  }
+  // Causal radar ping
+  if (id === "C20" || id === "C23") {
+    return (
+      <svg viewBox="0 0 28 16" className="h-4 w-7 shrink-0" aria-hidden="true">
+        <circle cx={14} cy={8} r={2} fill="#D92B3A" />
+        <motion.circle
+          cx={14}
+          cy={8}
+          r={6}
+          fill="none"
+          stroke="#006A4E"
+          strokeWidth="1.2"
+          animate={{ scale: [0.4, 1.15], opacity: [0.9, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity }}
+          style={{ transformOrigin: "14px 8px" }}
+        />
+      </svg>
+    );
+  }
+  // Default subtle pulsing signal dots (C0-C7, C21, etc.)
+  return (
+    <svg viewBox="0 0 28 16" className="h-4 w-7 shrink-0" aria-hidden="true">
+      {[5, 14, 23].map((cx, i) => (
+        <motion.circle
+          key={cx}
+          cx={cx}
+          cy={8}
+          r={2}
+          fill={i === 1 ? "#C26D2D" : "#006A4E"}
+          animate={{ opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 1.8, repeat: Infinity, delay: i * 0.28 }}
+        />
+      ))}
+    </svg>
+  );
+}
+
 export function ConditionMatrixSection({
   data,
   selectedConditionId,
@@ -25,7 +119,7 @@ export function ConditionMatrixSection({
   selectedConditionId: string | null;
   onSelectCondition: (id: string | null) => void;
 }) {
-  const { langMode, showToast } = useObservatoryUI();
+  const { langMode, showToast, emitSpark } = useObservatoryUI();
   const [category, setCategory] = useState<string>("All");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -44,9 +138,15 @@ export function ConditionMatrixSection({
     return data.manifests.find((m) => m.version === activeCondition.linked_manifest) ?? null;
   }, [data.manifests, activeCondition]);
 
-  const copyText = (text: string, key: string, label: string) => {
+  const copyText = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    text: string,
+    key: string,
+    label: string,
+  ) => {
     void navigator.clipboard?.writeText(text);
     setCopiedKey(key);
+    emitSpark(e.clientX, e.clientY);
     showToast(`Copied ${label}`);
     window.setTimeout(() => setCopiedKey(null), 1600);
   };
@@ -74,7 +174,9 @@ export function ConditionMatrixSection({
               type="button"
               onClick={() => setCategory(cat)}
               className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                isCur ? "text-white" : "border border-[#E5DFD3] bg-white text-slate-600 hover:border-[#006A4E]/40 hover:text-[#006A4E]"
+                isCur
+                  ? "text-white"
+                  : "border border-[#E5DFD3] bg-white text-slate-600 hover:border-[#006A4E]/40 hover:text-[#006A4E]"
               }`}
             >
               {isCur && (
@@ -90,7 +192,7 @@ export function ConditionMatrixSection({
         })}
       </div>
 
-      {/* Bento Grid */}
+      {/* Bento Grid with Ambient Micro-Visualizers */}
       <motion.div layout className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {filtered.map((cond) => (
@@ -101,15 +203,19 @@ export function ConditionMatrixSection({
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
+              whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
               onClick={() => onSelectCondition(cond.id)}
               className="glass-card group relative overflow-hidden rounded-2xl p-4 text-left transition hover:border-[#006A4E]/55 hover:shadow-md"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="rounded-md border border-[#006A4E]/25 bg-[#006A4E]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#006A4E]">
                   {cond.id}
                 </span>
-                <span className="font-mono text-[10px] text-slate-500">{cond.linked_manifest}</span>
+                <div className="flex items-center gap-1.5">
+                  <ConditionMicroViz id={cond.id} />
+                  <span className="font-mono text-[10px] text-slate-500">{cond.linked_manifest}</span>
+                </div>
               </div>
               <div className="mt-2.5 font-bn text-sm font-semibold text-[#0F1E1A] group-hover:text-[#006A4E]">
                 {langMode === "bn" ? cond.label_bn : cond.label_en}
@@ -130,7 +236,11 @@ export function ConditionMatrixSection({
         </h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.domains.map((dom) => (
-            <div key={dom.id} className="glass-card rounded-2xl p-4">
+            <motion.div
+              key={dom.id}
+              whileHover={{ y: -3 }}
+              className="glass-card rounded-2xl p-4 transition hover:border-[#006A4E]/45"
+            >
               <div className="flex items-center justify-between">
                 <div>
                   <span className="font-mono text-xs font-semibold text-[#C26D2D]">{dom.id}</span>
@@ -149,7 +259,7 @@ export function ConditionMatrixSection({
                   {dom.kb_circulars} circulars
                 </span>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -170,8 +280,10 @@ export function ConditionMatrixSection({
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-full max-w-md flex-col border-l border-[#E5DFD3] bg-[#FAF8F4] p-6 shadow-2xl"
+              className="relative flex h-full w-full max-w-md flex-col overflow-hidden border-l border-[#E5DFD3] bg-[#FAF8F4] p-6 shadow-2xl"
             >
+              <BorderBeam variant="emerald" />
+
               <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-4">
                 <div className="flex items-center gap-2">
                   <Layers className="h-4 w-4 text-[#006A4E]" />
@@ -214,7 +326,7 @@ export function ConditionMatrixSection({
                       <span className="truncate">{activeManifest.manifest_sha256}</span>
                       <button
                         type="button"
-                        onClick={() => copyText(activeManifest.manifest_sha256, "sha", "Manifest SHA-256")}
+                        onClick={(e) => copyText(e, activeManifest.manifest_sha256, "sha", "Manifest SHA-256")}
                         className="shrink-0 text-[#006A4E] hover:text-[#D92B3A]"
                       >
                         {copiedKey === "sha" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -231,7 +343,7 @@ export function ConditionMatrixSection({
                     <code className="break-all">{activeCondition.cli_command}</code>
                     <button
                       type="button"
-                      onClick={() => copyText(activeCondition.cli_command, "cli", "CLI Command")}
+                      onClick={(e) => copyText(e, activeCondition.cli_command, "cli", "CLI Command")}
                       className="shrink-0 text-slate-400 hover:text-white"
                     >
                       {copiedKey === "cli" ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}

@@ -10,6 +10,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useObservatoryUI } from "./MotionProvider";
+import { isHighMotion } from "@/lib/motion-engine";
 
 export function MagneticButton({
   children,
@@ -34,7 +35,7 @@ export function MagneticButton({
     const rect = ref.current.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
-    const factor = motionMode === "full" ? 0.18 : 0.08;
+    const factor = isHighMotion(motionMode) ? 0.18 : 0.08;
     x.set(dx * factor);
     y.set(dy * factor);
   };
@@ -73,7 +74,7 @@ export function TiltCard({
   const sry = useSpring(ry, { stiffness: 200, damping: 24 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (motionMode !== "full" || !ref.current) return;
+    if (!isHighMotion(motionMode) || !ref.current) return;
     if (window.innerWidth < 768) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
@@ -91,8 +92,8 @@ export function TiltCard({
         ry.set(0);
       }}
       style={{
-        rotateX: motionMode === "full" ? srx : 0,
-        rotateY: motionMode === "full" ? sry : 0,
+        rotateX: isHighMotion(motionMode) ? srx : 0,
+        rotateY: isHighMotion(motionMode) ? sry : 0,
         transformPerspective: 900,
       }}
       className={className}
@@ -202,16 +203,29 @@ export function ParticleConstellation() {
     );
     io.observe(canvas);
 
-    let width = (canvas.width = canvas.offsetWidth || 1200);
-    let height = (canvas.height = canvas.offsetHeight || 620);
+    let tabVisible = document.visibilityState === "visible";
+    const onVisibility = () => {
+      tabVisible = document.visibilityState === "visible";
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = canvas.offsetWidth || 1200;
+    let height = canvas.offsetHeight || 620;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const onResize = () => {
-      width = canvas.width = canvas.offsetWidth || 1200;
-      height = canvas.height = canvas.offsetHeight || 620;
+      width = canvas.offsetWidth || 1200;
+      height = canvas.offsetHeight || 620;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     window.addEventListener("resize", onResize);
 
-    const count = window.innerWidth < 768 ? 14 : motionMode === "full" ? 28 : 16;
+    const count = window.innerWidth < 768 ? 14 : motionMode === "hyper" ? 32 : motionMode === "full" ? 26 : 16;
     const nodes: NodePt[] = Array.from({ length: count }, (_, idx) => {
       const preset = CONSTELLATION_LABELS[idx % CONSTELLATION_LABELS.length];
       return {
@@ -237,7 +251,7 @@ export function ParticleConstellation() {
 
     const draw = () => {
       raf = requestAnimationFrame(draw);
-      if (!visible) return;
+      if (!visible || !tabVisible) return;
       frame += 1;
       ctx.clearRect(0, 0, width, height);
 
@@ -273,7 +287,7 @@ export function ParticleConstellation() {
             ctx.lineTo(b.x, b.y);
             ctx.stroke();
 
-            if (motionMode === "full" && (i + j) % 7 === 0) {
+            if (isHighMotion(motionMode) && (i + j) % 7 === 0) {
               const t = ((frame * 0.012 + i * 0.17) % 1);
               const px = a.x + (b.x - a.x) * t;
               const py = a.y + (b.y - a.y) * t;
@@ -298,6 +312,7 @@ export function ParticleConstellation() {
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouse);
     };

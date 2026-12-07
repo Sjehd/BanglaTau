@@ -115,5 +115,7 @@ export type ReleaseMilestone = z.infer<typeof ReleaseMilestoneSchema>;
 export type VerificationGate = z.infer<typeof VerificationGateSchema>;
 export type ObservatoryPayload = z.infer<typeof ObservatoryPayloadSchema>;
 
-export type MotionMode = "full" | "balanced" | "reduced";
+import type { MotionTier } from "@/types/motion";
+
+export type MotionMode = MotionTier;
 export type LangMode = "en" | "bn" | "banglish";
