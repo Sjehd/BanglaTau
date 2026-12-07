@@ -1,88 +1,62 @@
 package normalize
 
-import (
-	"strings"
-)
+import "strings"
 
 // Coalesce consecutive same-role messages with double newline.
 // This eliminates strict-provider HTTP 400 errors caused by duplicate roles.
-func Coalesce(raw []string) (result []string) {
+func Coalesce(raw []string) []string {
 	if len(raw) == 0 {
 		return raw
 	}
-	result = make([]string, 0, len(raw))
+	out := make([]string, 0, len(raw))
 	prevRole := ""
 	for _, line := range raw {
 		role := detectRole(line)
-		if role == prevRole && len(result) > 0 {
-			result[len(result)-1] += "\n\n" + line
+		if role == prevRole && len(out) > 0 && role != "" {
+			out[len(out)-1] += "\n\n" + line
 		} else {
-			result = append(result, line)
+			out = append(out, line)
 		}
-		prevRole = role
+		if role != "" {
+			prevRole = role
+		}
 	}
-	return result
+	return out
 }
 
-// Ensure system messages appear at the start.
+// EnsureSystemFirst moves system messages to the start.
 func EnsureSystemFirst(messages []string) []string {
 	var systemMsgs, otherMsgs []string
 	for _, m := range messages {
-		if strings.HasPrefix(strings.ToLower(m), "system:") ||
-			strings.HasPrefix(m, "<|system|>") {
+		if detectRole(m) == "system" {
 			systemMsgs = append(systemMsgs, m)
 		} else {
 			otherMsgs = append(otherMsgs, m)
 		}
 	}
-	result := append(systemMsgs, otherMsgs...)
-	// Validate trailing-role rules (simplified)
-	return result
+	return append(systemMsgs, otherMsgs...)
 }
 
-// Detect the role of a message line.
 func detectRole(line string) string {
+	lower := strings.ToLower(strings.TrimSpace(line))
 	switch {
-	case strings.HasPrefix(line, "<|system|>"):
+	case strings.HasPrefix(line, "<|system|>"), strings.HasPrefix(lower, "system:"):
 		return "system"
-	case strings.HasPrefix(strings.ToLower(line), "system:"):
-		return "system"
-	case strings.HasPrefix(line, "<|user|>"):
+	case strings.HasPrefix(line, "<|user|>"), strings.HasPrefix(lower, "user:"):
 		return "user"
-	case strings.HasPrefix(strings.ToLower(line), "user:"):
-		return "user"
-	case strings.HasPrefix(line, "<|assistant|>"):
+	case strings.HasPrefix(line, "<|assistant|>"), strings.HasPrefix(lower, "assistant:"):
 		return "assistant"
-	case strings.HasPrefix(strings.ToLower(line), "assistant:"):
-		return "assistant"
-	case strings.HasPrefix(line, "<|tool|>"):
+	case strings.HasPrefix(line, "<|tool|>"), strings.HasPrefix(lower, "tool:"):
 		return "tool"
 	default:
-		return prevRole // fall back to previous role
+		return ""
 	}
 }
 
-// Resolve model aliases before dispatch.
+// ResolveAlias resolves model aliases before dispatch.
 func ResolveAlias(model string, aliases map[string]string) string {
 	if alias, ok := aliases[model]; ok {
 		return alias
 	}
 	return model
-}
-
-// ModelNotFoundDiagnostic returns a diagnostic wrapped error for when
-// the upstream model is not found, with BanglaTau-specific guidance.
-func ModelNotFoundDiagnostic(model string) error {
-	return &modelNotFoundError{model: model}
-}
-
-type modelNotFoundError struct {
-	model string
-}
-
-func (e *modelNotFoundError) Error() string {
-	return "model_not_found_diagnostic: model " + e.model +
-		" not found in upstream providers; " +
-		"check BANGLATAU_PROXY_URL and model aliases; " +
-		"supported providers: openai, anthropic, gemini, ollama, local"
 }

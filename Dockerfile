@@ -18,7 +18,7 @@ COPY sql/ /app/sql/
 COPY scripts/ /app/scripts/
 
 # Runtime stage
-FROM python:3.12-slim@sha256:0d2e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e
+FROM python:3.12-slim@sha256:0d2e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e
 
 # Create non-root user
 RUN groupadd -g 10001 banglatau && useradd -u 10001 -g banglatau -m banglatau
@@ -39,4 +39,6 @@ RUN mkdir -p /workspace/results && chown 10001:10001 /workspace/results
 USER 10001:10001
 
 # Default command
-CMD ["uv", "run", "banglatau", "oracle", "--all"]
+ENTRYPOINT ["banglatau"]
+
+CMD ["run", "oracle", "--all"]

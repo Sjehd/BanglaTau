@@ -2,6 +2,7 @@
 
 | Domain | Tasks | Read Tools | Write Tools | KB Circulars | `easy` | `hard` | `refusal` |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| `agrifin` | 48 | 5 | 5 | 30 | 30 | 12 | 6 |
 | `bank` | 43 | 10 | 7 | 32 | 28 | 11 | 4 |
 | `civic_gov` | 50 | 5 | 5 | 40 | 23 | 21 | 6 |
 | `cross_domain` | 20 | 3 | 3 | 0 | 10 | 6 | 4 |

@@ -4,14 +4,19 @@ on:
   push:
     paths:
       - 'services/eval-proxy/**'
+      - '.github/workflows/eval-proxy.yml'
   pull_request:
     paths:
       - 'services/eval-proxy/**'
+      - '.github/workflows/eval-proxy.yml'
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: services/eval-proxy
 
     steps:
       - name: Checkout repository
@@ -21,20 +26,13 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: "1.24"
+          cache-dependency-path: services/eval-proxy/go.sum
 
-      - name: Install dependencies
+      - name: Vet and test
         run: |
           go vet ./...
           go test -race -count=1 ./...
 
       - name: Build static binary
         run: |
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /dev/null ./...
-
-      - name: Verify Dockerfile syntax (skip if Docker not available)
-        # This step is informational; Docker is not installed on this runner
-        run: |
-          echo "Docker not available on this runner; skipping Docker build verification"
-          # docker build -f services/eval-proxy/Dockerfile . 2>/dev/null \
-          #   && echo "Docker build succeeded" \
-          #   || echo "Docker build skipped (missing daemon)"
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/eval-proxy ./cmd/eval-proxy
