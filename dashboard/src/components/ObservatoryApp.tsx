@@ -38,9 +38,9 @@ export function ObservatoryApp({ data }: { data: ObservatoryPayload }) {
           <main>
             <HeroSection data={data} />
             <TelemetryMarquee data={data} />
-            <JamdaniDivider label="v1.0 → v20.0 · বিবর্তন যাত্রা" />
+            <JamdaniDivider label="v1.0 → v21.0 · বিবর্তন যাত্রা" />
             <EvolutionTimeline data={data} />
-            <JamdaniDivider label="২৪টি মূল্যায়ন শর্ত ও ৮টি ডোমেইন" />
+            <JamdaniDivider label="২৫টি মূল্যায়ন শর্ত ও ৯টি ডোমেইন" />
             <ConditionMatrixSection
               data={data}
               selectedConditionId={selectedConditionId}
@@ -58,7 +58,7 @@ export function ObservatoryApp({ data }: { data: ObservatoryPayload }) {
                 BanglaTau v{data.version} · Commit {data.commit_sha} · {data.summary.canonical_tasks.toLocaleString()} Canonical Tasks · Zero Fabricated Data
               </p>
               <p className="font-bn text-slate-600">
-                ঢাকা, বাংলাদেশ থেকে তৈরি 🇧🇩 · ১০০% সিন্থেটিক ডোমেইন (Shapla Pay, KenaBazaar, Kodom Bank PLC, Megh Telecom, DeshCourier, BidyutPay, NagorikSeba, ShasthoDesk &amp; ShikkhaHub) · MIT Code / CC BY 4.0 Data
+                ঢাকা, বাংলাদেশ থেকে তৈরি 🇧🇩 · ১০০% সিন্থেটিক ডোমেইন (Shapla Pay, KenaBazaar, Kodom Bank PLC, Megh Telecom, DeshCourier, BidyutPay, NagorikSeba, ShasthoDesk &amp; ShikkhaHub, KrishiLoan) · MIT Code / CC BY 4.0 Data
               </p>
             </div>
           </footer>

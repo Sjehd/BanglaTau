@@ -19,18 +19,18 @@ import { SovereignOrbitalCanvas } from "@/components/motion/SovereignOrbitalCanv
 const HERO_COPY = {
   en: {
     greeting: "স্বাগতম · Built in Dhaka, Bangladesh 🇧🇩",
-    eyebrow: "Sovereign AI Evaluation Observatory · v20.0.0",
-    sub: "2,071 oracle-verified, policy-bound tasks across 8 synthetic Bangladeshi domains and 24 conditions (C0–C23) — uniting MCP, A2A zero-trust, formal trajectory invariants, 10-locale South Asian parity, and Merkle attestations at $0 local API cost.",
+    eyebrow: "Sovereign AI Evaluation Observatory · v21.0.0",
+    sub: "2,871 oracle-verified, policy-bound tasks across 9 synthetic Bangladeshi domains (including KrishiLoan AgriFin) and 25 conditions (C0–C24) — uniting MCP, A2A zero-trust, formal trajectory invariants, 10-locale South Asian parity, and Merkle attestations at $0 local API cost.",
   },
   bn: {
     greeting: "স্বাগতম · ঢাকা থেকে বিশ্বমঞ্চে 🇧🇩",
-    eyebrow: "সার্বভৌম এআই মূল্যায়ন অবজারভেটরি · v20.0.0",
-    sub: "৮টি সিন্থেটিক বাংলাদেশি ডোমেইন ও ২৪টি শর্তে (C0–C23) ২,০৭১টি ওরাকল-যাচাইকৃত টাস্ক — MCP, A2A জিরো-ট্রাস্ট, ফরমাল ইনভ্যারিয়েন্ট, দক্ষিণ এশীয় বহু-লিপি সমতা এবং মার্কেল প্রুফ সম্পূর্ণ $0 লোকাল খরচে।",
+    eyebrow: "সার্বভৌম এআই মূল্যায়ন অবজারভেটরি · v21.0.0",
+    sub: "৯টি সিন্থেটিক বাংলাদেশি ডোমেইন (KrishiLoan কৃষি ঋণসহ) ও ২৫টি শর্তে (C0–C24) ২,৮৭১টি ওরাকল-যাচাইকৃত টাস্ক — MCP, A2A জিরো-ট্রাস্ট, ফরমাল ইনভ্যারিয়েন্ট, দক্ষিণ এশীয় বহু-লিপি সমতা এবং মার্কেল প্রুফ সম্পূর্ণ $0 লোকাল খরচে।",
   },
   banglish: {
     greeting: "Shagotom · Dhaka theke Bishwomonche 🇧🇩",
-    eyebrow: "Sovereign AI Evaluation Observatory · v20.0.0",
-    sub: "8-ti synthetic Bangladeshi domain ar 24-ti condition (C0–C23) jure 2,071 oracle-verified tasks — MCP, A2A zero-trust, formal trajectory invariants, South Asian MSPI ar Merkle proof shompurno $0 local cost-e.",
+    eyebrow: "Sovereign AI Evaluation Observatory · v21.0.0",
+    sub: "9-ti synthetic Bangladeshi domain (KrishiLoan AgriFin shoho) ar 25-ti condition (C0–C24) jure 2,871 oracle-verified tasks — MCP, A2A zero-trust, formal trajectory invariants, South Asian MSPI ar Merkle proof shompurno $0 local cost-e.",
   },
 } as const;
 
@@ -49,7 +49,7 @@ export function HeroSection({ data }: { data: ObservatoryPayload }) {
 
   const stats = [
     { label: "Canonical Oracle Tasks", value: data.summary.canonical_tasks, suffix: "", accent: "text-[#006A4E]", stroke: "#006A4E" },
-    { label: "Evaluation Conditions", value: data.summary.conditions_count, suffix: " (C0–C23)", accent: "text-[#D92B3A]", stroke: "#D92B3A" },
+    { label: "Evaluation Conditions", value: data.summary.conditions_count, suffix: " (C0–C24)", accent: "text-[#D92B3A]", stroke: "#D92B3A" },
     { label: "SHA-256 Manifests", value: data.summary.manifests_count, suffix: "", accent: "text-[#C26D2D]", stroke: "#C26D2D" },
     { label: "Bilingual Circulars", value: data.summary.kb_circulars_count, suffix: "", accent: "text-[#006A4E]", stroke: "#059669" },
     { label: "Synthetic Domains", value: data.summary.domains_count, suffix: " + 1", accent: "text-[#0F1E1A]", stroke: "#0F1E1A" },
@@ -130,7 +130,7 @@ export function HeroSection({ data }: { data: ObservatoryPayload }) {
                 onClick={() => document.getElementById("vault")?.scrollIntoView({ behavior: "smooth" })}
                 className="inline-flex items-center gap-2 rounded-full border border-[#D92B3A]/35 bg-white px-5 py-2.5 font-mono text-xs font-semibold text-[#B91C2B] shadow-xs transition hover:border-[#D92B3A] hover:bg-[#D92B3A]/5"
               >
-                <Terminal className="h-4 w-4 text-[#D92B3A]" /> Inspect 27 Frozen Manifests
+                <Terminal className="h-4 w-4 text-[#D92B3A]" /> Inspect {data.summary.manifests_count} Frozen Manifests
               </MagneticButton>
             </motion.div>
 

@@ -1,23 +1,37 @@
 {
   "schema": "banglatau-observatory-v20",
-  "version": "20.0.0",
-  "commit_sha": "1d602e4",
+  "version": "21.0.0",
+  "commit_sha": "4af4078",
   "zero_fabricated_data": true,
   "summary": {
-    "canonical_tasks": 2071,
-    "root_domain_tasks": 396,
+    "canonical_tasks": 2871,
+    "root_domain_tasks": 444,
     "v1_core_tasks": 192,
     "v10_1000_tasks": 1071,
     "v10_lite_tasks": 100,
     "train_tasks": 2560,
-    "conditions_count": 24,
-    "manifests_count": 27,
-    "kb_circulars_count": 262,
-    "domains_count": 8,
+    "conditions_count": 25,
+    "manifests_count": 28,
+    "kb_circulars_count": 292,
+    "domains_count": 9,
     "cross_domain_included": true,
     "local_api_cost_usd": 0
   },
   "domains": [
+    {
+      "id": "agrifin",
+      "brand": "KrishiLoan",
+      "summary": "Seasonal agri-credit (Aman/Boro/Aus/Rabi), 4% harvest rebates, flood moratoriums & cooperative ledgers",
+      "root_tasks": 48,
+      "easy": 30,
+      "hard": 12,
+      "refusal": 6,
+      "bangla": 24,
+      "mixed": 24,
+      "kb_circulars": 30,
+      "is_v1_core": false,
+      "tool_count": 10
+    },
     {
       "id": "bank",
       "brand": "Kodom Bank PLC",
@@ -481,6 +495,20 @@
       "linked_manifest": "v20.0-2000",
       "linked_tasks": 100,
       "cli_command": "uv run banglatau verify-taskset v20.0-2000"
+    },
+    {
+      "id": "C24",
+      "key": "agrifin-seasonal-credit",
+      "label_en": "C24 · Seasonal Agri-Credit & Microfinance",
+      "label_bn": "C24 · মৌসুমি কৃষি ঋণ ও ক্ষুদ্রঋণ",
+      "user_dialogue": "mixed",
+      "policy_lang": "rag",
+      "tool_desc_lang": "en",
+      "surface_mode": "agrifin_seasonal_credit",
+      "category": "OS & Enterprise",
+      "linked_manifest": "v21.0-agrifin",
+      "linked_tasks": 800,
+      "cli_command": "uv run banglatau verify-taskset v21.0-agrifin"
     }
   ],
   "manifests": [
@@ -1065,6 +1093,22 @@
       "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
       "has_sha256sums": true,
       "path": "eval/v20.0-2000/manifest.json"
+    },
+    {
+      "version": "v21.0-agrifin",
+      "package_version": "21.0.0",
+      "created": "2026-12-07",
+      "total_tasks": 800,
+      "conditions": [
+        "C24"
+      ],
+      "per_domain_counts": {
+        "agrifin": 800
+      },
+      "manifest_sha256": "sha256:95692612ed3c6c0a59b024601026840e205113740a380aef26ef07ca3ec3b289",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v21.0-agrifin/manifest.json"
     }
   ],
   "milestones": [
@@ -1201,22 +1245,33 @@
         "Full-stack autonomous capstone reaching 2,071 canonical tasks",
         "Signed Federated Benchmark Registry & BanglaTau-Agent-v2 (4B & 9B) GRPO"
       ]
+    },
+    {
+      "release": "v21.0",
+      "codename": "BanglaTau-AgriFin",
+      "conditions": "C24",
+      "cumulative_tasks": 2871,
+      "added_tasks": 800,
+      "highlights": [
+        "Domain 9 KrishiLoan: 800 unique oracle-verified seasonal agri-credit & microfinance tasks (2,871 total)",
+        "30 bilingual policy circulars, flood/cyclone moratoriums, 4% harvest rebates & Shapla Pay subsidy vouchers"
+      ]
     }
   ],
   "federation": {
     "schema": "banglatau-federation-v20",
-    "registry_digest": "sha256:16fcef4c1b1a584f46c887ea5009e4d0d5eaa471e890e47b3f1a42d1e482b9e6",
-    "canonical_public_tasks": 2071,
+    "registry_digest": "sha256:a29c249102cfd025733df57b1a23ee9e796d63a138fabbf1696eb2111ec6f7fd",
+    "canonical_public_tasks": 2871,
     "verified": true,
     "nodes": [
       {
         "node_id": "banglatau-core-anchor",
         "organization": "BanglaTau Open Benchmark Maintainers",
-        "public_split_version": "v20.0-2000",
+        "public_split_version": "v21.0-agrifin",
         "private_holdout_tasks": 0,
-        "merkle_root": "sha256:dfaf65df3389fbcd22e2499fd3b9008c95a73e23d965541ff71e802090a1e26b",
+        "merkle_root": "sha256:95692612ed3c6c0a59b024601026840e205113740a380aef26ef07ca3ec3b289",
         "rotating_window": "2026-Q4",
-        "signature": "hmac-sha256:5fe09b18e058b29094c54986202c811f699137d8f37d643dd5e3fd7153d5fdda"
+        "signature": "hmac-sha256:abee1fd4ef3a8435b6dfabe4dad327f403aa411ebe6b7ddc16976e9ec7bbed9e"
       }
     ]
   },
@@ -1224,19 +1279,19 @@
     {
       "id": "oracle",
       "label": "banglatau oracle --all",
-      "detail": "396/396 root tasks solvable",
+      "detail": "444/444 root tasks solvable",
       "ok": true
     },
     {
       "id": "release_sync",
       "label": "scripts/check_release_sync.py",
-      "detail": "27/27 manifests · 24/24 conditions",
+      "detail": "28/28 manifests · 25/25 conditions",
       "ok": true
     },
     {
       "id": "federation",
       "label": "eval/federation_manifest.json",
-      "detail": "2071 canonical tasks · HMAC/Merkle verified",
+      "detail": "2871 canonical tasks · HMAC/Merkle verified",
       "ok": true
     },
     {
@@ -1263,5 +1318,5 @@
     "policy_note": "Awaiting Cryptographically Attested dry_run: false Runs",
     "entries": []
   },
-  "artifact_sha256": "sha256:e566c618b5a57bc87bb79d4910c5b26f241f4ba45d58022506294d273c85d083"
+  "artifact_sha256": "sha256:a52b0d17e13ffa94a2404fd1dba395ac19b8f6b659a00a8fc472b95b9d1d90bf"
 }

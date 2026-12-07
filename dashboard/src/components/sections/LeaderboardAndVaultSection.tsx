@@ -228,7 +228,7 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
               Immutable SHA-256 Audit Ledger
             </span>
             <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#0F1E1A] sm:text-4xl">
-              Frozen Manifest Vault ({data.manifests.length}/27)
+              Frozen Manifest Vault ({data.manifests.length}/{data.summary.manifests_count})
             </h2>
           </div>
 

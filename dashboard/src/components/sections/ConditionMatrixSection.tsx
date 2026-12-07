@@ -167,10 +167,10 @@ export function ConditionMatrixSection({
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C26D2D]">
-            24 Conditions · 8 Domains + Cross-Domain
+            {data.summary.conditions_count} Conditions · {data.summary.domains_count} Domains + Cross-Domain
           </span>
           <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#0F1E1A] sm:text-4xl">
-            Condition Matrix (C0–C23) &amp; Domain Explorer
+            Condition Matrix (C0–C24) &amp; Domain Explorer
           </h2>
         </div>
       </div>

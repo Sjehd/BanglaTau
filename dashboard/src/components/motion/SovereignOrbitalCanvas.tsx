@@ -15,6 +15,7 @@ const DOMAIN_DEFS: ReadonlyArray<{ id: string; label: string; subtitle: string; 
   { id: "utilities", label: "BidyutPay", subtitle: "Utilities · 50 root tasks", color: "#C26D2D" },
   { id: "gov_services", label: "NagorikSeba", subtitle: "Gov Services · 50 root tasks", color: "#006A4E" },
   { id: "health_ed", label: "ShasthoDesk", subtitle: "Health & Ed · 50 root tasks", color: "#D92B3A" },
+  { id: "agrifin", label: "KrishiLoan", subtitle: "AgriFin · 800 C24 tasks", color: "#006A4E" },
 ];
 
 const LOCALE_DEFS: ReadonlyArray<{ id: string; label: string; subtitle: string; color: string }> = [
@@ -344,7 +345,7 @@ export function SovereignOrbitalCanvas() {
           </span>
         </div>
         <span className="inline-flex items-center gap-1 rounded-full bg-[#006A4E]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#006A4E]">
-          <Sparkles className="h-3 w-3 text-[#C26D2D]" /> 8 Domains · 10 Locales · Drag to Spin
+          <Sparkles className="h-3 w-3 text-[#C26D2D]" /> 9 Domains · 10 Locales · Drag to Spin
         </span>
       </div>
 
