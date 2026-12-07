@@ -1,5 +1,11 @@
 # Changelog
 
+## 21.0.0 (2026-12-07)
+
+**`BanglaTau-AgriFin`** release (`v21.0`), scaling from `2,071` to **2,871** verified canonical tasks across `C0`–`C24` (`28` SHA-256 frozen manifests, `9` synthetic domains + cross-domain, `292` bilingual policy circulars) while preserving 100% byte-identical immutability of all 27 historical manifests (`v1.0` through `v20.0-2000`):
+
+- **`v21.0` (`BanglaTau-AgriFin`, `C24`):** Added Domain 9 `agrifin` (**`KrishiLoan`** — deterministic JSON + 7-table SQLite schema, 10 typed Pydantic tools with mandatory `verify_farmer_identity` pre-condition gating, 30 bilingual policy circulars `CIR-AGRI-2026-01`..`30`), registered Condition `C24` (`agrifin-seasonal-credit`), generated **800** unique, oracle-verified tasks in `eval/v21.0-agrifin/` (200 seasonal crop-cycle repayments & 4% rebates, 200 flood/cyclone moratoriums, 180 cooperative joint-liability ledgers, 120 subsidy vouchers via `Shapla Pay`, 100 refusal/KYC-bypass guardrails), refreshed `eval/federation_manifest.json` (`2,871` canonical tasks), and synchronized the live Visual Observatory.
+
 ## 20.0.0 (2026-12-06)
 
 Flagship **`BanglaTau-2000`** Federated Living Standard release (`v16.0` → `v20.0`), scaling to **2,071** verified canonical tasks across `C0`–`C23` while preserving 100% byte-identical immutability of all historical manifests (`v1.0` **192/192** through `v15.0-apex`):

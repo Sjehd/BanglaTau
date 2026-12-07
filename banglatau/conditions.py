@@ -81,6 +81,7 @@ class Condition:
             "C21": "C21 · South Asian multi-script parity (MSPI)",
             "C22": "C22 · Field shadow-replay & work products",
             "C23": "C23 · Full-stack autonomous & federated ops",
+            "C24": "C24 · Seasonal Agri-Credit & Microfinance",
         }[self.id]
 
     @property
@@ -110,6 +111,7 @@ class Condition:
             "C21": "C21 · দক্ষিণ এশীয় বহু-লিপি সমতা (MSPI)",
             "C22": "C22 · ফিল্ড শ্যাডো-রিপ্লে ও কমপ্লায়েন্স ওয়ার্ক প্রোডাক্ট",
             "C23": "C23 · ফুল-স্ট্যাক অটোনোমাস ও ফেডারেটেড অপস",
+            "C24": "C24 · মৌসুমি কৃষি ঋণ ও ক্ষুদ্রঋণ",
         }[self.id]
 
 
@@ -332,6 +334,15 @@ EXTENDED_CONDITIONS: dict[str, Condition] = {
         policy_lang="rag",
         tool_desc_lang="en",
         surface_mode="autonomous_federated",
+    ),
+    "C24": Condition(
+        id="C24",
+        key="agrifin-seasonal-credit",
+        user_dialogue="mixed",
+        user_scripts=("bangla", "mixed"),
+        policy_lang="rag",
+        tool_desc_lang="en",
+        surface_mode="agrifin_seasonal_credit",
     ),
 }
 

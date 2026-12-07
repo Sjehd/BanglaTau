@@ -61,6 +61,7 @@ DOMAINS: tuple[str, ...] = (
     "utility",
     "civic_gov",
     "health_ed",
+    "agrifin",
 )
 
 _cache: dict[str, Domain] = {}

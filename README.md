@@ -1,10 +1,10 @@
-# BanglaTau 🇧🇩 (`v20.0.0` · `BanglaTau-2000`)
+# BanglaTau 🇧🇩 (`v21.0.0` · `BanglaTau-AgriFin`)
 
 **The 2,000+ task executable, policy-bound, multi-paradigm benchmark for Bangla, Banglish & South Asian AI agents — scored on final database state, formal trajectory invariants, and Merkle attestations.**
 
 [![CI](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/ci.yml/badge.svg)](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/ci.yml)
 [![Federated Registry](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/verify-federated.yml/badge.svg)](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/verify-federated.yml)
-[![Release v20.0.0](https://img.shields.io/badge/release-v20.0.0-0ea5e9)](https://github.com/nurunnobejisan/BanglaTau/releases)
+[![Release v21.0.0](https://img.shields.io/badge/release-v21.0.0-0ea5e9)](https://github.com/nurunnobejisan/BanglaTau/releases)
 [![coverage](https://img.shields.io/badge/coverage-%E2%89%A585%25-brightgreen)](https://github.com/nurunnobejisan/BanglaTau)
 [![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](https://www.python.org/)
 [![code: MIT](https://img.shields.io/badge/code-MIT-yellow)](LICENSE)
@@ -22,7 +22,7 @@ uv sync --python 3.12 --extra dev
 uv run banglatau oracle --all
 ```
 
-**Verified benchmark status (`20.0.0`):** offline oracle replay passes **396/396** root domain tasks (`v1.0` core passes **192/192**; flagship canonical `eval/v10.0-1000` passes **1071/1071**; federated living standard `BanglaTau-2000` reaches **2,071** verified canonical tasks across `eval/v10.0-1000` + `eval/v11.0-os`..`eval/v20.0-2000`, `27` frozen manifests, `262` bilingual policy circulars, `2,560` disjoint training tasks in `train/`, and `24` evaluation conditions `C0`–`C23`, plus `eval/v10.0-lite` **100/100**). Model scores: **not measured yet** (honest empty state until real attested runs land).
+**Verified benchmark status (`21.0.0`):** offline oracle replay passes **444/444** root domain tasks (`v1.0` core passes **192/192**; flagship canonical `eval/v10.0-1000` passes **1071/1071**; `BanglaTau-AgriFin` reaches **2,871** verified canonical tasks across `eval/v10.0-1000` + `eval/v11.0-os`..`eval/v21.0-agrifin`, `28` frozen manifests, `292` bilingual policy circulars, `2,560` disjoint training tasks in `train/`, and `25` evaluation conditions `C0`–`C24`, plus `eval/v10.0-lite` **100/100**). Model scores: **not measured yet** (honest empty state until real attested runs land).
 
 ---
 

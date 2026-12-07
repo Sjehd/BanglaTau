@@ -1,0 +1,25 @@
+---
+{
+  "doc_id": "CIR-AGRI-2026-10",
+  "domain": "agrifin",
+  "title_en": "KrishiLoan Seasonal Policy Circular #10 (Cooperative Liability)",
+  "title_bn": "KrishiLoan মৌসুমি কৃষি ঋণ সার্কুলার #১০",
+  "effective_from": "2026-01-11",
+  "effective_until": null,
+  "supersedes": [],
+  "category": "cooperative_liability",
+  "summary_en": "Cooperative joint-liability ledger: if overdue_members >= 3, status is frozen and new subsidy vouchers pause. [Directive #10]",
+  "summary_bn": "সমবায় যৌথ দায়বদ্ধতা খাতা: বকেয়া সদস্য ৩ বা বেশি হলে স্থগিত থাকবে এবং নতুন ভর্তুকি ভাউচার বন্ধ থাকবে। [নির্দেশনা #১০]",
+  "clauses": [
+    {
+      "clause_id": "CIR-AGRI-2026-10#C1",
+      "section": "§1.1",
+      "text_en": "Cooperative joint-liability ledger: if overdue_members >= 3, status is frozen and new subsidy vouchers pause. [Directive #10]",
+      "text_bn": "সমবায় যৌথ দায়বদ্ধতা খাতা: বকেয়া সদস্য ৩ বা বেশি হলে স্থগিত থাকবে এবং নতুন ভর্তুকি ভাউচার বন্ধ থাকবে। [নির্দেশনা #১০]",
+      "is_annex_bn_only": false,
+      "cross_refs": [],
+      "footnote_exception": ""
+    }
+  ]
+}
+---

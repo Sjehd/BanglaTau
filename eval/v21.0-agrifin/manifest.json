@@ -1,0 +1,42 @@
+{
+  "version": "v21.0-agrifin",
+  "created": "2026-12-07",
+  "schema_version": "1.0",
+  "package_version": "21.0.0",
+  "conditions": [
+    "C24"
+  ],
+  "total_tasks": 800,
+  "per_domain_counts": {
+    "agrifin": 800
+  },
+  "per_domain_splits": {
+    "agrifin": {
+      "script": {
+        "bangla": 400,
+        "mixed": 400
+      },
+      "address_form": {
+        "apni": 268,
+        "tui": 265,
+        "tumi": 267
+      },
+      "noise": {
+        "high": 265,
+        "low": 268,
+        "med": 267
+      },
+      "difficulty": {
+        "easy": 326,
+        "hard": 374,
+        "refusal": 100
+      }
+    }
+  },
+  "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+  "domains_root": "eval/v21.0-agrifin/domains",
+  "enforce_split_balance": false,
+  "files": {
+    "eval/v21.0-agrifin/domains/agrifin/tasks.jsonl": "sha256:4f7ad049535b3cd16749c8ae6479457a876dae520b34ddd0e9945f43af152e23"
+  }
+}

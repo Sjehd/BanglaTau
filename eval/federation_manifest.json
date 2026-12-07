@@ -1,17 +1,17 @@
 {
   "schema": "banglatau-federation-v20",
-  "banglatau_version": "20.0.0",
-  "canonical_public_tasks": 2071,
+  "banglatau_version": "21.0.0",
+  "canonical_public_tasks": 2871,
   "nodes": [
     {
       "node_id": "banglatau-core-anchor",
       "organization": "BanglaTau Open Benchmark Maintainers",
-      "public_split_version": "v20.0-2000",
+      "public_split_version": "v21.0-agrifin",
       "private_holdout_tasks": 0,
-      "merkle_root": "sha256:dfaf65df3389fbcd22e2499fd3b9008c95a73e23d965541ff71e802090a1e26b",
+      "merkle_root": "sha256:95692612ed3c6c0a59b024601026840e205113740a380aef26ef07ca3ec3b289",
       "rotating_window": "2026-Q4",
-      "signature": "hmac-sha256:5fe09b18e058b29094c54986202c811f699137d8f37d643dd5e3fd7153d5fdda"
+      "signature": "hmac-sha256:abee1fd4ef3a8435b6dfabe4dad327f403aa411ebe6b7ddc16976e9ec7bbed9e"
     }
   ],
-  "registry_digest": "sha256:16fcef4c1b1a584f46c887ea5009e4d0d5eaa471e890e47b3f1a42d1e482b9e6"
+  "registry_digest": "sha256:a29c249102cfd025733df57b1a23ee9e796d63a138fabbf1696eb2111ec6f7fd"
 }

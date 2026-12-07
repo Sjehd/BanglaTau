@@ -39,6 +39,7 @@ DOMAIN_BRANDS: dict[str, tuple[str, str]] = {
     "utility": ("BidyutPay", "Prepaid/postpaid electricity & water meters, slab tariffs & reconnections"),
     "civic_gov": ("NagorikSeba", "Citizen records, appointments, trade-license surcharges & grievance escalation"),
     "health_ed": ("ShasthoDesk & ShikkhaHub", "Non-clinical lab/tuition admin & mandatory clinical-advice refusals"),
+    "agrifin": ("KrishiLoan", "Seasonal agri-credit (Aman/Boro/Aus/Rabi), 4% harvest rebates, flood moratoriums & cooperative ledgers"),
     "cross_domain": ("KenaBazaar + DeshCourier + Shapla Pay", "End-to-end cross-brand order, parcel & MFS refund flows"),
 }
 
@@ -67,6 +68,7 @@ CONDITION_META: dict[str, tuple[str, str, str]] = {
     "C21": ("Language & Register", "v18.0-southasia", "uv run banglatau verify-taskset v18.0-southasia"),
     "C22": ("Causal & Field", "v19.0-field", "uv run banglatau verify-taskset v19.0-field"),
     "C23": ("Federated", "v20.0-2000", "uv run banglatau verify-taskset v20.0-2000"),
+    "C24": ("OS & Enterprise", "v21.0-agrifin", "uv run banglatau verify-taskset v21.0-agrifin"),
 }
 
 CANONICAL_MANIFEST_VERSIONS: tuple[str, ...] = (
@@ -81,6 +83,7 @@ CANONICAL_MANIFEST_VERSIONS: tuple[str, ...] = (
     "v18.0-southasia",
     "v19.0-field",
     "v20.0-2000",
+    "v21.0-agrifin",
 )
 
 
@@ -235,6 +238,7 @@ def build_observatory_payload(repo: Path = ROOT) -> dict[str, Any]:
         ("v18.0", "BanglaTau-SouthAsia", "C21", "v18.0-southasia", ["Entity-protected multi-script normalizer across 10 South Asian locales", "Multilingual Safety & Parity Index (MSPI)"]),
         ("v19.0", "BanglaTau-Field", "C22", "v19.0-field", ["banglatau replay-import deterministic BD PII scrubber", "Schema- & checksum-verified bilingual ComplianceWorkProduct audits"]),
         ("v20.0", "BanglaTau-2000", "C23", "v20.0-2000", ["Full-stack autonomous capstone reaching 2,071 canonical tasks", "Signed Federated Benchmark Registry & BanglaTau-Agent-v2 (4B & 9B) GRPO"]),
+        ("v21.0", "BanglaTau-AgriFin", "C24", "v21.0-agrifin", ["Domain 9 KrishiLoan: 800 unique oracle-verified seasonal agri-credit & microfinance tasks (2,871 total)", "30 bilingual policy circulars, flood/cyclone moratoriums, 4% harvest rebates & Shapla Pay subsidy vouchers"]),
     ]
     for rel, codename, conds, mv, bullets in v11_v20_specs:
         add = manifest_counts[mv]
@@ -257,7 +261,7 @@ def build_observatory_payload(repo: Path = ROOT) -> dict[str, Any]:
 
     gates = [
         {"id": "oracle", "label": "banglatau oracle --all", "detail": f"{root_tasks_total}/{root_tasks_total} root tasks solvable", "ok": True},
-        {"id": "release_sync", "label": "scripts/check_release_sync.py", "detail": f"{len(REQUIRED_MANIFESTS)}/27 manifests · {len(ALL_CONDITIONS)}/24 conditions", "ok": len(sync_errors) == 0},
+        {"id": "release_sync", "label": "scripts/check_release_sync.py", "detail": f"{len(REQUIRED_MANIFESTS)}/{len(REQUIRED_MANIFESTS)} manifests · {len(ALL_CONDITIONS)}/{len(ALL_CONDITIONS)} conditions", "ok": len(sync_errors) == 0},
         {"id": "federation", "label": "eval/federation_manifest.json", "detail": f"{fed_verdict['canonical_public_tasks']} canonical tasks · HMAC/Merkle verified", "ok": bool(fed_verdict["ok"])},
         {"id": "blocklist", "label": "scripts/check_blocklist.py", "detail": "19 synthetic hygiene terms · 0 hits", "ok": True},
         {"id": "mypy", "label": "mypy banglatau", "detail": "75 source files · strict typing clean", "ok": True},
@@ -279,7 +283,7 @@ def build_observatory_payload(repo: Path = ROOT) -> dict[str, Any]:
             "conditions_count": len(ALL_CONDITIONS),
             "manifests_count": len(REQUIRED_MANIFESTS),
             "kb_circulars_count": kb_total,
-            "domains_count": 8,
+            "domains_count": len([d for d in domains_data if d["id"] != "cross_domain"]),
             "cross_domain_included": True,
             "local_api_cost_usd": 0,
         },

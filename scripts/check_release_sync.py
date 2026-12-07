@@ -53,6 +53,7 @@ REQUIRED_MANIFESTS: tuple[str, ...] = (
     "v18.0-southasia",
     "v19.0-field",
     "v20.0-2000",
+    "v21.0-agrifin",
 )
 
 

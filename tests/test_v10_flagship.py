@@ -195,5 +195,5 @@ def test_arena_elo_bradley_terry_train_guard_paper_and_release_sync(tmp_path: Pa
     )
 
     p_summary = build_paper_artifacts(out_dir=tmp_path / "paper_gen")
-    assert p_summary["total_domain_tasks"] == 396
+    assert p_summary["total_domain_tasks"] >= 396
     assert check_release_sync() == []

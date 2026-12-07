@@ -26,3 +26,4 @@
 | **C21** | `southasia-parity` | Multi-script South Asian | Parallel isomorphic tasks across Bangla, Sylheti/Chittagonian/Chakma, Assamese, Hindi/Hinglish & Urdu/Roman-Urdu (`MSPI`) |
 | **C22** | `field-replay` | PII-scrubbed field traces | Long-horizon multi-file batch audits, bilingual compliance deliverables (`ComplianceWorkProduct`) & Field-vs-Lab delta |
 | **C23** | `autonomous-federated` | Full-stack multimodal & multilingual | Capstone synthesis of MCP + A2A (`C19`), formal invariants (`C20`), OS (`C15`), continual drift (`C17`) & Federated Registry |
+| **C24** | `agrifin-seasonal-credit` | Bangla / Banglish + Policy-RAG | Seasonal agricultural credit & microfinance (`KrishiLoan`): Aman/Boro/Aus/Rabi repayments, 4% harvest rebates, flood/cyclone moratoriums, cooperative joint-liability ledgers & Shapla Pay subsidy vouchers |
