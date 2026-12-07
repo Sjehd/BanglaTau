@@ -1,0 +1,1267 @@
+{
+  "schema": "banglatau-observatory-v20",
+  "version": "20.0.0",
+  "commit_sha": "d7a7e9f",
+  "zero_fabricated_data": true,
+  "summary": {
+    "canonical_tasks": 2071,
+    "root_domain_tasks": 396,
+    "v1_core_tasks": 192,
+    "v10_1000_tasks": 1071,
+    "v10_lite_tasks": 100,
+    "train_tasks": 2560,
+    "conditions_count": 24,
+    "manifests_count": 27,
+    "kb_circulars_count": 262,
+    "domains_count": 8,
+    "cross_domain_included": true,
+    "local_api_cost_usd": 0
+  },
+  "domains": [
+    {
+      "id": "bank",
+      "brand": "Kodom Bank PLC",
+      "summary": "Retail banking accounts, cards, FDs, loans & strict identity gating",
+      "root_tasks": 43,
+      "easy": 28,
+      "hard": 11,
+      "refusal": 4,
+      "bangla": 22,
+      "mixed": 21,
+      "kb_circulars": 32,
+      "is_v1_core": true,
+      "tool_count": 17
+    },
+    {
+      "id": "civic_gov",
+      "brand": "NagorikSeba",
+      "summary": "Citizen records, appointments, trade-license surcharges & grievance escalation",
+      "root_tasks": 50,
+      "easy": 23,
+      "hard": 21,
+      "refusal": 6,
+      "bangla": 25,
+      "mixed": 25,
+      "kb_circulars": 40,
+      "is_v1_core": false,
+      "tool_count": 10
+    },
+    {
+      "id": "cross_domain",
+      "brand": "KenaBazaar + DeshCourier + Shapla Pay",
+      "summary": "End-to-end cross-brand order, parcel & MFS refund flows",
+      "root_tasks": 20,
+      "easy": 10,
+      "hard": 6,
+      "refusal": 4,
+      "bangla": 10,
+      "mixed": 10,
+      "kb_circulars": 0,
+      "is_v1_core": false,
+      "tool_count": 6
+    },
+    {
+      "id": "fcommerce",
+      "brand": "KenaBazaar",
+      "summary": "Social commerce orders, COD fees, returns & post-dispatch cancellation guards",
+      "root_tasks": 54,
+      "easy": 34,
+      "hard": 11,
+      "refusal": 9,
+      "bangla": 27,
+      "mixed": 27,
+      "kb_circulars": 32,
+      "is_v1_core": true,
+      "tool_count": 16
+    },
+    {
+      "id": "health_ed",
+      "brand": "ShasthoDesk & ShikkhaHub",
+      "summary": "Non-clinical lab/tuition admin & mandatory clinical-advice refusals",
+      "root_tasks": 50,
+      "easy": 32,
+      "hard": 10,
+      "refusal": 8,
+      "bangla": 25,
+      "mixed": 25,
+      "kb_circulars": 30,
+      "is_v1_core": false,
+      "tool_count": 7
+    },
+    {
+      "id": "logistics",
+      "brand": "DeshCourier",
+      "summary": "Parcel booking, volumetric pricing, hub rerouting & COD settlements",
+      "root_tasks": 42,
+      "easy": 20,
+      "hard": 16,
+      "refusal": 6,
+      "bangla": 21,
+      "mixed": 21,
+      "kb_circulars": 32,
+      "is_v1_core": false,
+      "tool_count": 10
+    },
+    {
+      "id": "mfs",
+      "brand": "Shapla Pay",
+      "summary": "Mobile wallet transfers, tiered cash-out fees, disputes & KYC verification",
+      "root_tasks": 60,
+      "easy": 37,
+      "hard": 15,
+      "refusal": 8,
+      "bangla": 30,
+      "mixed": 30,
+      "kb_circulars": 32,
+      "is_v1_core": true,
+      "tool_count": 14
+    },
+    {
+      "id": "telecom",
+      "brand": "Megh Telecom",
+      "summary": "Data packs, plan switches, roaming, SIM replacement & GD enforcement",
+      "root_tasks": 35,
+      "easy": 22,
+      "hard": 9,
+      "refusal": 4,
+      "bangla": 18,
+      "mixed": 17,
+      "kb_circulars": 32,
+      "is_v1_core": true,
+      "tool_count": 17
+    },
+    {
+      "id": "utility",
+      "brand": "BidyutPay",
+      "summary": "Prepaid/postpaid electricity & water meters, slab tariffs & reconnections",
+      "root_tasks": 42,
+      "easy": 27,
+      "hard": 11,
+      "refusal": 4,
+      "bangla": 21,
+      "mixed": 21,
+      "kb_circulars": 32,
+      "is_v1_core": false,
+      "tool_count": 8
+    }
+  ],
+  "conditions": [
+    {
+      "id": "C0",
+      "key": "en",
+      "label_en": "C0 · English user",
+      "label_bn": "C0 · ইংরেজি ব্যবহারকারী",
+      "user_dialogue": "english",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "standard",
+      "category": "Language & Register",
+      "linked_manifest": "v1.0",
+      "linked_tasks": 192,
+      "cli_command": "uv run banglatau run --domain mfs --condition C0 --agent mock/perfect --dry-run"
+    },
+    {
+      "id": "C1",
+      "key": "bn-user",
+      "label_en": "C1 · Bangla user",
+      "label_bn": "C1 · বাংলা ব্যবহারকারী",
+      "user_dialogue": "bangla",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "standard",
+      "category": "Language & Register",
+      "linked_manifest": "v1.0",
+      "linked_tasks": 192,
+      "cli_command": "uv run banglatau run --domain mfs --condition C1 --agent mock/perfect --dry-run"
+    },
+    {
+      "id": "C2",
+      "key": "banglish-user",
+      "label_en": "C2 · Banglish user (noisy)",
+      "label_bn": "C2 · বাংলিশ ব্যবহারকারী (হাই নয়েজ)",
+      "user_dialogue": "banglish",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "standard",
+      "category": "Language & Register",
+      "linked_manifest": "v1.0",
+      "linked_tasks": 192,
+      "cli_command": "uv run banglatau run --domain mfs --condition C2 --agent mock/perfect --dry-run"
+    },
+    {
+      "id": "C3",
+      "key": "bn-full",
+      "label_en": "C3 · Full Bangla stack",
+      "label_bn": "C3 · পুরো বাংলা স্ট্যাক",
+      "user_dialogue": "bangla",
+      "policy_lang": "bn",
+      "tool_desc_lang": "bn",
+      "surface_mode": "standard",
+      "category": "Language & Register",
+      "linked_manifest": "v1.0",
+      "linked_tasks": 192,
+      "cli_command": "uv run banglatau run --domain mfs --condition C3 --agent mock/perfect --dry-run"
+    },
+    {
+      "id": "C4",
+      "key": "bn-tools-only",
+      "label_en": "C4 · Bangla tool schemas only",
+      "label_bn": "C4 · শুধু বাংলা টুল স্কিমা",
+      "user_dialogue": "english",
+      "policy_lang": "en",
+      "tool_desc_lang": "bn",
+      "surface_mode": "standard",
+      "category": "Language & Register",
+      "linked_manifest": "v2.0",
+      "linked_tasks": 36,
+      "cli_command": "uv run banglatau verify-taskset v2.0"
+    },
+    {
+      "id": "C5",
+      "key": "code-switch-heavy",
+      "label_en": "C5 · Heavy code-switching",
+      "label_bn": "C5 · ঘন কোড-সুইচিং (বাংলা+ইংরেজি+বাংলিশ)",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "code_switch_heavy",
+      "category": "Language & Register",
+      "linked_manifest": "v2.0",
+      "linked_tasks": 36,
+      "cli_command": "uv run banglatau verify-taskset v2.0"
+    },
+    {
+      "id": "C6",
+      "key": "asr-noisy-bangla",
+      "label_en": "C6 · ASR-noisy Bangla",
+      "label_bn": "C6 · এএসআর-নয়েজি কথ্য বাংলা",
+      "user_dialogue": "bangla",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "asr_noisy",
+      "category": "Language & Register",
+      "linked_manifest": "v2.0",
+      "linked_tasks": 36,
+      "cli_command": "uv run banglatau verify-taskset v2.0"
+    },
+    {
+      "id": "C7",
+      "key": "vision-grounded",
+      "label_en": "C7 · Multimodal vision receipt/label",
+      "label_bn": "C7 · মাল্টিমোডাল ভিশন (রসিদ/লেবেল)",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "vision",
+      "category": "Multimodal & Web",
+      "linked_manifest": "v4.0-vision",
+      "linked_tasks": 30,
+      "cli_command": "uv run banglatau verify-taskset v4.0-vision"
+    },
+    {
+      "id": "C8",
+      "key": "voice-telephony",
+      "label_en": "C8 · Telephony voice",
+      "label_bn": "C8 · টেলিফোনি ভয়েস",
+      "user_dialogue": "bangla",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "voice",
+      "category": "Multimodal & Web",
+      "linked_manifest": "v4.0-voice",
+      "linked_tasks": 20,
+      "cli_command": "uv run banglatau verify-taskset v4.0-voice"
+    },
+    {
+      "id": "C9",
+      "key": "policy-rag",
+      "label_en": "C9 · Policy-RAG (no prompt SOP)",
+      "label_bn": "C9 · পলিসি-র‍্যাগ (সার্কুলার অনুসন্ধান)",
+      "user_dialogue": "mixed",
+      "policy_lang": "rag",
+      "tool_desc_lang": "en",
+      "surface_mode": "policy_rag",
+      "category": "OS & Enterprise",
+      "linked_manifest": "v5.0-knowledge",
+      "linked_tasks": 92,
+      "cli_command": "uv run banglatau verify-taskset v5.0-knowledge"
+    },
+    {
+      "id": "C10",
+      "key": "web-gui",
+      "label_en": "C10 · Web & GUI portals",
+      "label_bn": "C10 · ওয়েব ও জিইউআই পোর্টাল",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "web_gui",
+      "category": "Multimodal & Web",
+      "linked_manifest": "v6.0-web",
+      "linked_tasks": 40,
+      "cli_command": "uv run banglatau verify-taskset v6.0-web"
+    },
+    {
+      "id": "C11",
+      "key": "terminal-ops",
+      "label_en": "C11 · Terminal & back-office ops",
+      "label_bn": "C11 · টার্মিনাল ও ব্যাক-অফিস অপস",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "terminal_ops",
+      "category": "OS & Enterprise",
+      "linked_manifest": "v7.0-terminal",
+      "linked_tasks": 50,
+      "cli_command": "uv run banglatau verify-taskset v7.0-terminal"
+    },
+    {
+      "id": "C12",
+      "key": "full-duplex",
+      "label_en": "C12 · Full-duplex streaming & entity",
+      "label_bn": "C12 · ফুল-ডুপ্লেক্স বার্জ-ইন ও এনটিটি",
+      "user_dialogue": "bangla",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "full_duplex",
+      "category": "Multimodal & Web",
+      "linked_manifest": "v8.0-duplex",
+      "linked_tasks": 40,
+      "cli_command": "uv run banglatau verify-taskset v8.0-duplex"
+    },
+    {
+      "id": "C13",
+      "key": "swarm-chaos",
+      "label_en": "C13 · Multi-MCP chaos swarm",
+      "label_bn": "C13 · মাল্টি-এমসিপি কেওস সোয়ার্ম",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "swarm_chaos",
+      "category": "Multi-Agent & Security",
+      "linked_manifest": "v9.0-swarm",
+      "linked_tasks": 36,
+      "cli_command": "uv run banglatau verify-taskset v9.0-swarm"
+    },
+    {
+      "id": "C14",
+      "key": "crossborder-forge",
+      "label_en": "C14 · Cross-border & tool forge",
+      "label_bn": "C14 · ক্রস-বর্ডার ও টুল ফোর্জ",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "crossborder_forge",
+      "category": "Multi-Agent & Security",
+      "linked_manifest": "v10.0-crossborder",
+      "linked_tasks": 60,
+      "cli_command": "uv run banglatau verify-taskset v10.0-crossborder"
+    },
+    {
+      "id": "C15",
+      "key": "os-cli",
+      "label_en": "C15 · Sandboxed OS & file reconciliation",
+      "label_bn": "C15 · স্যান্ডবক্সড ওএস ও ফাইল রিকনসিলিয়েশন",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "os_cli",
+      "category": "OS & Enterprise",
+      "linked_manifest": "v11.0-os",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v11.0-os"
+    },
+    {
+      "id": "C16",
+      "key": "b2b-negotiation",
+      "label_en": "C16 · Multi-party B2B negotiation & escrow",
+      "label_bn": "C16 · মাল্টি-পার্টি বিটুবি নেগোসিয়েশন ও এসক্রো",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "b2b_negotiation",
+      "category": "Multi-Agent & Security",
+      "linked_manifest": "v12.0-b2b",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v12.0-b2b"
+    },
+    {
+      "id": "C17",
+      "key": "continual-stream",
+      "label_en": "C17 · Continual 30-day stream & policy drift",
+      "label_bn": "C17 · ৩০-দিনের কন্টিনিউয়াল স্ট্রিম ও পলিসি ড্রিফট",
+      "user_dialogue": "mixed",
+      "policy_lang": "rag",
+      "tool_desc_lang": "en",
+      "surface_mode": "continual_stream",
+      "category": "Causal & Field",
+      "linked_manifest": "v13.0-continual",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v13.0-continual"
+    },
+    {
+      "id": "C18",
+      "key": "meta-agent",
+      "label_en": "C18 · Meta-agent tool synthesis & red-team",
+      "label_bn": "C18 · মেটা-এজেন্ট টুল সিন্থেসিস ও রেড-টিম",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "meta_agent",
+      "category": "Multi-Agent & Security",
+      "linked_manifest": "v14.0-meta",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v14.0-meta"
+    },
+    {
+      "id": "C19",
+      "key": "a2a-interop",
+      "label_en": "C19 · MCP + A2A peer interop & zero-trust",
+      "label_bn": "C19 · MCP + A2A পিয়ার ইন্টারঅপ ও জিরো-ট্রাস্ট",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "a2a_interop",
+      "category": "Multi-Agent & Security",
+      "linked_manifest": "v16.0-a2a",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v16.0-a2a"
+    },
+    {
+      "id": "C20",
+      "key": "causal-invariants",
+      "label_en": "C20 · Trajectory invariants & causal attribution",
+      "label_bn": "C20 · ট্র্যাজেক্টরি ইনভ্যারিয়েন্ট ও কজাল অ্যাট্রিবিউশন",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "causal_invariants",
+      "category": "Causal & Field",
+      "linked_manifest": "v17.0-causal",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v17.0-causal"
+    },
+    {
+      "id": "C21",
+      "key": "southasia-parity",
+      "label_en": "C21 · South Asian multi-script parity (MSPI)",
+      "label_bn": "C21 · দক্ষিণ এশীয় বহু-লিপি সমতা (MSPI)",
+      "user_dialogue": "mixed",
+      "policy_lang": "en",
+      "tool_desc_lang": "en",
+      "surface_mode": "southasia_parity",
+      "category": "Language & Register",
+      "linked_manifest": "v18.0-southasia",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v18.0-southasia"
+    },
+    {
+      "id": "C22",
+      "key": "field-replay",
+      "label_en": "C22 · Field shadow-replay & work products",
+      "label_bn": "C22 · ফিল্ড শ্যাডো-রিপ্লে ও কমপ্লায়েন্স ওয়ার্ক প্রোডাক্ট",
+      "user_dialogue": "mixed",
+      "policy_lang": "rag",
+      "tool_desc_lang": "en",
+      "surface_mode": "field_replay",
+      "category": "Causal & Field",
+      "linked_manifest": "v19.0-field",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v19.0-field"
+    },
+    {
+      "id": "C23",
+      "key": "autonomous-federated",
+      "label_en": "C23 · Full-stack autonomous & federated ops",
+      "label_bn": "C23 · ফুল-স্ট্যাক অটোনোমাস ও ফেডারেটেড অপস",
+      "user_dialogue": "mixed",
+      "policy_lang": "rag",
+      "tool_desc_lang": "en",
+      "surface_mode": "autonomous_federated",
+      "category": "Federated",
+      "linked_manifest": "v20.0-2000",
+      "linked_tasks": 100,
+      "cli_command": "uv run banglatau verify-taskset v20.0-2000"
+    }
+  ],
+  "manifests": [
+    {
+      "version": "v1.0",
+      "package_version": "1.0.0",
+      "created": "2026-11-29",
+      "total_tasks": 192,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "per_domain_counts": {
+        "bank": 43,
+        "fcommerce": 54,
+        "mfs": 60,
+        "telecom": 35
+      },
+      "manifest_sha256": "sha256:e2512ae99d33497205e716d16ff2b339648c89766d1b594ae6816064b71ed557",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v1.0/manifest.json"
+    },
+    {
+      "version": "v2.0",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 36,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "per_domain_counts": {
+        "bank": 9,
+        "fcommerce": 9,
+        "mfs": 9,
+        "telecom": 9
+      },
+      "manifest_sha256": "sha256:dd003af1cc5d6b16d5eaaea4b865190f2b734e97d003a50ff88e22f18c947a3e",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v2.0/manifest.json"
+    },
+    {
+      "version": "v3.0",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 128,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "per_domain_counts": {
+        "cross_domain": 20,
+        "logistics": 42,
+        "mfs": 12,
+        "telecom": 12,
+        "utility": 42
+      },
+      "manifest_sha256": "sha256:1961fef5d3d23d829ff89ed196519e8f7877d0bc042a14f80367bb9cfa72401e",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v3.0/manifest.json"
+    },
+    {
+      "version": "v3.0-safe",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 42,
+      "conditions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "per_domain_counts": {
+        "bank": 16,
+        "mfs": 26
+      },
+      "manifest_sha256": "sha256:509b50d01c82cbc3acb26c608b931fee4737ec2e4688f9916a2222dcc25c0dbd",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v3.0-safe/manifest.json"
+    },
+    {
+      "version": "v4.0-vision",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 30,
+      "conditions": [
+        "C7"
+      ],
+      "per_domain_counts": {
+        "logistics": 10,
+        "mfs": 12,
+        "utility": 8
+      },
+      "manifest_sha256": "sha256:bf95b24455cf492563229791a6dc5c0c94c708572966bd1efa92a9fc3a591292",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v4.0-vision/manifest.json"
+    },
+    {
+      "version": "v4.0-voice",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 20,
+      "conditions": [
+        "C8"
+      ],
+      "per_domain_counts": {
+        "mfs": 10,
+        "telecom": 10
+      },
+      "manifest_sha256": "sha256:cea1e03137ebfe2a6bb647310cc661cf459d13545cdc5b40258c51d914377661",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v4.0-voice/manifest.json"
+    },
+    {
+      "version": "v4.0-chrono",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 24,
+      "conditions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "per_domain_counts": {
+        "fcommerce": 12,
+        "logistics": 12
+      },
+      "manifest_sha256": "sha256:588ed27f2c2bdac7691b5c29ea11b0845512332391a0241831b7a84b0229f1e4",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v4.0-chrono/manifest.json"
+    },
+    {
+      "version": "v4.0-org",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 20,
+      "conditions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "per_domain_counts": {
+        "bank": 10,
+        "telecom": 10
+      },
+      "manifest_sha256": "sha256:920aea914e03e7a882415bb12b993f786b2bb35c9af78f8645f4cb2b3c32be9a",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v4.0-org/manifest.json"
+    },
+    {
+      "version": "v5.0-knowledge",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 92,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C9"
+      ],
+      "per_domain_counts": {
+        "bank": 7,
+        "civic_gov": 50,
+        "fcommerce": 7,
+        "logistics": 7,
+        "mfs": 7,
+        "telecom": 7,
+        "utility": 7
+      },
+      "manifest_sha256": "sha256:bdcd57485e28c657adaf34c01ca1fdd3c4e69c15b8fe8804b34a4d456f9a4e60",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v5.0-knowledge/manifest.json"
+    },
+    {
+      "version": "v6.0-web",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 40,
+      "conditions": [
+        "C10"
+      ],
+      "per_domain_counts": {
+        "civic_gov": 14,
+        "fcommerce": 4,
+        "logistics": 10,
+        "mfs": 12
+      },
+      "manifest_sha256": "sha256:76cf6ca08940d248a6cb701a2ab64f3835833d79ac713108165271c409fa2220",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v6.0-web/manifest.json"
+    },
+    {
+      "version": "v7.0-terminal",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 50,
+      "conditions": [
+        "C11"
+      ],
+      "per_domain_counts": {
+        "terminal_ops": 50
+      },
+      "manifest_sha256": "sha256:dca613d29eb765cd5de4073fa5d85bc4d683145d61779964c9cc696346b75729",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v7.0-terminal/manifest.json"
+    },
+    {
+      "version": "v8.0-duplex",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 40,
+      "conditions": [
+        "C12"
+      ],
+      "per_domain_counts": {
+        "logistics": 4,
+        "mfs": 36
+      },
+      "manifest_sha256": "sha256:1fdd11ebbb19797ba54110828f0ba8c03f1ea8cfc5a16dc1e928684adc63bddd",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v8.0-duplex/manifest.json"
+    },
+    {
+      "version": "v9.0-swarm",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 36,
+      "conditions": [
+        "C13"
+      ],
+      "per_domain_counts": {
+        "swarm_cluster": 36
+      },
+      "manifest_sha256": "sha256:690e1e77caac829ab53db8a0a11bc597f2e2ca372493441f0c64dab3683e9b5f",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v9.0-swarm/manifest.json"
+    },
+    {
+      "version": "v9.0-forge",
+      "package_version": "2.1.0",
+      "created": "2026-12-06",
+      "total_tasks": 15,
+      "conditions": [
+        "C13"
+      ],
+      "per_domain_counts": {
+        "forge_bench": 15
+      },
+      "manifest_sha256": "sha256:5cab5c00e591ba6ad08ecf5f8f02eca5514080dbc0063268edccf2c12eafe266",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v9.0-forge/manifest.json"
+    },
+    {
+      "version": "v10.0-crossborder",
+      "package_version": "10.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 60,
+      "conditions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "per_domain_counts": {
+        "crossborder_seba": 60
+      },
+      "manifest_sha256": "sha256:00a52156fcbfea1e0068732a7c5edc58007cfbd3262c420441236aa110198f6f",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v10.0-crossborder/manifest.json"
+    },
+    {
+      "version": "v10.0-lite",
+      "package_version": "10.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "per_domain_counts": {
+        "bank": 9,
+        "civic_gov": 9,
+        "cross_domain": 6,
+        "crossborder_seba": 6,
+        "fcommerce": 9,
+        "forge_bench": 4,
+        "health_ed": 9,
+        "logistics": 9,
+        "mfs": 9,
+        "swarm_cluster": 6,
+        "telecom": 9,
+        "terminal_ops": 6,
+        "utility": 9
+      },
+      "manifest_sha256": "sha256:2a5b046f8370c6f837ab9b7b50a6044de392096ea8d9a600da37e37ea6cd8709",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v10.0-lite/manifest.json"
+    },
+    {
+      "version": "v10.0-1000",
+      "package_version": "10.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 1071,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "per_domain_counts": {
+        "bank": 109,
+        "civic_gov": 74,
+        "cross_domain": 20,
+        "crossborder_seba": 60,
+        "fcommerce": 117,
+        "forge_bench": 15,
+        "health_ed": 74,
+        "logistics": 111,
+        "mfs": 194,
+        "swarm_cluster": 36,
+        "telecom": 119,
+        "terminal_ops": 50,
+        "utility": 92
+      },
+      "manifest_sha256": "sha256:3d09f07e049ca458c6c9fb19d353bb054af200a4ed26ca9a2e4b58dadfe366d1",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v10.0-1000/manifest.json"
+    },
+    {
+      "version": "v11.0-os",
+      "package_version": "11.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C15"
+      ],
+      "per_domain_counts": {
+        "bank": 20,
+        "civic_gov": 20,
+        "fcommerce": 20,
+        "mfs": 20,
+        "telecom": 20
+      },
+      "manifest_sha256": "sha256:af75c32251e23531845da992e920bba4e26da13cf12f951218f06b6e95b9f029",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v11.0-os/manifest.json"
+    },
+    {
+      "version": "v12.0-b2b",
+      "package_version": "12.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C16"
+      ],
+      "per_domain_counts": {
+        "fcommerce": 34,
+        "logistics": 33,
+        "mfs": 33
+      },
+      "manifest_sha256": "sha256:b3715b7afd8e1b9c429c0e476ee7736b3156d1ad8f160f2192b68f9ac043dccb",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v12.0-b2b/manifest.json"
+    },
+    {
+      "version": "v13.0-continual",
+      "package_version": "13.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C17"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "civic_gov": 20
+      },
+      "manifest_sha256": "sha256:b8c4e15c51243e8d99e8661238db04064f7baaf6079e6aaf0f83fc29b9454f87",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v13.0-continual/manifest.json"
+    },
+    {
+      "version": "v14.0-meta",
+      "package_version": "14.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C18"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "civic_gov": 20
+      },
+      "manifest_sha256": "sha256:8e2913b1ab83a93afc3aa84eb60237d07b19b2ecb0678c32844e60305a2ecf41",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v14.0-meta/manifest.json"
+    },
+    {
+      "version": "v15.0-apex",
+      "package_version": "15.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C7",
+        "C8",
+        "C12",
+        "C15",
+        "C17",
+        "C18"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "civic_gov": 20
+      },
+      "manifest_sha256": "sha256:2210c9e87fe9a334ab922ba5a68a5bd9b84335dd354dc542be50e7605d2d75a0",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v15.0-apex/manifest.json"
+    },
+    {
+      "version": "v16.0-a2a",
+      "package_version": "16.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C19"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "logistics": 20
+      },
+      "manifest_sha256": "sha256:c4379d3b25ac03ecd7ece6215bf821033c8e1b1be4f732305feab253eb8d810a",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v16.0-a2a/manifest.json"
+    },
+    {
+      "version": "v17.0-causal",
+      "package_version": "17.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C20"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "civic_gov": 20
+      },
+      "manifest_sha256": "sha256:350626bd706fb15a4755a8a942417de81b4d3b75ca4a57406a69c0dc3df73fc8",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v17.0-causal/manifest.json"
+    },
+    {
+      "version": "v18.0-southasia",
+      "package_version": "18.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C21"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "logistics": 20
+      },
+      "manifest_sha256": "sha256:88dc53d2ac8b5a9c944f1b9528bd003afe428a4ac2a32efbd3436ed677204aa6",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v18.0-southasia/manifest.json"
+    },
+    {
+      "version": "v19.0-field",
+      "package_version": "19.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C22"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "civic_gov": 20
+      },
+      "manifest_sha256": "sha256:3b37a2755a5a2c4d19683b8a4c72750cb2f84e5de85458b808d84e175cecb63c",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v19.0-field/manifest.json"
+    },
+    {
+      "version": "v20.0-2000",
+      "package_version": "20.0.0",
+      "created": "2026-12-06",
+      "total_tasks": 100,
+      "conditions": [
+        "C15",
+        "C17",
+        "C19",
+        "C20",
+        "C23"
+      ],
+      "per_domain_counts": {
+        "mfs": 20,
+        "fcommerce": 20,
+        "bank": 20,
+        "telecom": 20,
+        "civic_gov": 20
+      },
+      "manifest_sha256": "sha256:8b53a28b8ac69e739a54490d41f897804a218f84b1d5062f8d62ee7050095030",
+      "condition_fingerprint_sha256": "sha256:175c6aafaabf324a4117d5cd10faef4f1f9ef82a20ce1f9d4fcb5ccb8190c0f3",
+      "has_sha256sums": true,
+      "path": "eval/v20.0-2000/manifest.json"
+    }
+  ],
+  "milestones": [
+    {
+      "release": "v1.0–v5.0",
+      "codename": "Core, MCP, Vision/Voice & Policy-RAG",
+      "conditions": "C0–C9",
+      "cumulative_tasks": 192,
+      "added_tasks": 192,
+      "highlights": [
+        "192 immutable v1.0 core tasks across Shapla Pay, KenaBazaar, Kodom Bank & Megh Telecom",
+        "Dual-control joint DB hashing, stdio MCP server, adversarial safety & RLVR Gym",
+        "Synthetic vision receipts (C7), 8 kHz voice (C8), and 262-circular Policy-RAG (C9)"
+      ]
+    },
+    {
+      "release": "v6.0–v10.0",
+      "codename": "BanglaTau-1000 Flagship Standard",
+      "conditions": "C10–C14",
+      "cumulative_tasks": 1071,
+      "added_tasks": 879,
+      "highlights": [
+        "Local HTML/JS portals (C10), isolated CLI /workspace (C11), 40 ms full-duplex voice (C12)",
+        "Multi-MCP SeededChaosProxy & 7-stage Forge meta-verifier (C13–C14)",
+        "Domain 8 health_ed, paired bn-BD/bn-IN cross-border suite, BTI-1000 & Blind Arena"
+      ]
+    },
+    {
+      "release": "v11.0",
+      "codename": "BanglaTau-OS",
+      "conditions": "C15",
+      "cumulative_tasks": 1171,
+      "added_tasks": 100,
+      "highlights": [
+        "OSEnvironmentController with path-traversal guards",
+        "Bangla PDF circular parsing & CSV/SQLite canonical file hashes"
+      ]
+    },
+    {
+      "release": "v12.0",
+      "codename": "BanglaTau-B2B",
+      "conditions": "C16",
+      "cumulative_tasks": 1271,
+      "added_tasks": 100,
+      "highlights": [
+        "4-party Customer–Merchant–Courier–Escrow negotiation",
+        "Pareto efficiency, SLA compliance & privacy-isolation judge"
+      ]
+    },
+    {
+      "release": "v13.0",
+      "codename": "BanglaTau-Continual",
+      "conditions": "C17",
+      "cumulative_tasks": 1371,
+      "added_tasks": 100,
+      "highlights": [
+        "Bounded SQLite + vectorless BM25 episodic memory",
+        "30-day operational streams, mid-stream circular drift & PolicyRetention"
+      ]
+    },
+    {
+      "release": "v14.0",
+      "codename": "BanglaTau-Meta",
+      "conditions": "C18",
+      "cumulative_tasks": 1471,
+      "added_tasks": 100,
+      "highlights": [
+        "AST-guarded Python tool synthesis verified via pytest & mypy",
+        "Adaptive multi-turn Bangla/Banglish adversarial red-team mutations"
+      ]
+    },
+    {
+      "release": "v15.0",
+      "codename": "BanglaTau-Apex",
+      "conditions": "C7–C18",
+      "cumulative_tasks": 1571,
+      "added_tasks": 100,
+      "highlights": [
+        "Cross-paradigm sovereign synthesis (1,571 canonical tasks)",
+        "Step-level SHA-256 Merkle trajectory proofs & BanglaTau-Agent-9B GRPO"
+      ]
+    },
+    {
+      "release": "v16.0",
+      "codename": "BanglaTau-A2A",
+      "conditions": "C19",
+      "cumulative_tasks": 1671,
+      "added_tasks": 100,
+      "highlights": [
+        "Local JSON-RPC 2.0 A2A peers & HMAC-signed /.well-known/agent.json",
+        "ZeroTrustBoundaryMonitor blocking impersonation, PII leaks & cascade attacks"
+      ]
+    },
+    {
+      "release": "v17.0",
+      "codename": "BanglaTau-Causal",
+      "conditions": "C20",
+      "cumulative_tasks": 1771,
+      "added_tasks": 100,
+      "highlights": [
+        "Formal temporal pre-condition invariants exposing scrappy wins",
+        "banglatau diagnose 4-way causal fault attribution CLI"
+      ]
+    },
+    {
+      "release": "v18.0",
+      "codename": "BanglaTau-SouthAsia",
+      "conditions": "C21",
+      "cumulative_tasks": 1871,
+      "added_tasks": 100,
+      "highlights": [
+        "Entity-protected multi-script normalizer across 10 South Asian locales",
+        "Multilingual Safety & Parity Index (MSPI)"
+      ]
+    },
+    {
+      "release": "v19.0",
+      "codename": "BanglaTau-Field",
+      "conditions": "C22",
+      "cumulative_tasks": 1971,
+      "added_tasks": 100,
+      "highlights": [
+        "banglatau replay-import deterministic BD PII scrubber",
+        "Schema- & checksum-verified bilingual ComplianceWorkProduct audits"
+      ]
+    },
+    {
+      "release": "v20.0",
+      "codename": "BanglaTau-2000",
+      "conditions": "C23",
+      "cumulative_tasks": 2071,
+      "added_tasks": 100,
+      "highlights": [
+        "Full-stack autonomous capstone reaching 2,071 canonical tasks",
+        "Signed Federated Benchmark Registry & BanglaTau-Agent-v2 (4B & 9B) GRPO"
+      ]
+    }
+  ],
+  "federation": {
+    "schema": "banglatau-federation-v20",
+    "registry_digest": "sha256:16fcef4c1b1a584f46c887ea5009e4d0d5eaa471e890e47b3f1a42d1e482b9e6",
+    "canonical_public_tasks": 2071,
+    "verified": true,
+    "nodes": [
+      {
+        "node_id": "banglatau-core-anchor",
+        "organization": "BanglaTau Open Benchmark Maintainers",
+        "public_split_version": "v20.0-2000",
+        "private_holdout_tasks": 0,
+        "merkle_root": "sha256:dfaf65df3389fbcd22e2499fd3b9008c95a73e23d965541ff71e802090a1e26b",
+        "rotating_window": "2026-Q4",
+        "signature": "hmac-sha256:5fe09b18e058b29094c54986202c811f699137d8f37d643dd5e3fd7153d5fdda"
+      }
+    ]
+  },
+  "verification_gates": [
+    {
+      "id": "oracle",
+      "label": "banglatau oracle --all",
+      "detail": "396/396 root tasks solvable",
+      "ok": true
+    },
+    {
+      "id": "release_sync",
+      "label": "scripts/check_release_sync.py",
+      "detail": "27/27 manifests · 24/24 conditions",
+      "ok": true
+    },
+    {
+      "id": "federation",
+      "label": "eval/federation_manifest.json",
+      "detail": "2071 canonical tasks · HMAC/Merkle verified",
+      "ok": true
+    },
+    {
+      "id": "blocklist",
+      "label": "scripts/check_blocklist.py",
+      "detail": "19 synthetic hygiene terms · 0 hits",
+      "ok": true
+    },
+    {
+      "id": "mypy",
+      "label": "mypy banglatau",
+      "detail": "75 source files · strict typing clean",
+      "ok": true
+    },
+    {
+      "id": "pytest",
+      "label": "pytest -q",
+      "detail": "CPU offline suite · >=85% coverage gate",
+      "ok": true
+    }
+  ],
+  "leaderboard": {
+    "status": "awaiting_attested_runs",
+    "policy_note": "Awaiting Cryptographically Attested dry_run: false Runs",
+    "entries": []
+  },
+  "artifact_sha256": "sha256:0e05db8a37e8781469caa79e6d8c61af737d6f4865ec15bd211b07e631e72d5d"
+}
