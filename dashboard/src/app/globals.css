@@ -145,6 +145,14 @@ body {
   animation: scanline-glide 11s linear infinite;
 }
 
+[data-motion="reduced"] .shimmer-text,
+[data-motion="reduced"] .animate-border-beam,
+[data-motion="reduced"] .animate-marquee-left,
+[data-motion="reduced"] .animate-marquee-right,
+[data-motion="reduced"] .animate-scanline {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shimmer-text,
   .animate-border-beam,

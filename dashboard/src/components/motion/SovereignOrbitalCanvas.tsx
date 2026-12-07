@@ -201,20 +201,23 @@ export function SovereignOrbitalCanvas() {
       ctx.clearRect(0, 0, width, height);
       const cx = width / 2;
       const cy = height / 2;
-      const focal = Math.min(width, height) * 0.95;
-      const camZ = 370;
+      const minDim = Math.min(width, height);
+      const focal = minDim * 0.88;
+      const camZ = 380;
+      const ringScale = Math.min(1, minDim / 300);
 
       // Subtle latitude / longitude wireframe rings
       ctx.save();
       ctx.strokeStyle = "rgba(0, 106, 78, 0.11)";
       ctx.lineWidth = 1;
       for (const ringR of [78, 118, 134]) {
+        const sr = ringR * ringScale;
         ctx.beginPath();
-        ctx.ellipse(cx, cy, ringR, ringR * 0.38, rotY * 0.35, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, sr, sr * 0.38, rotY * 0.35, 0, Math.PI * 2);
         ctx.stroke();
       }
       ctx.beginPath();
-      ctx.arc(cx, cy, 132, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 132 * ringScale, 0, Math.PI * 2);
       ctx.strokeStyle = "rgba(194, 109, 45, 0.16)";
       ctx.setLineDash([4, 6]);
       ctx.stroke();

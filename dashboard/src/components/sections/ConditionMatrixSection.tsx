@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Copy, Check, X, Layers, Terminal, Database } from "lucide-react";
 import type { ConditionSpec, ObservatoryPayload } from "@/types/observatory";
@@ -122,6 +122,17 @@ export function ConditionMatrixSection({
   const { langMode, showToast, emitSpark } = useObservatoryUI();
   const [category, setCategory] = useState<string>("All");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!selectedConditionId) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onSelectCondition(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedConditionId, onSelectCondition]);
 
   const filtered = useMemo(() => {
     if (category === "All") return data.conditions;
@@ -275,6 +286,9 @@ export function ConditionMatrixSection({
             className="fixed inset-0 z-50 flex justify-end bg-[#0F1E1A]/35 backdrop-blur-sm"
           >
             <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Condition Inspector ${activeCondition.id}`}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

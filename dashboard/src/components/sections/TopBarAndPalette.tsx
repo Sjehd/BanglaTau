@@ -112,10 +112,11 @@ export function TopBarAndPalette({
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#006A4E]/25 bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#0F1E1A] shadow-xs transition hover:border-[#006A4E] hover:text-[#006A4E]"
+              aria-label="Open Command Palette (Command + K)"
+              className="inline-flex items-center gap-1 rounded-full border border-[#006A4E]/25 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-[#0F1E1A] shadow-xs transition hover:border-[#006A4E] hover:text-[#006A4E]"
             >
               <Command className="h-3.5 w-3.5 text-[#006A4E]" />
-              <span>⌘K</span>
+              <span>K</span>
             </button>
           </div>
         </div>
@@ -132,6 +133,9 @@ export function TopBarAndPalette({
             className="fixed inset-0 z-50 flex items-start justify-center bg-[#0F1E1A]/40 px-4 pt-20 backdrop-blur-md"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command Palette"
               initial={{ opacity: 0, scale: 0.96, y: -12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -12 }}
@@ -211,7 +215,7 @@ export function TopBarAndPalette({
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
-            className="fixed right-5 bottom-5 z-50 rounded-xl border border-[#006A4E]/40 bg-[#006A4E] px-4 py-2.5 font-mono text-xs text-white shadow-xl"
+            className="fixed right-5 bottom-5 z-50 rounded-xl border border-[#006A4E]/40 bg-[#006A4E] px-4 py-2.5 font-mono text-xs text-white shadow-xl md:bottom-20"
           >
             {toastMessage}
           </motion.div>

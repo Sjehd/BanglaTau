@@ -30,6 +30,10 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const sparkCounter = useRef<number>(1);
 
   useEffect(() => {
+    document.documentElement.dataset.motion = motionMode;
+  }, [motionMode]);
+
+  useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches) {
       setMotionMode("reduced");
