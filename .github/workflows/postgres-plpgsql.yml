@@ -1,0 +1,70 @@
+name: Postgres PLpgSQL
+
+on:
+  push:
+    paths:
+      - 'supabase/**'
+      - 'banglatau/observatory_db.py'
+      - 'tests/test_plpgsql_observatory.py'
+      - '.github/workflows/postgres-plpgsql.yml'
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'banglatau/observatory_db.py'
+      - 'tests/test_plpgsql_observatory.py'
+      - '.github/workflows/postgres-plpgsql.yml'
+
+jobs:
+  plpgsql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: banglatau
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d banglatau"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Apply migrations (001..003)
+        env:
+          PGPASSWORD: postgres
+        run: |
+          set -euo pipefail
+          for f in supabase/migrations/001_observatory_core.sql supabase/migrations/002_plpgsql_rpcs.sql supabase/migrations/003_plpgsql_triggers_and_rollback.sql; do
+            echo "Applying $f"
+            psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d banglatau -f "$f"
+          done
+
+      - name: Run PL/pgSQL verification suite
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d banglatau -f supabase/tests/verify_plpgsql.sql
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run Python observatory DB tests
+        run: |
+          uv sync --frozen --no-dev
+          uv run pytest tests/test_plpgsql_observatory.py -v

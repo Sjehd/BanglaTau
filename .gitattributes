@@ -1,3 +1,14 @@
 * text=auto eol=lf
 *.jsonl text eol=lf
 *.json text eol=lf
+
+# Make embedded SQL schemas & DuckDB analytical views visible in GitHub language stats
+*.sql linguist-detectable=true
+sql/schemas/*.sql linguist-language=SQL
+sql/views/*.sql linguist-language=SQL
+supabase/migrations/*.sql linguist-language=PLpgSQL
+supabase/tests/*.sql linguist-language=PLpgSQL
+
+# Keep auto-generated research & dashboard data out of language stats and PR diffs
+paper/generated/** linguist-generated=true
+dashboard/public/data/** linguist-generated=true
