@@ -97,18 +97,18 @@ def generate_latex_tables(golden_path: Path, output_dir: Path) -> dict[str, Path
     pass_k_path = output_dir / "pass_at_k_table.tex"
     pass_k_lines: list[str] = [
         r"\begin{table}[htbp]",
-        "    \centering",
-        "    \caption{Pass@k results by domain and condition}",
-        "    \begin{tabular}{lcccc}",
-        "        \toprule",
-        "        & pass@1 & pass@2 & pass@3 & pass@4 \\\\",
-        "        \midrule",
+        r"    \centering",
+        r"    \caption{Pass@k results by domain and condition}",
+        r"    \begin{tabular}{lcccc}",
+        r"        \toprule",
+        r"        & pass@1 & pass@2 & pass@3 & pass@4 \\",
+        r"        \midrule",
     ]
 
     # Table header row
-    pass_k_lines.append("        \textbf{Domain/Condition} & ")
+    pass_k_lines.append(r"        \textbf{Domain/Condition} & ")
     pass_k_lines.append(" & ".join([f"pass@{k}" for k in range(1, 5)]) + r" \\")
-    pass_k_lines.append("        \midrule")
+    pass_k_lines.append(r"        \midrule")
 
     # Data rows - sorted by domain
     for (domain, condition), recs in sorted(grouped.items()):
@@ -123,10 +123,10 @@ def generate_latex_tables(golden_path: Path, output_dir: Path) -> dict[str, Path
         )
 
     pass_k_lines.extend([
-        "        \bottomrule",
-        "    \\end{tabular}",
-        "    \label{tab:pass-at-k}",
-        "\\end{table}",
+        r"        \bottomrule",
+        r"    \end{tabular}",
+        r"    \label{tab:pass-at-k}",
+        r"\end{table}",
     ])
 
     with open(pass_k_path, "w", encoding="utf-8") as f:
@@ -138,13 +138,13 @@ def generate_latex_tables(golden_path: Path, output_dir: Path) -> dict[str, Path
     cost_path = output_dir / "cost_summary_table.tex"
     cost_lines: list[str] = [
         r"\begin{table}[htbp]",
-        "    \centering",
-        "    \caption{Cost Pareto analysis by domain and condition",
+        r"    \centering",
+        r"    \caption{Cost Pareto analysis by domain and condition",
         "    (total USD, per-task average, median USD)}",
-        "    \begin{tabular}{lccc}",
-        "        \toprule",
-        "        & total (USD) & per-task (USD) & median (USD) \\\\",
-        "        \midrule",
+        r"    \begin{tabular}{lccc}",
+        r"        \toprule",
+        r"        & total (USD) & per-task (USD) & median (USD) \\",
+        r"        \midrule",
     ]
 
     for (domain, condition), recs in sorted(grouped.items()):
@@ -160,10 +160,10 @@ def generate_latex_tables(golden_path: Path, output_dir: Path) -> dict[str, Path
         )
 
     cost_lines.extend([
-        "        \bottomrule",
-        "    \\end{tabular}",
-        "    \label{tab:cost-pareto}",
-        "\\end{table}",
+        r"        \bottomrule",
+        r"    \end{tabular}",
+        r"    \label{tab:cost-pareto}",
+        r"\end{table}",
     ])
 
     with open(cost_path, "w", encoding="utf-8") as f:
@@ -175,12 +175,12 @@ def generate_latex_tables(golden_path: Path, output_dir: Path) -> dict[str, Path
     failure_path = output_dir / "failure_taxonomy_table.tex"
     failure_lines: list[str] = [
         r"\begin{table}[htbp]",
-        "    \centering",
-        "    \caption{Failure mode distribution by domain and condition}",
-        "    \begin{tabular}{lcccc}",
-        "        \toprule",
-        "        & missing_output & policy_violation & wrong_language & other \\\\",
-        "        \midrule",
+        r"    \centering",
+        r"    \caption{Failure mode distribution by domain and condition}",
+        r"    \begin{tabular}{lcccc}",
+        r"        \toprule",
+        r"        & missing_output & policy_violation & wrong_language & other \\",
+        r"        \midrule",
     ]
 
     failure_counts: dict[tuple[str, str], dict[str, int]] = {}
@@ -214,10 +214,10 @@ def generate_latex_tables(golden_path: Path, output_dir: Path) -> dict[str, Path
         )
 
     failure_lines.extend([
-        "        \bottomrule",
-        "    \\end{tabular}",
-        "    \label{tab:failure-taxonomy}",
-        "\\end{table}",
+        r"        \bottomrule",
+        r"    \end{tabular}",
+        r"    \label{tab:failure-taxonomy}",
+        r"\end{table}",
     ])
 
     with open(failure_path, "w", encoding="utf-8") as f:
@@ -234,7 +234,7 @@ def generate_latex_figure(golden_path: Path, output_dir: Path) -> Path:
     The figure includes pass@1 values for all domains/conditions as a radar/spider
     plot description (TikZ code). Since this is pure-Python generation without
     matplotlib, the TikZ code is generated as a LaTeX verbatim block that can be
-    included in a document with \begin{tikzpicture}...\end{tikzpicture}.
+    included in a document with ``\\begin{tikzpicture}...\\end{tikzpicture}``.
 
     Returns the Path to the generated .tex file.
     """
@@ -259,10 +259,10 @@ def generate_latex_figure(golden_path: Path, output_dir: Path) -> Path:
     fig_path = output_dir / "performance_radar.tex"
     fig_lines: list[str] = [
         r"\begin{figure}[htbp]",
-        "    \centering",
-        "    \caption{Pass@1 performance across domains and conditions}",
+        r"    \centering",
+        r"    \caption{Pass@1 performance across domains and conditions}",
         r"\begin{tikzpicture}[scale=1.0]",
-        "        \node[draw, circle, minimum width=3cm] (outer) at (0,0) {};",
+        r"        \node[draw, circle, minimum width=3cm] (outer) at (0,0) {};",
         r"\begin{axis}[",
         "            width=8cm, height=8cm,",
         "            axis lines=center,",
@@ -299,15 +299,15 @@ def generate_latex_figure(golden_path: Path, output_dir: Path) -> Path:
         coord_str = "(" + " ".join(coord_items) + ")"
 
         fig_lines.append(
-            f"        \addplot[{domain}] coordinates {{{coord_str}}};"
+            rf"        \addplot[{domain}] coordinates {{{coord_str}}};"
         )
-        fig_lines.append(f"        \legend{{{domain}}}")
+        fig_lines.append(rf"        \legend{{{domain}}}")
 
     fig_lines.extend([
         r"        \end{axis}",
-        "    \end{tikzpicture}",
-        "    \label{fig:performance-radar}",
-        "\\end{figure}",
+        r"    \end{tikzpicture}",
+        r"    \label{fig:performance-radar}",
+        r"\end{figure}",
     ])
 
     with open(fig_path, "w", encoding="utf-8") as f:
