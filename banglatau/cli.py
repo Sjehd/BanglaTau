@@ -370,6 +370,15 @@ def cmd_export_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+
+
+def cmd_publish(args: argparse.Namespace) -> int:
+    from banglatau.observatory_db import ObservatoryPublisher
+
+    publisher = ObservatoryPublisher()
+    result = publisher.publish_run(Path(args.run_dir), dry_run=bool(args.dry_run))
+    _print_json(result.as_dict())
+    return 0 if result.ok else 1
 def cmd_serve_mcp(args: argparse.Namespace) -> int:
     from banglatau.mcp_server import serve_stdio
 
@@ -795,6 +804,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_art = sub.add_parser("artifacts", help="generate LaTeX and BibTeX research artifacts")
     p_art.add_argument("--out", default="artifacts", help="output directory")
     p_art.set_defaults(func=cmd_artifacts)
+
+    p_pub = sub.add_parser(
+        "publish",
+        help="publish a verified run to Observatory DB (Supabase RPC) or write a local dry-run payload",
+    )
+    p_pub.add_argument("--run-dir", required=True, help="Run directory containing provenance.json and *.jsonl trajectories")
+    p_pub.add_argument("--dry-run", action="store_true", help="Do not call Supabase; write local payload only")
+    p_pub.set_defaults(func=cmd_publish)
 
     return parser
 
