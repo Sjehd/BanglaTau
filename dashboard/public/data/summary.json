@@ -1,0 +1,37 @@
+{
+  "total_records": 59,
+  "by_model_domain_condition": {},
+  "pass_at_k": {
+    "mfs/C0": {
+      "n_tasks": 58,
+      "passed": 0,
+      "pass^1": 0.0,
+      "pass^2": 0.0,
+      "pass^3": 0.0,
+      "pass^4": 0.0
+    },
+    "mfs/C2": {
+      "n_tasks": 1,
+      "passed": 0,
+      "pass^1": 0.0,
+      "pass^2": 0.0,
+      "pass^3": 0.0,
+      "pass^4": 0.0
+    }
+  },
+  "cost_summary": {
+    "mfs/C0": {
+      "n_episodes": 58,
+      "total_usd": 0.0,
+      "cost_per_task": 0.0,
+      "median_usd": 0.0
+    },
+    "mfs/C2": {
+      "n_episodes": 1,
+      "total_usd": 0.0,
+      "cost_per_task": 0.0,
+      "median_usd": 0.0
+    }
+  },
+  "failure_distribution": {}
+}

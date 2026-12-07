@@ -1,0 +1,15 @@
+{
+  "aliases": {
+    "gpt-4": "gpt-4o",
+    "gpt-3.5": "gpt-35-turbo",
+    "claude": "claude-3-sonnet",
+    "gemini": "gemini-1.5-flash"
+  },
+  "deprecated": ["gpt-4-32k", "gpt-4-turbo-1106"],
+  "notes": [
+    "Always resolve aliases before dispatching to pricing or upstream.",
+    "Deprecated models return HTTP 404 with X-BanglaTau-Diagnostic header.",
+    "When BANGLATAU_PROXY_URL is unset, the proxy still accepts requests",
+    "but routes to the pure-Python fallback (banglatau/proxy.py)."
+  ]
+}

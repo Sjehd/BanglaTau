@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  offline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["offline"]
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./results:/workspace/results:rw
+    command: ["uv", "run", "banglatau", "oracle", "--all"]
+
+  eval:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["eval"]
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - BANGLATAU_PROXY_URL=${BANGLATAU_PROXY_URL:-}
+    command: ["uv", "run", "banglatau", "oracle", "--all"]

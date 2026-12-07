@@ -480,6 +480,63 @@ def cmd_export_hf(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_proxy(args: argparse.Namespace) -> int:
+    import json
+    import os
+    import sys
+
+    from banglatau.proxy import (
+        BudgetExceededError,
+        BudgetTracker,
+        proxy_request,
+        set_budget_tracker,
+    )
+
+    upstream = args.upstream_url or os.environ.get("BANGLATAU_PROXY_URL", "")
+    budget = args.budget
+    model = args.model
+
+    if not upstream and not model:
+        print("Usage: banglatau proxy [--upstream-url URL] [--model MODEL] [--budget USD]")
+        print("\nOptions:")
+        print("  --upstream-url  Proxy base URL")
+        print("  --model         Model name for pricing")
+        print("  --budget        USD budget cap")
+        return 0
+
+    if budget is not None:
+        from banglatau.proxy import BudgetTracker, set_budget_tracker
+        tracker = BudgetTracker(cap_usd=budget)
+        set_budget_tracker(tracker)
+
+    if args.command == "oracle":
+        print(f"Proxy mode: upstream={upstream or 'default'}, model={model or 'default'}, budget=${budget or 0}")
+        return 0
+
+    payload = {}
+    if args.prompt:
+        payload["messages"] = [{"role": "user", "content": args.prompt}]
+    if args.model:
+        payload["model"] = args.model
+
+    try:
+        result = proxy_request(
+            endpoint="/v1/chat/completions",
+            payload=payload,
+            upstream_url=upstream,
+            model=model or "",
+            budget_usd=budget or 0.0,
+        )
+        print(json.dumps(result, indent=2))
+        return 0
+    except BudgetExceededError as e:
+        print(f"BudgetExceededError: {e}", file=sys.stderr)
+        return 5
+    except Exception as e:
+        print(f"Proxy error: {e}", file=sys.stderr)
+        return 1
+
+
 def _hf_card(total: int) -> str:
     return (
         "---\n"
@@ -523,6 +580,24 @@ def cmd_replay_import(args: argparse.Namespace) -> int:
             "output_path": str(args.out) if args.out else None,
         }
     )
+    return 0
+
+
+def cmd_artifacts(args: argparse.Namespace) -> int:
+    """Generate LaTeX and BibTeX research artifacts."""
+    from banglatau.artifacts import generate_all_artifacts
+
+    output_dir = Path(args.out) if args.out else Path("artifacts")
+
+    if not output_dir.exists():
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+    generated = generate_all_artifacts(Path("tests/golden_fixtures.jsonl"), output_dir)
+
+    print(f"Generated {len(generated)} artifact files:")
+    for name, path in generated.items():
+        print(f"  - {name}: {path}")
+
     return 0
 
 
@@ -708,6 +783,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_ri.add_argument("--input", required=True, help="path to raw support logs JSONL")
     p_ri.add_argument("--out", default=None, help="optional output JSONL path")
     p_ri.set_defaults(func=cmd_replay_import)
+
+
+    p_proxy = sub.add_parser("proxy", help="run eval proxy with budget-guided routing")
+    p_proxy.add_argument("--upstream-url", default=None, help="Proxy base URL (overrides BANGLATAU_PROXY_URL)")
+    p_proxy.add_argument("--model", default=None, help="Model name for pricing")
+    p_proxy.add_argument("--budget", type=float, default=None, help="USD budget cap")
+    p_proxy.add_argument("--prompt", default=None, help="Prompt to send to model")
+    p_proxy.set_defaults(func=cmd_proxy)
+
+    p_art = sub.add_parser("artifacts", help="generate LaTeX and BibTeX research artifacts")
+    p_art.add_argument("--out", default="artifacts", help="output directory")
+    p_art.set_defaults(func=cmd_artifacts)
 
     return parser
 

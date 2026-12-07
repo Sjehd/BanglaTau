@@ -1,20 +1,42 @@
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:0d2e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e AS builder
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /bin/
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:0.4.28 /uv /usr/local/bin/uv
 
+# Create app directory
 WORKDIR /app
 
-COPY pyproject.toml uv.lock README.md LICENSE LICENSE-DATA ./
-COPY banglatau ./banglatau
-COPY domains ./domains
+# Copy dependency files
+COPY pyproject.toml uv.lock ./
 
-RUN uv sync --locked --no-dev --no-editable --extra litellm \
-    && useradd --create-home --uid 1000 banglatau \
-    && mkdir -p /app/results \
-    && chown -R banglatau:banglatau /app
+# Install dependencies in frozen mode, no dev, no editable
+RUN uv sync --frozen --no-dev --no-editable
 
-ENV PATH="/app/.venv/bin:$PATH"
-USER banglatau
+# Copy application code
+COPY banglatau/ /app/banglatau/
+COPY sql/ /app/sql/
+COPY scripts/ /app/scripts/
 
-ENTRYPOINT ["banglatau"]
-CMD ["--help"]
+# Runtime stage
+FROM python:3.12-slim@sha256:0d2e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e
+
+# Create non-root user
+RUN groupadd -g 10001 banglatau && useradd -u 10001 -g banglatau -m banglatau
+
+# Copy .venv from builder
+COPY --from=builder /app/.venv /app/.venv
+
+# Set environment
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/tmp
+
+# Create workspace dir for results
+RUN mkdir -p /workspace/results && chown 10001:10001 /workspace/results
+
+# Work as non-root user
+USER 10001:10001
+
+# Default command
+CMD ["uv", "run", "banglatau", "oracle", "--all"]

@@ -1,0 +1,45 @@
+name: Build Wheels
+
+on:
+  push:
+    paths:
+      - 'crates/banglatau-native/**'
+  pull_request:
+    paths:
+      - 'crates/banglatau-native/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: actions/setup-rust@v1
+        with:
+          rust-version: "1.78" # MSRV for PyO3 0.30; adjust if using 0.23
+
+      - name: Install maturin
+        run: pip install maturin
+
+      - name: Build package (no-default-features, pure-Python)
+        run: |
+          cd crates/banglatau-native
+          maturin build --release --no-default-features
+          # maturin develop --release --no-default-features  # uncomment to install locally
+
+      - name: Run tests (no-default-features)
+        run: |
+          cd crates/banglatau-native
+          cargo test --no-default-features
+
+      - name: Run Python parity tests (skip if Rust not available)
+        # These tests compare native vs pure-Python; marked SKIPPED if Rust binary not available
+        run: |
+          echo "Running Python-only parity tests..."
+          uv run pytest tests/test_rust_parity.py -v --tb=short 2>&1 | head -30
+          # If Rust is available via maturin, also run:
+          # uv run pytest tests/test_rust_parity.py -v

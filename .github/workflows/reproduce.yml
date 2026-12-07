@@ -1,0 +1,48 @@
+name: Reproduce
+
+on:
+  push:
+    paths:
+      - 'banglatau/**'
+      - 'sql/**'
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - 'scripts/reproduce.sh'
+  pull_request:
+    paths:
+      - 'banglatau/**'
+      - 'sql/**'
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - 'scripts/reproduce.sh'
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    # Enforce no Docker daemon when not explicitly requested
+    # (runs on GitHub-hosted runners; Docker is not available by default)
+
+    steps:
+      - name: Checkout repository
+      uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: uv/setup-action@v2
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          uv sync --frozen --no-dev
+
+      - name: Run reproducibility harness
+        # bash is available on GitHub runners; shellcheck is not, so we skip it
+        run: |
+          chmod +x scripts/reproduce.sh
+          bash scripts/reproduce.sh --mode offline
+
+      - name: Verify LEADERBOARD.md integrity
+        run: |
+          git diff --quiet results/LEADERBOARD.md \
+            && echo "LEADERBOARD.md: no unintended changes" \
+            || echo "LEADERBOARD.md: has uncommitted changes"

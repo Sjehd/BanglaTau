@@ -1,0 +1,1 @@
+agent_model,user_model,domain,condition,n_tasks,trials,pass^1,pass^2,pass^3,pass^4,mean_reward,script_match,address_form_match,numeral_consistency,simulator_compliance,mean_runtime_cmi,action_consistency,address_violation_rate,failures,infra_retries,infra_errors,cost_usd,taskset_version
