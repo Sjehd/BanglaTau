@@ -58,5 +58,14 @@ func (c *DiskCache) Get(key string) (string, bool) {
 // Put stores a response in the cache.
 func (c *DiskCache) Put(key string, response string) {
 	path := filepath.Join(c.dir, key+".json")
-	_ = os.WriteFile(path, []byte(`{"response":`+json.Quote(response)+`, "time":`+fmt.Sprintf("%f", time.Now().Unix())+`}`), 0644)
+	payload, err := json.Marshal(struct {
+		Response string  `json:"response"`
+		Time     float64 `json:"time"`
+	}{
+		Response: response,
+		Time:     float64(time.Now().Unix()),
+	})
+	if err == nil {
+		_ = os.WriteFile(path, payload, 0644)
+	}
 }

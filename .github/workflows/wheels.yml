@@ -4,9 +4,13 @@ on:
   push:
     paths:
       - 'crates/banglatau-native/**'
+      - 'tests/test_rust_parity.py'
+      - '.github/workflows/wheels.yml'
   pull_request:
     paths:
       - 'crates/banglatau-native/**'
+      - 'tests/test_rust_parity.py'
+      - '.github/workflows/wheels.yml'
 
 jobs:
   build:
@@ -18,28 +22,23 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Rust
-        uses: actions/setup-rust@v1
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v4
         with:
-          rust-version: "1.78" # MSRV for PyO3 0.30; adjust if using 0.23
+          enable-cache: true
 
-      - name: Install maturin
-        run: pip install maturin
-
-      - name: Build package (no-default-features, pure-Python)
+      - name: Install Python dependencies
         run: |
-          cd crates/banglatau-native
-          maturin build --release --no-default-features
-          # maturin develop --release --no-default-features  # uncomment to install locally
+          uv python install 3.12
+          uv sync --locked --extra dev --python 3.12
 
-      - name: Run tests (no-default-features)
+      - name: Run Rust unit tests (no-default-features)
+        working-directory: crates/banglatau-native
         run: |
-          cd crates/banglatau-native
           cargo test --no-default-features
 
-      - name: Run Python parity tests (skip if Rust not available)
-        # These tests compare native vs pure-Python; marked SKIPPED if Rust binary not available
+      - name: Run Python parity tests
         run: |
-          echo "Running Python-only parity tests..."
-          uv run pytest tests/test_rust_parity.py -v --tb=short 2>&1 | head -30
-          # If Rust is available via maturin, also run:
-          # uv run pytest tests/test_rust_parity.py -v
+          uv run --no-sync pytest tests/test_rust_parity.py -v --tb=short

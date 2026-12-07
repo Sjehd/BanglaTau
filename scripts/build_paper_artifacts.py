@@ -55,6 +55,7 @@ def build_paper_artifacts(
     *,
     results_path: Path = ROOT / "results",
     out_dir: Path = ROOT / "paper" / "generated",
+    monograph_path: Path = ROOT / "paper" / "main.tex",
 ) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     entries = collect_results(results_path, validate_provenance=True)
@@ -202,21 +203,50 @@ All brands, citizen records, meter/parcel IDs, medical scheduling records, and r
 \\bibliography{{references}}
 \\end{{document}}
 """
-    (ROOT / "paper" / "main.tex").write_text(monograph_tex, encoding="utf-8")
+    monograph_path.parent.mkdir(parents=True, exist_ok=True)
+    monograph_path.write_text(monograph_tex, encoding="utf-8")
     return {
         "verified_entries": len(entries),
         "status": status,
         "total_domain_tasks": tot_tasks,
-        "monograph": str(ROOT / "paper" / "main.tex"),
+        "monograph": str(monograph_path),
         "out_dir": str(out_dir),
     }
+
+
+def check_paper_artifacts(
+    *,
+    results_path: Path = ROOT / "results",
+    out_dir: Path = ROOT / "paper" / "generated",
+    monograph_path: Path = ROOT / "paper" / "main.tex",
+) -> list[str]:
+    import tempfile
+
+    diffs: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_root = Path(tmp)
+        tmp_out = tmp_root / "generated"
+        tmp_mono = tmp_root / "main.tex"
+        build_paper_artifacts(results_path=results_path, out_dir=tmp_out, monograph_path=tmp_mono)
+        for gen_file in sorted(tmp_out.iterdir()):
+            target = out_dir / gen_file.name
+            if not target.is_file() or target.read_text(encoding="utf-8") != gen_file.read_text(encoding="utf-8"):
+                diffs.append(str(target.relative_to(ROOT)))
+        if not monograph_path.is_file() or monograph_path.read_text(encoding="utf-8") != tmp_mono.read_text(encoding="utf-8"):
+            diffs.append(str(monograph_path.relative_to(ROOT)))
+    return diffs
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build paper tables & LaTeX monograph from verified results/")
     ap.add_argument("--results", default=str(ROOT / "results"))
     ap.add_argument("--out", "--out-dir", dest="out", default=str(ROOT / "paper" / "generated"))
+    ap.add_argument("--check", action="store_true", help="Exit non-zero if committed paper artifacts are stale")
     args = ap.parse_args()
+    if args.check:
+        stale = check_paper_artifacts(results_path=Path(args.results), out_dir=Path(args.out))
+        print(json.dumps({"ok": not stale, "stale": stale}, indent=2))
+        return 1 if stale else 0
     summary = build_paper_artifacts(results_path=Path(args.results), out_dir=Path(args.out))
     print(json.dumps(summary, indent=2))
     return 0

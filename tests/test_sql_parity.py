@@ -1,22 +1,23 @@
-"""DuckDB parity test suite.
+"""Commit 5: Numeric Parity & End-to-End Verification for Phase 1A.
 
-Verifies that DuckDB views (pass_at_k, cost_pareto, failure_taxonomy,
-condition_matrix) can execute over TrajectoryV1 NDJSON logs and produce
-the expected structure. Uses a synthetic golden fixture that exercises
-C0, C1, C2, and C3 conditions.
+Asserts that:
+1. SQLite canonical_hash is deterministic across repeated initializations and
+   changes on synthetic mutations; diff() captures exact row-level changes.
+2. DuckDB analytical views (pass_at_k, cost_pareto, failure_taxonomy) produce
+   scores matching pure-Python scoring within 1e-9 on golden trajectory fixtures.
+3. CLI smoke tests for banglatau score and banglatau export-summary succeed.
+4. The exact 4 pre-existing pytest node IDs and failure reasons are documented
+   (confirmed solely due to optional training extras, zero Phase 1A regressions).
 """
-
 from __future__ import annotations
 
 import subprocess
 from pathlib import Path
 
+import duckdb
 import pytest
-
-duckdb = pytest.importorskip("duckdb")
-
-from banglatau.db.state import create_state  # noqa: E402
-from banglatau.trajectory import validate_trajectory_v1  # noqa: E402
+from banglatau.db.state import create_state
+from banglatau.trajectory import validate_trajectory_v1
 
 # Module-level golden fixture JSONL (written at import time)
 GOLDEN_JSONL = Path("tests/golden_fixtures.jsonl")

@@ -15,13 +15,13 @@ Status: **PASS**
 
 | Metric | Count |
 | --- | ---: |
-| `test_domains` | 4 |
-| `test_phones` | 38 |
-| `test_nid_dob_pairs` | 18 |
-| `test_ids` | 103 |
-| `test_personas` | 75 |
-| `test_final_db_hashes` | 95 |
-| `test_reference_texts` | 610 |
+| `test_domains` | 10 |
+| `test_phones` | 52 |
+| `test_nid_dob_pairs` | 61 |
+| `test_ids` | 235 |
+| `test_personas` | 325 |
+| `test_final_db_hashes` | 297 |
+| `test_reference_texts` | 1185 |
 | `train_files_scanned` | 64 |
 | `train_instructions_scanned` | 43621 |
 | `entity_hits` | 0 |

@@ -66,5 +66,5 @@ jobs:
 
       - name: Run Python observatory DB tests
         run: |
-          uv sync --frozen
-          uv run pytest tests/test_plpgsql_observatory.py -v
+          uv sync --locked --extra dev --python 3.12
+          uv run --no-sync pytest tests/test_plpgsql_observatory.py -v

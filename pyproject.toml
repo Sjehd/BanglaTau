@@ -37,6 +37,7 @@ classifiers = [
   "Natural Language :: Bengali",
 ]
 dependencies = [
+  "duckdb>=1.1",
   "pydantic>=2.6,<3",
 ]
 

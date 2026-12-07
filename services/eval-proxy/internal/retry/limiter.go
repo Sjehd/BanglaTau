@@ -38,7 +38,7 @@ func (l *Limiter) Allow() bool {
 
 	now := time.Now()
 	elapsed := now.Sub(l.lastRefill)
-	added := int(elapsed / l.interval * l.ratePerMinute)
+	added := int(elapsed.Seconds() / l.interval.Seconds() * float64(l.ratePerMinute))
 	if added > 0 {
 		l.tokens = min(l.tokens+added, l.ratePerMinute)
 		l.lastRefill = now
@@ -104,7 +104,7 @@ func (l *Limiter) AllowWithJitter() bool {
 
 	now := time.Now()
 	elapsed := now.Sub(l.lastRefill)
-	added := int(elapsed / l.interval * l.ratePerMinute)
+	added := int(elapsed.Seconds() / l.interval.Seconds() * float64(l.ratePerMinute))
 	if added > 0 {
 		l.tokens = min(l.tokens+added, l.ratePerMinute)
 		l.lastRefill = now

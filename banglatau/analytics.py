@@ -218,11 +218,13 @@ def build_parser() -> argparse.ArgumentParser:
     # `banglatau query "<sql>"`
     p_query = sub.add_parser("query", help="Execute a read-only DuckDB query against results/**/*.jsonl")
     p_query.add_argument("sql", help="SQL query string (SELECT only)")
+    p_query.set_defaults(func=cmd_query)
 
     # `banglatau summarize --results results/ --out dashboard/public/data/`
     p_summarize = sub.add_parser("summarize", help="Summarize result files and export dashboard data")
     p_summarize.add_argument("--results", default="results", help="Root directory containing result JSONL files")
     p_summarize.add_argument("--out", default=None, help="Output directory for dashboard data (default: dashboard/public/data/)")
+    p_summarize.set_defaults(func=cmd_summarize)
 
     return parser
 

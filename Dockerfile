@@ -1,24 +1,23 @@
-FROM python:3.12-slim@sha256:0d2e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e AS builder
+FROM python:3.12-slim AS builder
 
 # Install uv
-COPY --from=ghcr.io/astral-sh/uv:0.4.28 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /bin/
 
 # Create app directory
 WORKDIR /app
 
-# Copy dependency files
-COPY pyproject.toml uv.lock ./
-
-# Install dependencies in frozen mode, no dev, no editable
-RUN uv sync --frozen --no-dev --no-editable
-
-# Copy application code
+# Copy package metadata, dependency files, and source/domains required for wheel build
+COPY pyproject.toml uv.lock README.md LICENSE LICENSE-DATA ./
 COPY banglatau/ /app/banglatau/
+COPY domains/ /app/domains/
 COPY sql/ /app/sql/
 COPY scripts/ /app/scripts/
 
+# Install dependencies in locked mode, no dev, no editable, with litellm extra
+RUN uv sync --locked --no-dev --no-editable --extra litellm
+
 # Runtime stage
-FROM python:3.12-slim@sha256:0d2e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e8c7e
+FROM python:3.12-slim
 
 # Create non-root user
 RUN groupadd -g 10001 banglatau && useradd -u 10001 -g banglatau -m banglatau
@@ -38,7 +37,5 @@ RUN mkdir -p /workspace/results && chown 10001:10001 /workspace/results
 # Work as non-root user
 USER 10001:10001
 
-# Default command
 ENTRYPOINT ["banglatau"]
-
-CMD ["run", "oracle", "--all"]
+CMD ["--help"]

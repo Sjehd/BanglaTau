@@ -47,7 +47,7 @@ class BudgetTracker:
     def reconcile(self, actual_usd: float) -> None:
         """Reconcile spent based on actual usage."""
         with self._lock:
-            self.spent_usd += actual_usd - self.reserved_usd
+            self.spent_usd += max(0.0, actual_usd)
             self.reserved_usd = 0.0
 
     @property
@@ -165,8 +165,9 @@ def proxy_request(
     # The proxy URL being set means we're in proxy mode
     if effective_url:
         # Attempt HTTP proxy call
-        import httpx
         try:
+            import httpx
+
             resp = httpx.post(effective_url + endpoint, json=payload, headers=headers, timeout=30.0)
             tracker.reconcile(float(resp.headers.get("X-BanglaTau-Actual-Cost", 0)))
             return {"status": "ok", "response": resp.json()}
