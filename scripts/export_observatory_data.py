@@ -85,7 +85,15 @@ CANONICAL_MANIFEST_VERSIONS: tuple[str, ...] = (
 
 
 def _git_short_sha(repo: Path) -> str:
+    """Return the short SHA of the latest commit modifying benchmark data (`domains/` or `eval/`)."""
     try:
+        sha = subprocess.check_output(
+            ["git", "log", "-n", "1", "--format=%h", "--", "domains/", "eval/"],
+            cwd=str(repo),
+            text=True,
+        ).strip()
+        if sha:
+            return sha
         return subprocess.check_output(
             ["git", "rev-parse", "--short", "HEAD"],
             cwd=str(repo),

@@ -26,17 +26,19 @@ uv run banglatau oracle --all
 
 ---
 
-## Live Visual Observatory (`dashboard/`)
+## Visual Observatory (Vercel & GitHub Pages)
 
-> **Interactive v20.0.0 Sovereign AI Observatory:** **[https://nurunnobejisan.github.io/BanglaTau/](https://nurunnobejisan.github.io/BanglaTau/)**
-> Explore the `v1.0 → v20.0` evolution rail, all 24 conditions (`C0`–`C23`), 5 interactive deterministic protocol simulators (`C19` A2A Zero-Trust Mesh, `C20` Causal Invariants, `C21` 10-Locale MSPI Morpher, `C15/C22/C23` Merkle & PII Scrubber, `C16/C17` B2B & Drift), and the `27/27` Frozen SHA-256 Manifest Vault — auto-deployed via [`.github/workflows/deploy-observatory.yml`](.github/workflows/deploy-observatory.yml).
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnurunnobejisan%2FBanglaTau&root-directory=dashboard)
+
+> **Interactive v20.0.0 Sovereign AI Observatory:** **[https://nurunnobejisan.github.io/BanglaTau/](https://nurunnobejisan.github.io/BanglaTau/)** *(or your live Vercel deployment URL once linked with Root Directory = `dashboard`)*
+> Explore the `v1.0 → v20.0` evolution rail, all 24 conditions (`C0`–`C23`), 5 interactive deterministic protocol simulators (`C19` A2A Zero-Trust Mesh, `C20` Causal Invariants, `C21` 10-Locale MSPI Morpher, `C15/C22/C23` Merkle & PII Scrubber, `C16/C17` B2B & Drift), and the `27/27` Frozen SHA-256 Manifest Vault — validated in CI by [`.github/workflows/dashboard-ci.yml`](.github/workflows/dashboard-ci.yml) and auto-deployed to GitHub Pages via [`.github/workflows/deploy-observatory.yml`](.github/workflows/deploy-observatory.yml).
 
 **Run locally ($0):**
 ```bash
 uv run python scripts/export_observatory_data.py && cd dashboard && npm install && npm run dev
 ```
 
-**1-Click Vercel Hobby Deploy:** Import `nurunnobejisan/BanglaTau` on Vercel, set **Root Directory** to `dashboard`, and deploy (zero environment variables required; `dashboard/vercel.json` configures static export and cache headers automatically).
+**Vercel Hobby Setup:** Click **Deploy with Vercel** above (or import `nurunnobejisan/BanglaTau` with **Root Directory** = `dashboard`). Zero environment variables are required; [`dashboard/vercel.json`](dashboard/vercel.json) configures static export, `cleanUrls`, and cache/security headers automatically.
 
 ---
 

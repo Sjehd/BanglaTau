@@ -1,7 +1,7 @@
 {
   "schema": "banglatau-observatory-v20",
   "version": "20.0.0",
-  "commit_sha": "14378db",
+  "commit_sha": "1d602e4",
   "zero_fabricated_data": true,
   "summary": {
     "canonical_tasks": 2071,
@@ -1263,5 +1263,5 @@
     "policy_note": "Awaiting Cryptographically Attested dry_run: false Runs",
     "entries": []
   },
-  "artifact_sha256": "sha256:5eab438e5979463dd9bb3f57145861633163136c9bf13c56852e7e0205612bad"
+  "artifact_sha256": "sha256:e566c618b5a57bc87bb79d4910c5b26f241f4ba45d58022506294d273c85d083"
 }

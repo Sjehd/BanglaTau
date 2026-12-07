@@ -28,11 +28,24 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
-const SITE_URL = "https://nurunnobejisan.github.io/BanglaTau/";
+function resolveMetadataBase(): URL {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) {
+    return new URL(explicit);
+  }
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return new URL(vercelProd.startsWith("http") ? vercelProd : `https://${vercelProd}`);
+  }
+  return new URL("http://localhost:3000");
+}
+
+const METADATA_BASE = resolveMetadataBase();
+const SITE_URL = new URL(withBasePath("/"), METADATA_BASE).toString();
 const OG_IMAGE_PATH = withBasePath("/og-banglatau-v20.png");
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nurunnobejisan.github.io"),
+  metadataBase: METADATA_BASE,
   title: "BanglaTau-2000 · v20.0.0 Sovereign AI Evaluation Observatory",
   description:
     "2,071 oracle-verified, policy-bound tasks across 8 synthetic domains and 24 conditions (C0–C23) with MCP+A2A zero-trust, formal trajectory invariants, 10-locale South Asian parity, and Merkle attestations at $0 local API cost.",
