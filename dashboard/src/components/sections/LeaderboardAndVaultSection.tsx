@@ -70,51 +70,52 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
 
   return (
     <>
-      {/* Section 5: Honest Empty-State Leaderboard & Agent-v2 */}
-      <section id="leaderboard" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="leaderboard" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#006A4E]">
             Zero Fabricated Data Policy
           </span>
-          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#0F1E1A] sm:text-4xl">
             Federated Leaderboard &amp; Metric Blueprint
           </h2>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Concentric Radar Empty State */}
-          <div className="glass-card relative flex flex-col items-center justify-center overflow-hidden rounded-3xl p-8 text-center lg:col-span-6">
+          {/* Concentric Lal-Shobuj Radar Empty State */}
+          <div className="nakshi-card relative flex flex-col items-center justify-center overflow-hidden rounded-3xl p-8 text-center lg:col-span-6">
             <div className="relative flex h-44 w-44 items-center justify-center">
               {[0, 1, 2].map((ring) => (
                 <motion.span
                   key={ring}
                   animate={{ scale: [0.85, 1.35], opacity: [0.55, 0] }}
                   transition={{ duration: 2.8, repeat: Infinity, delay: ring * 0.9, ease: "easeOut" }}
-                  className="absolute inset-0 rounded-full border border-emerald-400/50"
+                  className="absolute inset-0 rounded-full border border-[#006A4E]/45"
                 />
               ))}
-              <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/15 text-emerald-300 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+              <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-[#D92B3A]/40 bg-[#D92B3A]/10 text-[#D92B3A] shadow-sm">
                 <Radar className="h-7 w-7" />
               </div>
             </div>
 
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-200">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#C26D2D]/35 bg-[#C26D2D]/10 px-3 py-1 font-mono text-xs font-semibold text-[#9A4E16]">
               Honest Empty Leaderboard · {data.leaderboard.entries.length} Unattested Rows
             </div>
-            <h3 className="mt-3 font-display text-xl font-bold text-slate-100">
+            <h3 className="mt-3 font-display text-xl font-bold text-[#0F1E1A]">
               {data.leaderboard.policy_note}
             </h3>
-            <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-400">
-              Scores populate exclusively from cryptographically attested <code className="font-mono text-emerald-300">dry_run: false</code> submissions
-              verified via <code className="font-mono text-cyan-300">eval/federation_manifest.json</code> and step-level SHA-256 Merkle proofs.
+            <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-600">
+              Scores populate exclusively from cryptographically attested{" "}
+              <code className="font-mono font-semibold text-[#006A4E]">dry_run: false</code> submissions verified via{" "}
+              <code className="font-mono font-semibold text-[#C26D2D]">eval/federation_manifest.json</code> and
+              step-level SHA-256 Merkle proofs.
             </p>
           </div>
 
           {/* Quickstart & BanglaTau-Agent-v2 (4B / 9B) */}
           <div className="glass-card flex flex-col justify-between rounded-3xl p-6 lg:col-span-6">
             <div>
-              <div className="flex items-center gap-2 font-display text-lg font-bold text-slate-100">
-                <Cpu className="h-5 w-5 text-cyan-400" /> Quickstart &amp; BanglaTau-Agent-v2 (4B / 9B)
+              <div className="flex items-center gap-2 font-display text-lg font-bold text-[#0F1E1A]">
+                <Cpu className="h-5 w-5 text-[#006A4E]" /> Quickstart &amp; BanglaTau-Agent-v2 (4B / 9B)
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {QUICKSTART_TABS.map((t) => (
@@ -122,21 +123,21 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
                     key={t.id}
                     type="button"
                     onClick={() => setQsTab(t.id)}
-                    className={`rounded-full px-3 py-1 font-mono text-xs transition ${
+                    className={`rounded-full px-3 py-1 font-mono text-xs font-medium transition ${
                       qsTab === t.id
-                        ? "bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/50"
-                        : "border border-slate-800 bg-slate-900/70 text-slate-400 hover:text-slate-200"
+                        ? "bg-[#006A4E] text-white"
+                        : "border border-[#E5DFD3] bg-[#FAF8F4] text-slate-600 hover:text-[#006A4E]"
                     }`}
                   >
                     {t.label}
                   </button>
                 ))}
               </div>
-              <div className="relative mt-4 rounded-2xl border border-slate-800 bg-[#050811] p-4">
+              <div className="relative mt-4 rounded-2xl bg-[#0F1E1A] p-4 shadow-inner">
                 <button
                   type="button"
                   onClick={() => handleCopy(currentQs.code, "qs", currentQs.label)}
-                  className="absolute top-3 right-3 rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 hover:text-emerald-300"
+                  className="absolute top-3 right-3 rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:text-emerald-300"
                 >
                   {copiedId === "qs" ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
                 </button>
@@ -146,8 +147,8 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-900/50 px-3.5 py-2.5 font-mono text-[11px] text-slate-400">
-              <Terminal className="h-4 w-4 shrink-0 text-amber-400" />
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] px-3.5 py-2.5 font-mono text-[11px] text-slate-600">
+              <Terminal className="h-4 w-4 shrink-0 text-[#C26D2D]" />
               <span>Export JSON updated deterministically via scripts/export_observatory_data.py</span>
             </div>
           </div>
@@ -156,33 +157,33 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
         {/* 6 Metric Blueprint Cards */}
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {METRIC_BLUEPRINTS.map((mb) => (
-            <div key={mb.name} className="glass-card rounded-2xl p-4 transition hover:border-cyan-400/40">
-              <div className="font-mono text-xs font-bold text-cyan-300">{mb.name}</div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{mb.desc}</p>
+            <div key={mb.name} className="glass-card rounded-2xl p-4 transition hover:border-[#006A4E]/45">
+              <div className="font-mono text-xs font-bold text-[#006A4E]">{mb.name}</div>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{mb.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Section 6: Frozen Manifest Vault (27/27 SHA-256 Table) */}
-      <section id="vault" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* Frozen Manifest Vault (27/27 SHA-256 Table) */}
+      <section id="vault" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#D92B3A]">
               Immutable SHA-256 Audit Ledger
             </span>
-            <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+            <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#0F1E1A] sm:text-4xl">
               Frozen Manifest Vault ({data.manifests.length}/27)
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/80 px-3.5 py-2">
-            <Search className="h-4 w-4 text-slate-400" />
+          <div className="flex items-center gap-2 rounded-full border border-[#E5DFD3] bg-white px-3.5 py-2 shadow-xs">
+            <Search className="h-4 w-4 text-[#006A4E]" />
             <input
               value={vaultQuery}
               onChange={(e) => setVaultQuery(e.target.value)}
               placeholder="Filter version, condition, or SHA-256..."
-              className="w-56 bg-transparent text-xs text-slate-100 placeholder-slate-500 outline-none"
+              className="w-56 bg-transparent text-xs text-[#0F1E1A] placeholder-slate-400 outline-none"
             />
           </div>
         </div>
@@ -190,7 +191,7 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
         <div className="glass-card overflow-hidden rounded-3xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-slate-950/70 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-[#E5DFD3] bg-[#F3EFE6] font-mono text-[11px] uppercase tracking-wider text-slate-600">
                 <tr>
                   <th className="px-4 py-3.5">Manifest</th>
                   <th className="px-4 py-3.5">Tasks</th>
@@ -199,12 +200,12 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
                   <th className="px-4 py-3.5 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[#ECE7DC]">
                 {filteredManifests.map((m) => (
-                  <tr key={m.version} className="transition hover:bg-slate-900/50">
-                    <td className="px-4 py-3 font-mono font-semibold text-emerald-300">{m.version}</td>
-                    <td className="px-4 py-3 font-mono font-bold text-slate-100">{m.total_tasks.toLocaleString()}</td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-slate-300">
+                  <tr key={m.version} className="transition hover:bg-[#FAF8F4]">
+                    <td className="px-4 py-3 font-mono font-bold text-[#006A4E]">{m.version}</td>
+                    <td className="px-4 py-3 font-mono font-bold text-[#0F1E1A]">{m.total_tasks.toLocaleString()}</td>
+                    <td className="px-4 py-3 font-mono text-[11px] text-slate-600">
                       {m.conditions.slice(0, 5).join(", ")}
                       {m.conditions.length > 5 ? ` (+${m.conditions.length - 5})` : ""}
                     </td>
@@ -212,18 +213,18 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
                       <button
                         type="button"
                         onClick={() => handleCopy(m.manifest_sha256, m.version, `${m.version} SHA-256`)}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-slate-800 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] text-cyan-300 hover:border-cyan-400/50"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#E5DFD3] bg-[#FAF8F4] px-2.5 py-1 font-mono text-[11px] text-[#C26D2D] hover:border-[#006A4E]"
                       >
                         <span>{m.manifest_sha256.slice(0, 22)}…</span>
                         {copiedId === m.version ? (
-                          <Check className="h-3 w-3 text-emerald-400" />
+                          <Check className="h-3 w-3 text-[#006A4E]" />
                         ) : (
                           <Copy className="h-3 w-3 text-slate-400" />
                         )}
                       </button>
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#006A4E]/25 bg-[#006A4E]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#006A4E]">
                         <Lock className="h-2.5 w-2.5" /> Frozen
                       </span>
                     </td>

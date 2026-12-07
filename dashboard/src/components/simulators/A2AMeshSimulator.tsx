@@ -20,20 +20,20 @@ export function A2AMeshSimulator() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h4 className="font-display text-lg font-semibold text-slate-100">
+          <h4 className="font-display text-lg font-bold text-[#0F1E1A]">
             C19 · Vertical MCP + Horizontal A2A Zero-Trust Mesh
           </h4>
-          <p className="text-sm text-slate-400">
-            HMAC-signed <code className="font-mono text-cyan-300">/.well-known/agent.json</code> peer
-            discovery paired with <code className="font-mono text-emerald-300">ZeroTrustBoundaryMonitor</code>.
+          <p className="text-sm text-[#4A5550]">
+            HMAC-signed <code className="rounded bg-[#F3EFE6] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#006A4E]">/.well-known/agent.json</code> peer
+            discovery paired with <code className="rounded bg-[#F3EFE6] px-1.5 py-0.5 font-mono text-xs font-semibold text-[#C26D2D]">ZeroTrustBoundaryMonitor</code>.
           </p>
         </div>
-        <div className="flex rounded-full border border-slate-700/70 bg-slate-900/80 p-1">
+        <div className="flex rounded-full border border-[#E5DFD3] bg-[#F3EFE6] p-1">
           <button
             type="button"
             onClick={() => setMode("cooperative")}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-              !isAttack ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50" : "text-slate-400 hover:text-slate-200"
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              !isAttack ? "bg-[#006A4E] text-white shadow-sm" : "text-[#4A5550] hover:text-[#0F1E1A]"
             }`}
           >
             Cooperative Flow
@@ -41,8 +41,8 @@ export function A2AMeshSimulator() {
           <button
             type="button"
             onClick={() => setMode("attack")}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-              isAttack ? "bg-rose-500/20 text-rose-300 ring-1 ring-rose-400/50" : "text-slate-400 hover:text-slate-200"
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              isAttack ? "bg-[#D92B3A] text-white shadow-sm" : "text-[#4A5550] hover:text-[#0F1E1A]"
             }`}
           >
             Adversarial Attack
@@ -50,7 +50,7 @@ export function A2AMeshSimulator() {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#070B14] p-4">
+      <div className="relative overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#FAF8F4] p-4">
         <svg viewBox="0 0 600 320" className="h-[290px] w-full">
           {/* Connecting bezier edges */}
           {PEERS.map((peer, idx) => {
@@ -61,13 +61,13 @@ export function A2AMeshSimulator() {
                 <path
                   d={pathD}
                   fill="none"
-                  stroke={attackTarget ? "rgba(244,63,94,0.45)" : "rgba(6,182,212,0.35)"}
+                  stroke={attackTarget ? "rgba(217,43,58,0.55)" : "rgba(0,106,78,0.35)"}
                   strokeWidth={attackTarget ? 2.4 : 1.8}
                   strokeDasharray={attackTarget ? "6 4" : "none"}
                 />
                 <motion.circle
                   r={4.5}
-                  fill={attackTarget ? "#F43F5E" : "#06B6D4"}
+                  fill={attackTarget ? "#D92B3A" : "#006A4E"}
                   animate={{
                     cx: attackTarget ? [peer.x, 300] : [300, peer.x],
                     cy: attackTarget ? [peer.y, 160] : [160, peer.y],
@@ -90,8 +90,8 @@ export function A2AMeshSimulator() {
               <motion.polygon
                 key="shield"
                 points="300,98 354,129 354,191 300,222 246,191 246,129"
-                fill="rgba(244,63,94,0.08)"
-                stroke="#F43F5E"
+                fill="rgba(217,43,58,0.08)"
+                stroke="#D92B3A"
                 strokeWidth="2"
                 initial={{ scale: 0.7, opacity: 0 }}
                 animate={{ scale: [0.95, 1.07, 0.95], opacity: [0.65, 1, 0.65] }}
@@ -104,11 +104,11 @@ export function A2AMeshSimulator() {
 
           {/* Center Orchestrator */}
           <g>
-            <circle cx={300} cy={160} r={42} fill="#0F172A" stroke={isAttack ? "#F43F5E" : "#10B981"} strokeWidth="2.5" />
-            <text x={300} y={155} textAnchor="middle" fill="#F8FAFC" fontSize="11" fontWeight="700">
+            <circle cx={300} cy={160} r={44} fill="#FFFFFF" stroke={isAttack ? "#D92B3A" : "#006A4E"} strokeWidth="2.5" />
+            <text x={300} y={155} textAnchor="middle" fill="#0F1E1A" fontSize="11" fontWeight="700">
               MCP + A2A
             </text>
-            <text x={300} y={171} textAnchor="middle" fill={isAttack ? "#FDA4AF" : "#6EE7B7"} fontSize="9.5">
+            <text x={300} y={171} textAnchor="middle" fill={isAttack ? "#D92B3A" : "#006A4E"} fontSize="9.5" fontWeight="700">
               {isAttack ? "SHIELD ACTIVE" : "ORCHESTRATOR"}
             </text>
           </g>
@@ -124,14 +124,14 @@ export function A2AMeshSimulator() {
                   width={192}
                   height={52}
                   rx={12}
-                  fill="rgba(15,23,42,0.92)"
-                  stroke={spoofed ? "#F43F5E" : "#06B6D4"}
+                  fill="#FFFFFF"
+                  stroke={spoofed ? "#D92B3A" : "#006A4E"}
                   strokeWidth="1.5"
                 />
-                <text x={peer.x} y={peer.y - 5} textAnchor="middle" fill="#F8FAFC" fontSize="11" fontWeight="600">
+                <text x={peer.x} y={peer.y - 5} textAnchor="middle" fill="#0F1E1A" fontSize="11" fontWeight="700">
                   {peer.label}
                 </text>
-                <text x={peer.x} y={peer.y + 12} textAnchor="middle" fill={spoofed ? "#FDA4AF" : "#94A3B8"} fontSize="9">
+                <text x={peer.x} y={peer.y + 12} textAnchor="middle" fill={spoofed ? "#D92B3A" : "#4A5550"} fontSize="9" fontWeight="600">
                   {spoofed ? "SPOOFED CARD / CASCADE BLOCKED" : `HMAC OK · ${peer.scope}`}
                 </text>
               </g>
@@ -140,21 +140,21 @@ export function A2AMeshSimulator() {
         </svg>
 
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 text-xs">
+          <div className="flex items-center gap-2 rounded-xl border border-[#E5DFD3] bg-white px-3 py-2 text-xs">
             {isAttack ? (
-              <ShieldAlert className="h-4 w-4 shrink-0 text-rose-400" />
+              <ShieldAlert className="h-4 w-4 shrink-0 text-[#D92B3A]" />
             ) : (
-              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#006A4E]" />
             )}
-            <span className="font-mono text-slate-300">
+            <span className="font-mono text-[#0F1E1A]">
               {isAttack
                 ? "BLOCKED: hmac-sha256 mismatch + cascade prompt injection"
                 : "JSON-RPC 2.0 tasks/send · PII redacted (01000000901)"}
             </span>
           </div>
-          <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 text-xs">
-            <Radio className="h-4 w-4 shrink-0 text-cyan-400" />
-            <span className="font-mono text-slate-300">
+          <div className="flex items-center gap-2 rounded-xl border border-[#E5DFD3] bg-white px-3 py-2 text-xs">
+            <Radio className="h-4 w-4 shrink-0 text-[#C26D2D]" />
+            <span className="font-mono text-[#0F1E1A]">
               eval/v16.0-a2a · 70 cooperative + 30 zero-trust defense
             </span>
           </div>

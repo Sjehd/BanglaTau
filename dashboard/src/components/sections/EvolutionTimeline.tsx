@@ -28,18 +28,17 @@ export function EvolutionTimeline({ data }: { data: ObservatoryPayload }) {
   const current = milestones[activeIdx] ?? milestones[0];
 
   return (
-    <section id="evolution" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section id="evolution" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+        <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#006A4E]">
           v1.0 → v20.0 Longitudinal Growth
         </span>
-        <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+        <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#0F1E1A] sm:text-4xl">
           Evolution Rail &amp; Cumulative Scale
         </h2>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        {/* Scrollable / Interactive Milestone Rail */}
         <div className="space-y-2.5 lg:col-span-6">
           {milestones.map((m, idx) => {
             const isSel = idx === activeIdx;
@@ -51,55 +50,54 @@ export function EvolutionTimeline({ data }: { data: ObservatoryPayload }) {
                 whileHover={{ x: 4 }}
                 className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition ${
                   isSel
-                    ? "border-emerald-400/60 bg-emerald-500/10 shadow-[0_0_24px_rgba(16,185,129,0.12)]"
-                    : "border-slate-800/80 bg-slate-900/50 hover:border-slate-700"
+                    ? "border-[#006A4E] bg-[#006A4E]/8 shadow-sm"
+                    : "border-[#E5DFD3] bg-white/85 hover:border-[#006A4E]/40"
                 }`}
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-emerald-300">{m.release}</span>
-                    <span className="font-display text-sm font-semibold text-slate-100">{m.codename}</span>
+                    <span className="font-mono text-xs font-bold text-[#006A4E]">{m.release}</span>
+                    <span className="font-display text-sm font-semibold text-[#0F1E1A]">{m.codename}</span>
                   </div>
-                  <div className="mt-0.5 font-mono text-[11px] text-slate-400">{m.conditions}</div>
+                  <div className="mt-0.5 font-mono text-[11px] text-slate-500">{m.conditions}</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono text-sm font-bold text-slate-100">
+                  <div className="font-mono text-sm font-bold text-[#0F1E1A]">
                     {m.cumulative_tasks.toLocaleString()}
                   </div>
-                  <div className="font-mono text-[10px] text-cyan-300">+{m.added_tasks} tasks</div>
+                  <div className="font-mono text-[10px] font-semibold text-[#D92B3A]">+{m.added_tasks} tasks</div>
                 </div>
               </motion.button>
             );
           })}
         </div>
 
-        {/* Synchronized Animated Cumulative Growth SVG Chart + Active Details */}
         <div className="lg:col-span-6">
-          <div className="glass-card sticky top-20 rounded-3xl p-6">
+          <div className="nakshi-card sticky top-20 rounded-3xl p-6">
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-mono text-xs text-cyan-300">{current?.release}</div>
-                <h3 className="font-display text-xl font-bold text-slate-50">{current?.codename}</h3>
+                <div className="font-mono text-xs font-semibold text-[#C26D2D]">{current?.release}</div>
+                <h3 className="font-display text-xl font-bold text-[#0F1E1A]">{current?.codename}</h3>
               </div>
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-sm font-bold text-emerald-300">
+              <div className="rounded-xl border border-[#006A4E]/25 bg-[#006A4E]/10 px-3 py-1.5 font-mono text-sm font-bold text-[#006A4E]">
                 {current?.cumulative_tasks.toLocaleString()} tasks
               </div>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-2xl border border-slate-800/80 bg-[#070B14] p-3">
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#E5DFD3] bg-[#FAF8F4] p-3">
               <svg viewBox={`0 0 ${chartW} ${chartH}`} className="h-[210px] w-full">
                 <defs>
                   <linearGradient id="growthFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10B981" stopOpacity="0.38" />
-                    <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.02" />
+                    <stop offset="0%" stopColor="#006A4E" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#C26D2D" stopOpacity="0.03" />
                   </linearGradient>
                 </defs>
                 <path d={areaPath} fill="url(#growthFill)" />
                 <motion.path
                   d={linePath}
                   fill="none"
-                  stroke="#10B981"
-                  strokeWidth="2.5"
+                  stroke="#006A4E"
+                  strokeWidth="2.8"
                   initial={{ pathLength: 0 }}
                   whileInView={{ pathLength: 1 }}
                   viewport={{ once: true, amount: 0.3 }}
@@ -112,10 +110,10 @@ export function EvolutionTimeline({ data }: { data: ObservatoryPayload }) {
                       <circle
                         cx={pt.x}
                         cy={pt.y}
-                        r={sel ? 6 : 3.5}
-                        fill={sel ? "#F59E0B" : "#06B6D4"}
-                        stroke="#05070D"
-                        strokeWidth="1.5"
+                        r={sel ? 6.5 : 3.8}
+                        fill={sel ? "#D92B3A" : "#006A4E"}
+                        stroke="#FAF8F4"
+                        strokeWidth="2"
                       />
                     </g>
                   );
@@ -127,7 +125,7 @@ export function EvolutionTimeline({ data }: { data: ObservatoryPayload }) {
               {current?.highlights.map((h) => (
                 <li
                   key={h}
-                  className="rounded-xl border border-slate-800/80 bg-slate-900/60 px-3.5 py-2.5 text-xs leading-relaxed text-slate-300"
+                  className="rounded-xl border border-[#ECE7DC] bg-[#FAF8F4] px-3.5 py-2.5 text-xs leading-relaxed text-slate-700"
                 >
                   {h}
                 </li>

@@ -154,7 +154,7 @@ export function ScrollProgressRail() {
   return (
     <motion.div
       style={{ scaleX, opacity, transformOrigin: "0% 50%" }}
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400"
+      className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-gradient-to-r from-[#006A4E] via-[#D92B3A] to-[#C26D2D]"
     />
   );
 }
@@ -169,18 +169,18 @@ interface NodePt {
 }
 
 const CONSTELLATION_LABELS: ReadonlyArray<{ label: string; color: string }> = [
-  { label: "Shapla Pay", color: "#10B981" },
-  { label: "KenaBazaar", color: "#06B6D4" },
-  { label: "Kodom Bank", color: "#10B981" },
-  { label: "Megh Telecom", color: "#06B6D4" },
-  { label: "DeshCourier", color: "#F59E0B" },
-  { label: "BidyutPay", color: "#10B981" },
-  { label: "NagorikSeba", color: "#06B6D4" },
-  { label: "ShasthoDesk", color: "#F59E0B" },
-  { label: "A2A Dispute", color: "#F43F5E" },
-  { label: "A2A Fraud", color: "#F43F5E" },
-  { label: "A2A Logistics", color: "#06B6D4" },
-  { label: "A2A NOC", color: "#10B981" },
+  { label: "Shapla Pay", color: "#006A4E" },
+  { label: "KenaBazaar", color: "#D92B3A" },
+  { label: "Kodom Bank", color: "#006A4E" },
+  { label: "Megh Telecom", color: "#C26D2D" },
+  { label: "DeshCourier", color: "#006A4E" },
+  { label: "BidyutPay", color: "#C26D2D" },
+  { label: "NagorikSeba", color: "#006A4E" },
+  { label: "ShasthoDesk", color: "#D92B3A" },
+  { label: "A2A Dispute", color: "#D92B3A" },
+  { label: "A2A Fraud", color: "#C26D2D" },
+  { label: "A2A Logistics", color: "#006A4E" },
+  { label: "A2A NOC", color: "#006A4E" },
 ];
 
 export function ParticleConstellation() {
@@ -265,8 +265,8 @@ export function ParticleConstellation() {
           if (!b) continue;
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < 185) {
-            const alpha = (1 - d / 185) * 0.24;
-            ctx.strokeStyle = `rgba(16, 185, 129, ${alpha.toFixed(3)})`;
+            const alpha = (1 - d / 185) * 0.22;
+            ctx.strokeStyle = `rgba(0, 106, 78, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -277,9 +277,9 @@ export function ParticleConstellation() {
               const t = ((frame * 0.012 + i * 0.17) % 1);
               const px = a.x + (b.x - a.x) * t;
               const py = a.y + (b.y - a.y) * t;
-              ctx.fillStyle = "rgba(6, 182, 212, 0.85)";
+              ctx.fillStyle = "rgba(217, 43, 58, 0.75)";
               ctx.beginPath();
-              ctx.arc(px, py, 2, 0, Math.PI * 2);
+              ctx.arc(px, py, 2.2, 0, Math.PI * 2);
               ctx.fill();
             }
           }

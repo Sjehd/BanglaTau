@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import type { ObservatoryPayload } from "@/types/observatory";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgressRail } from "@/components/motion/MotionPrimitives";
+import { JamdaniDivider, ShaplaCrest } from "@/components/motion/BanglaCulturalMotifs";
 import { TopBarAndPalette } from "@/components/sections/TopBarAndPalette";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { EvolutionTimeline } from "@/components/sections/EvolutionTimeline";
@@ -16,27 +17,32 @@ export function ObservatoryApp({ data }: { data: ObservatoryPayload }) {
 
   return (
     <MotionProvider>
-      <div className="min-h-screen bg-[#05070D] text-slate-50 selection:bg-emerald-500/30 selection:text-emerald-100">
+      <div className="min-h-screen bg-[#FAF8F4] text-[#0F1E1A] selection:bg-[#006A4E]/15 selection:text-[#006A4E]">
         <ScrollProgressRail />
         <TopBarAndPalette data={data} onSelectCondition={(id) => setSelectedConditionId(id)} />
         <main>
           <HeroSection data={data} />
+          <JamdaniDivider label="v1.0 → v20.0 · বিবর্তন যাত্রা" />
           <EvolutionTimeline data={data} />
+          <JamdaniDivider label="২৪টি মূল্যায়ন শর্ত ও ৮টি ডোমেইন" />
           <ConditionMatrixSection
             data={data}
             selectedConditionId={selectedConditionId}
             onSelectCondition={setSelectedConditionId}
           />
+          <JamdaniDivider label="ইন্টারেক্টিভ প্রোটোকল প্লেগ্রাউন্ড" />
           <ProtocolPlayground />
+          <JamdaniDivider label="ফেডারেটেড লিডারবোর্ড ও SHA-256 ভল্ট" />
           <LeaderboardAndVaultSection data={data} />
         </main>
-        <footer className="border-t border-slate-800/80 py-10 text-center text-xs text-slate-500">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="font-mono">
+        <footer className="border-t border-[#E5DFD3] bg-white/80 py-10 text-center text-xs text-slate-600">
+          <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 sm:px-6 lg:px-8">
+            <ShaplaCrest className="h-8 w-8" />
+            <p className="font-mono font-medium text-[#006A4E]">
               BanglaTau v{data.version} · Commit {data.commit_sha} · {data.summary.canonical_tasks.toLocaleString()} Canonical Tasks · Zero Fabricated Data
             </p>
-            <p className="mt-1.5">
-              100% synthetic domains (Shapla Pay, KenaBazaar, Kodom Bank PLC, Megh Telecom, DeshCourier, BidyutPay, NagorikSeba, ShasthoDesk &amp; ShikkhaHub) · MIT Code / CC BY 4.0 Data
+            <p className="font-bn text-slate-600">
+              ঢাকা, বাংলাদেশ থেকে তৈরি 🇧🇩 · ১০০% সিন্থেটিক ডোমেইন (Shapla Pay, KenaBazaar, Kodom Bank PLC, Megh Telecom, DeshCourier, BidyutPay, NagorikSeba, ShasthoDesk &amp; ShikkhaHub) · MIT Code / CC BY 4.0 Data
             </p>
           </div>
         </footer>

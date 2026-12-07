@@ -26,10 +26,10 @@ export function SouthAsiaScriptSimulator() {
   return (
     <div className="space-y-4">
       <div>
-        <h4 className="font-display text-lg font-semibold text-slate-100">
+        <h4 className="font-display text-lg font-bold text-[#0F1E1A]">
           C21 · 10-Locale SouthAsia MSPI Script Morpher
         </h4>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#4A5550]">
           Isomorphic task evaluation across 10 scripts &amp; dialects with entity-ID protection and numeral bridging.
         </p>
       </div>
@@ -40,10 +40,10 @@ export function SouthAsiaScriptSimulator() {
             key={loc.code}
             type="button"
             onClick={() => setSelectedIdx(idx)}
-            className={`rounded-full px-3 py-1.5 font-mono text-xs transition ${
+            className={`rounded-full px-3 py-1.5 font-mono text-xs font-semibold transition ${
               idx === selectedIdx
-                ? "bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-400/60"
-                : "border border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-600 hover:text-slate-200"
+                ? "bg-[#006A4E] text-white shadow-sm"
+                : "border border-[#E5DFD3] bg-white text-[#4A5550] hover:border-[#006A4E]/40 hover:text-[#0F1E1A]"
             }`}
           >
             {loc.code} · {loc.name}
@@ -51,12 +51,12 @@ export function SouthAsiaScriptSimulator() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-slate-800/80 bg-[#070B14] p-5">
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span className="inline-flex items-center gap-1.5 font-mono text-cyan-300">
+      <div className="rounded-2xl border border-[#E5DFD3] bg-[#FAF8F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#006A4E]">
             <Globe2 className="h-3.5 w-3.5" /> {current.code} ({current.name})
           </span>
-          <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-emerald-300">
+          <span className="rounded-md border border-[#006A4E]/25 bg-[#006A4E]/10 px-2.5 py-0.5 font-mono font-semibold text-[#006A4E]">
             Numeral Bridge: {current.digits}
           </span>
         </div>
@@ -68,20 +68,20 @@ export function SouthAsiaScriptSimulator() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
             transition={{ duration: 0.24 }}
-            className="mt-4 font-bn text-lg leading-relaxed text-slate-100"
+            className="mt-4 rounded-xl border border-[#E5DFD3] bg-white p-4 font-bn text-lg font-medium leading-relaxed text-[#0F1E1A]"
           >
             {current.prompt}
           </motion.p>
         </AnimatePresence>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3">
-          <span className="inline-flex items-center gap-1 text-xs text-amber-300">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E5DFD3] pt-3">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#C26D2D]">
             <Lock className="h-3.5 w-3.5" /> Protected Entity Tokens:
           </span>
           {PROTECTED_ENTITIES.map((tok) => (
             <span
               key={tok}
-              className="rounded-full border border-amber-400/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs text-amber-200"
+              className="rounded-full border border-[#C26D2D]/35 bg-[#C26D2D]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#9A521D]"
             >
               {tok}
             </span>
