@@ -1,0 +1,78 @@
+name: Deploy Observatory
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "dashboard/**"
+      - "eval/**"
+      - "domains/**"
+      - "scripts/export_observatory_data.py"
+      - ".github/workflows/deploy-observatory.yml"
+  pull_request:
+    paths:
+      - "dashboard/**"
+      - "scripts/export_observatory_data.py"
+      - ".github/workflows/deploy-observatory.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv & export deterministic observatory JSON
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Export observatory-v20.json from live repository
+        run: |
+          uv sync --python 3.12 --frozen
+          uv run python scripts/export_observatory_data.py
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: dashboard/package-lock.json
+
+      - name: Typecheck, lint, and build static Observatory
+        working-directory: dashboard
+        env:
+          NEXT_PUBLIC_BASE_PATH: /BanglaTau
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm run build
+          touch out/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard/out
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

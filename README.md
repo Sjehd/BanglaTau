@@ -26,6 +26,20 @@ uv run banglatau oracle --all
 
 ---
 
+## Live Visual Observatory (`dashboard/`)
+
+> **Interactive v20.0.0 Sovereign AI Observatory:** **[https://nurunnobejisan.github.io/BanglaTau/](https://nurunnobejisan.github.io/BanglaTau/)**
+> Explore the `v1.0 → v20.0` evolution rail, all 24 conditions (`C0`–`C23`), 5 interactive deterministic protocol simulators (`C19` A2A Zero-Trust Mesh, `C20` Causal Invariants, `C21` 10-Locale MSPI Morpher, `C15/C22/C23` Merkle & PII Scrubber, `C16/C17` B2B & Drift), and the `27/27` Frozen SHA-256 Manifest Vault — auto-deployed via [`.github/workflows/deploy-observatory.yml`](.github/workflows/deploy-observatory.yml).
+
+**Run locally ($0):**
+```bash
+uv run python scripts/export_observatory_data.py && cd dashboard && npm install && npm run dev
+```
+
+**1-Click Vercel Hobby Deploy:** Import `nurunnobejisan/BanglaTau` on Vercel, set **Root Directory** to `dashboard`, and deploy (zero environment variables required; `dashboard/vercel.json` configures static export and cache headers automatically).
+
+---
+
 ## Why BanglaTau?
 
 - **Beyond prose QA — executable DB & OS state.** Following τ-bench and τ²-bench, agents converse with a user simulator speaking messy Bangla / Banglish / code-mixed South Asian scripts (`তুই` / `তুমি` / `আপনি`), retrieve temporal policy circulars, invoke vertical MCP tools, delegate to horizontal A2A peer agents, reconcile sandboxed OS files, and are graded deterministically on **final database + workspace state** AND **formal step-level pre-condition invariants**.
