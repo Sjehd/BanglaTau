@@ -45,7 +45,7 @@ jobs:
           PGPASSWORD: postgres
         run: |
           set -euo pipefail
-          for f in supabase/migrations/001_observatory_core.sql supabase/migrations/002_plpgsql_rpcs.sql supabase/migrations/003_plpgsql_triggers_and_rollback.sql; do
+          for f in $(printf '%s\n' supabase/migrations/*.sql | sort); do
             echo "Applying $f"
             psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d banglatau -f "$f"
           done

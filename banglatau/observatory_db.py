@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -154,37 +155,20 @@ class ObservatoryPublisher:
                 response={"dry_run": True, "configured": self.configured, "episodes": payload["meta"]["episode_count"]},
             )
 
-        endpoint = f"{self.supabase_url}/rest/v1/rpc/submit_verified_run"
-        body = json.dumps(
-            {"p_provenance": payload["p_provenance"], "p_episodes": payload["p_episodes"]},
-            ensure_ascii=False,
-        ).encode("utf-8")
-        req = urllib.request.Request(
-            endpoint,
-            data=body,
-            headers={
-                "Content-Type": "application/json",
-                "apikey": self.supabase_key,
-                "Authorization": f"Bearer {self.supabase_key}",
-                "Prefer": "return=representation",
-            },
-            method="POST",
-        )
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                raw = resp.read().decode("utf-8")
-                parsed = json.loads(raw) if raw else {}
-                if isinstance(parsed, list) and parsed:
-                    parsed = parsed[0]
-                if not isinstance(parsed, dict):
-                    parsed = {"result": parsed}
-                return PublishResult(
-                    ok=True,
-                    mode="supabase",
-                    run_dir=str(run_dir),
-                    payload_path=str(payload_path),
-                    response=parsed,
-                )
+            parsed = self.call_rpc(
+                "submit_verified_run",
+                {"p_provenance": payload["p_provenance"], "p_episodes": payload["p_episodes"]},
+            )
+            if not isinstance(parsed, dict):
+                parsed = {"result": parsed}
+            return PublishResult(
+                ok=True,
+                mode="supabase",
+                run_dir=str(run_dir),
+                payload_path=str(payload_path),
+                response=parsed,
+            )
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
             return PublishResult(
@@ -204,3 +188,94 @@ class ObservatoryPublisher:
                 response=None,
                 error=str(exc),
             )
+
+    def _require_configured(self) -> None:
+        if not self.configured:
+            raise RuntimeError("BANGLATAU_SUPABASE_URL and BANGLATAU_SUPABASE_KEY must be configured")
+
+    def _request_json(
+        self,
+        method: str,
+        path: str,
+        *,
+        body: dict[str, Any] | None = None,
+        query: dict[str, str] | None = None,
+    ) -> Any:
+        self._require_configured()
+        url = f"{self.supabase_url}{path}"
+        if query:
+            url = f"{url}?{urllib.parse.urlencode(query)}"
+        headers = {
+            "Accept": "application/json",
+            "apikey": self.supabase_key,
+            "Authorization": f"Bearer {self.supabase_key}",
+        }
+        data: bytes | None = None
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+            headers["Prefer"] = "return=representation"
+            data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            raw = resp.read().decode("utf-8")
+            parsed: Any = json.loads(raw) if raw else {}
+            return parsed
+
+    def call_rpc(self, fn_name: str, params: dict[str, Any] | None = None) -> Any:
+        """Invoke a Supabase/PostgREST PL/pgSQL RPC function."""
+        parsed = self._request_json("POST", f"/rest/v1/rpc/{fn_name}", body=params or {})
+        if isinstance(parsed, list) and len(parsed) == 1 and isinstance(parsed[0], dict):
+            return parsed[0]
+        return parsed
+
+    def _fetch_rows(self, table: str, *, select: str, order: str, filters: dict[str, str] | None = None) -> list[dict[str, Any]]:
+        query: dict[str, str] = {"select": select, "order": order}
+        if filters:
+            query.update(filters)
+        parsed = self._request_json("GET", f"/rest/v1/{table}", query=query)
+        return [row for row in parsed if isinstance(row, dict)] if isinstance(parsed, list) else []
+
+    def quarantine_run(self, run_id: str, reason: str, actor: str = "maintainer") -> dict[str, Any]:
+        """Quarantine a run via PL/pgSQL RPC and recompute observatory rollups."""
+        res = self.call_rpc("quarantine_run", {"p_run_id": run_id, "p_reason": reason, "p_actor": actor})
+        return res if isinstance(res, dict) else {"result": res}
+
+    def unquarantine_run(self, run_id: str, reason: str, actor: str = "maintainer") -> dict[str, Any]:
+        """Restore a quarantined run via PL/pgSQL RPC and recompute observatory rollups."""
+        res = self.call_rpc("unquarantine_run", {"p_run_id": run_id, "p_reason": reason, "p_actor": actor})
+        return res if isinstance(res, dict) else {"result": res}
+
+    def compare_runs(self, run_id_a: str, run_id_b: str) -> dict[str, Any]:
+        """Compare two runs on shared task trials via PL/pgSQL RPC."""
+        res = self.call_rpc("compare_runs", {"p_run_id_a": run_id_a, "p_run_id_b": run_id_b})
+        return res if isinstance(res, dict) else {"result": res}
+
+    def fetch_failure_taxonomy(self, model: str | None = None) -> list[dict[str, Any]]:
+        """Fetch failure taxonomy rollup rows from PostgreSQL."""
+        filters = {"model": f"eq.{model}"} if model else None
+        return self._fetch_rows(
+            "failure_taxonomy_snapshots",
+            select="model,domain,condition,category,episode_count,share_pct,avg_cmi_score,computed_at",
+            order="model.asc,domain.asc,condition.asc,episode_count.desc",
+            filters=filters,
+        )
+
+    def fetch_cost_pareto(self, condition: str | None = None) -> list[dict[str, Any]]:
+        """Fetch cost-Pareto frontier rows from PostgreSQL."""
+        filters = {"condition": f"eq.{condition}"} if condition else None
+        return self._fetch_rows(
+            "cost_pareto_snapshots",
+            select="model,condition,total_episodes,resolved_episodes,pass_rate,total_cost_usd,cost_per_episode_usd,cost_per_resolved_usd,p50_latency_ms,p95_latency_ms,avg_cmi_score,is_pareto_optimal,computed_at",
+            order="condition.asc,pass_rate.desc",
+            filters=filters,
+        )
+
+    def fetch_arena_leaderboard(self, condition: str | None = None, limit: int = 50) -> list[dict[str, Any]]:
+        """Fetch ranked Arena leaderboard via PL/pgSQL RPC."""
+        parsed = self._request_json(
+            "POST",
+            "/rest/v1/rpc/get_arena_leaderboard",
+            body={"p_condition": condition, "p_limit": limit},
+        )
+        return [row for row in parsed if isinstance(row, dict)] if isinstance(parsed, list) else []

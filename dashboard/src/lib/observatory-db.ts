@@ -22,7 +22,55 @@ export type LeaderboardSnapshotRow = {
 };
 
 export type ArenaWinner = "a" | "b" | "tie";
-export type ArenaCondition = "C0" | "C1" | "C2" | "C3";
+export type ArenaCondition =
+  | "C0" | "C1" | "C2" | "C3" | "C4" | "C5" | "C6" | "C7" | "C8" | "C9"
+  | "C10" | "C11" | "C12" | "C13" | "C14" | "C15" | "C16" | "C17" | "C18" | "C19"
+  | "C20" | "C21" | "C22" | "C23" | "C24";
+
+const ARENA_CONDITION_RE = /^C([0-9]|1[0-9]|2[0-4])$/;
+
+export function isArenaCondition(value: unknown): value is ArenaCondition {
+  return typeof value === "string" && ARENA_CONDITION_RE.test(value);
+}
+
+export type FailureTaxonomyRow = {
+  model: string;
+  domain: string;
+  condition: string;
+  category: string;
+  episode_count: number;
+  share_pct: number;
+  avg_cmi_score: number;
+  computed_at?: string;
+};
+
+export type CostParetoRow = {
+  model: string;
+  condition: string;
+  total_episodes: number;
+  resolved_episodes: number;
+  pass_rate: number;
+  total_cost_usd: number;
+  cost_per_episode_usd: number;
+  cost_per_resolved_usd: number | null;
+  p50_latency_ms: number;
+  p95_latency_ms: number;
+  avg_cmi_score: number;
+  is_pareto_optimal: boolean;
+  computed_at?: string;
+};
+
+export type ArenaLeaderboardRow = {
+  rank: number;
+  model: string;
+  elo_rating: number;
+  bradley_terry_score: number;
+  matches: number;
+  wins: number;
+  losses: number;
+  ties: number;
+  win_rate: number;
+};
 
 export type ArenaVoteInput = {
   modelA: string;
@@ -123,6 +171,16 @@ async function loadLocalLeaderboard(fetchImpl: FetchLike): Promise<LeaderboardSn
   return rows;
 }
 
+function buildHeaders(cfg: SupabaseConfig, hasJsonBody = false): Record<string, string> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (hasJsonBody) headers["Content-Type"] = "application/json";
+  if (cfg.anonKey !== "") {
+    headers.apikey = cfg.anonKey;
+    headers.Authorization = `Bearer ${cfg.anonKey}`;
+  }
+  return headers;
+}
+
 export async function fetchLeaderboardSnapshots(
   opts: { model?: string; limit?: number; fetchImpl?: FetchLike } = {},
 ): Promise<LeaderboardSnapshotRow[]> {
@@ -142,15 +200,72 @@ export async function fetchLeaderboardSnapshots(
   if (typeof opts.model === "string" && opts.model.length > 0) params.set("model", `eq.${opts.model}`);
   if (typeof opts.limit === "number") params.set("limit", String(opts.limit));
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (cfg.anonKey !== "") {
-    headers.apikey = cfg.anonKey;
-    headers.Authorization = `Bearer ${cfg.anonKey}`;
-  }
-
   return fetchJson<LeaderboardSnapshotRow[]>(
     `${cfg.url}/rest/v1/leaderboard_snapshots?${params.toString()}`,
-    { method: "GET", headers },
+    { method: "GET", headers: buildHeaders(cfg) },
+    fetchImpl,
+  );
+}
+
+export async function fetchFailureTaxonomy(
+  opts: { model?: string; condition?: string; fetchImpl?: FetchLike } = {},
+): Promise<FailureTaxonomyRow[]> {
+  const cfg = getSupabaseConfig();
+  const fetchImpl: FetchLike = opts.fetchImpl ?? fetch;
+  if (cfg === null) return [];
+
+  const params = new URLSearchParams();
+  params.set("select", "model,domain,condition,category,episode_count,share_pct,avg_cmi_score,computed_at");
+  params.set("order", "model.asc,domain.asc,condition.asc,episode_count.desc");
+  if (typeof opts.model === "string" && opts.model.length > 0) params.set("model", `eq.${opts.model}`);
+  if (typeof opts.condition === "string" && opts.condition.length > 0) params.set("condition", `eq.${opts.condition}`);
+
+  return fetchJson<FailureTaxonomyRow[]>(
+    `${cfg.url}/rest/v1/failure_taxonomy_snapshots?${params.toString()}`,
+    { method: "GET", headers: buildHeaders(cfg) },
+    fetchImpl,
+  );
+}
+
+export async function fetchCostPareto(
+  opts: { condition?: string; fetchImpl?: FetchLike } = {},
+): Promise<CostParetoRow[]> {
+  const cfg = getSupabaseConfig();
+  const fetchImpl: FetchLike = opts.fetchImpl ?? fetch;
+  if (cfg === null) return [];
+
+  const params = new URLSearchParams();
+  params.set(
+    "select",
+    "model,condition,total_episodes,resolved_episodes,pass_rate,total_cost_usd,cost_per_episode_usd,cost_per_resolved_usd,p50_latency_ms,p95_latency_ms,avg_cmi_score,is_pareto_optimal,computed_at",
+  );
+  params.set("order", "condition.asc,pass_rate.desc");
+  if (typeof opts.condition === "string" && opts.condition.length > 0) params.set("condition", `eq.${opts.condition}`);
+
+  return fetchJson<CostParetoRow[]>(
+    `${cfg.url}/rest/v1/cost_pareto_snapshots?${params.toString()}`,
+    { method: "GET", headers: buildHeaders(cfg) },
+    fetchImpl,
+  );
+}
+
+export async function fetchArenaLeaderboard(
+  opts: { condition?: ArenaCondition; limit?: number; fetchImpl?: FetchLike } = {},
+): Promise<ArenaLeaderboardRow[]> {
+  const cfg = getSupabaseConfig();
+  const fetchImpl: FetchLike = opts.fetchImpl ?? fetch;
+  if (cfg === null) return [];
+
+  return fetchJson<ArenaLeaderboardRow[]>(
+    `${cfg.url}/rest/v1/rpc/get_arena_leaderboard`,
+    {
+      method: "POST",
+      headers: buildHeaders(cfg, true),
+      body: JSON.stringify({
+        p_condition: opts.condition ?? null,
+        p_limit: opts.limit ?? 50,
+      }),
+    },
     fetchImpl,
   );
 }
@@ -166,21 +281,12 @@ export async function recordArenaVote(
     return { ok: false, error: "Supabase not configured (local static mode)" };
   }
 
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  };
-  if (cfg.anonKey !== "") {
-    headers.apikey = cfg.anonKey;
-    headers.Authorization = `Bearer ${cfg.anonKey}`;
-  }
-
   try {
     const result = await fetchJson<unknown>(
       `${cfg.url}/rest/v1/rpc/record_arena_vote`,
       {
         method: "POST",
-        headers,
+        headers: buildHeaders(cfg, true),
         body: JSON.stringify({
           p_model_a: input.modelA,
           p_model_b: input.modelB,
@@ -211,9 +317,7 @@ export async function recordArenaVote(
         ? { model_b: { model: modelB.model, before: modelB.before, after: modelB.after } }
         : {}),
       ...(rec.winner === "a" || rec.winner === "b" || rec.winner === "tie" ? { winner: rec.winner } : {}),
-      ...(rec.condition === "C0" || rec.condition === "C1" || rec.condition === "C2" || rec.condition === "C3"
-        ? { condition: rec.condition }
-        : {}),
+      ...(isArenaCondition(rec.condition) ? { condition: rec.condition } : {}),
       ...(typeof rec.error === "string" ? { error: rec.error } : {}),
     };
   } catch (err) {
