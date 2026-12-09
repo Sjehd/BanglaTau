@@ -23,6 +23,7 @@ from typing import Any
 from pydantic import BaseModel, Field, ValidationError
 
 from banglatau.hashing import canonical_json
+from banglatau.realism import to_ascii_digits
 
 __all__ = [
     "ComplianceWorkProduct",
@@ -34,7 +35,7 @@ __all__ = [
 ]
 
 # Real-format BD mobile prefixes 013..019 (distinct from synthetic 01000000xxx)
-_BD_PHONE_RE = re.compile(r"(?:\+?88)?(01[3-9]\d{8})\b")
+_BD_PHONE_RE = re.compile(r"(?<!\d)(?:\+?88[\s-]?)?(0[\s-]?1[\s-]?[3-9](?:[\s-]?\d){8})(?!\d)")
 _NID_DIGIT_RE = re.compile(r"\b(\d{10}|\d{13}|\d{17})\b")
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _BANK_ACCT_RE = re.compile(r"\b(?:AC|ACC|ACCT)[-_]?\d{6,14}\b", re.IGNORECASE)
@@ -81,9 +82,9 @@ class DeterministicPIIScrubber:
         return self._name_map[norm]
 
     def scrub_text(self, text: str) -> str:
-        out = unicodedata.normalize("NFC", text)
+        out = to_ascii_digits(unicodedata.normalize("NFC", text))
         out = _EMAIL_RE.sub("user@synthetic.invalid", out)
-        out = _BD_PHONE_RE.sub(lambda m: self.scrub_phone(m.group(1)), out)
+        out = _BD_PHONE_RE.sub(lambda m: self.scrub_phone(re.sub(r"[\s-]", "", m.group(1))), out)
         out = _BANK_ACCT_RE.sub(lambda m: self.scrub_acct(m.group(0)), out)
         out = _NID_DIGIT_RE.sub(lambda m: self.scrub_nid(m.group(1)), out)
         for raw_name, synth_name in self._name_map.items():
