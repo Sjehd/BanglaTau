@@ -123,6 +123,8 @@ def _infer_track(data: dict[str, Any]) -> str:
         return "field"
     if cond == "C23" or ver.startswith("v20"):
         return "federated"
+    if cond == "C24" or ver.startswith("v21"):
+        return "agrifin"
     if ver.startswith("v15"):
         return "apex"
     if "cross" in dom or data.get("dual_control"):
@@ -428,8 +430,8 @@ _UI_TEMPLATE = """<!doctype html>
 <body>
 <header>
   <div>
-    <h1 id="title-text">BanglaTau-2000 🇧🇩 v20.0 Federated Living Observatory &amp; Trajectory Replay</h1>
-    <p id="sub-text">2,071 verified tasks across 8 domains &amp; C0–C23 · Federated Registry &amp; BanglaTau-Agent-v2 (4B/9B) · Zero fabricated numbers</p>
+    <h1 id="title-text">BanglaTau-AgriFin 🇧🇩 v21.0 Agricultural Finance Observatory &amp; Trajectory Replay</h1>
+    <p id="sub-text">2,871 verified tasks across 9 domains + cross_domain &amp; C0–C24 · Federated Registry, KrishiLoan &amp; BanglaTau-Agent-v2 (4B/9B) · Zero fabricated numbers</p>
   </div>
   <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">বাংলা / English</button>
 </header>
@@ -450,6 +452,7 @@ _UI_TEMPLATE = """<!doctype html>
     <button class="tab" data-track="southasia" onclick="setTrack('southasia')">SouthAsia C21</button>
     <button class="tab" data-track="field" onclick="setTrack('field')">Field C22</button>
     <button class="tab" data-track="federated" onclick="setTrack('federated')">Federated C23</button>
+    <button class="tab" data-track="agrifin" onclick="setTrack('agrifin')">AgriFin C24</button>
     <button class="tab" data-track="apex" onclick="setTrack('apex')">Apex v15.0</button>
     <button class="tab" data-track="safety" onclick="setTrack('safety')">Safety</button>
     <button class="tab" data-track="crossborder" onclick="setTrack('crossborder')">Cross-Border</button>
@@ -492,8 +495,8 @@ _UI_TEMPLATE = """<!doctype html>
     <div id="mspi-box" class="empty">No verified C21 SouthAsia runs yet. Real runs populate MSPI accuracy &amp; prompt-injection parity across Bangla, Assamese, Hindi/Hinglish, and Urdu/Roman-Urdu here.</div>
     <h4 style="margin-top:14px;">Long-Horizon Work Products &amp; Field-vs-Lab Delta (C22)</h4>
     <div id="field-workproduct-box" class="empty">No verified C22 field-replay runs yet. Real runs populate bilingual compliance report checksum pass rates and Field-vs-Lab generalization deltas here.</div>
-    <h4 style="margin-top:14px;">v2.1 → v20.0 Federated Living Observatory, C0–C23 Mastery Radar &amp; BanglaTau-Agent-v2 (4B/9B)</h4>
-    <div id="v20-observatory-box" class="empty">No verified v20.0 federated runs yet. Real runs populate C0–C23 mastery radar charts, Federated Attestation badges, and BanglaTau-Agent-v2 (4B &amp; 9B) comparisons here.</div>
+    <h4 style="margin-top:14px;">v2.1 → v21.0 AgriFin Observatory, C0–C24 Mastery Radar &amp; BanglaTau-Agent-v2 (4B/9B)</h4>
+    <div id="v21-observatory-box" class="empty">No verified v21.0 AgriFin runs yet. Real runs populate C0–C24 mastery radar charts, KrishiLoan seasonal-credit audits, Federated Attestation badges, and BanglaTau-Agent-v2 (4B &amp; 9B) comparisons here.</div>
   </div>
 </main>
 <script id="bt-data" type="application/json">__PAYLOAD_JSON__</script>
@@ -506,8 +509,8 @@ let SORT_DESC = true;
 
 const I18N = {
   en: {
-    title: 'BanglaTau-2000 🇧🇩 v20.0 Federated Living Observatory & Trajectory Replay',
-    sub: '2,071 verified tasks across 8 domains & C0–C23 · Federated Registry & BanglaTau-Agent-v2 (4B/9B) · Zero fabricated numbers',
+    title: 'BanglaTau-AgriFin 🇧🇩 v21.0 Agricultural Finance Observatory & Trajectory Replay',
+    sub: '2,871 verified tasks across 9 domains + cross_domain & C0–C24 · Federated Registry, KrishiLoan & BanglaTau-Agent-v2 (4B/9B) · Zero fabricated numbers',
     empty: 'No verified results yet. Every metric is generated deterministically from real runs in results/*.json (dry_run=false). Mock runs are strictly excluded.',
     heatmap: 'Domain × Condition Heatmap (pass^1)',
     pareto: 'Pareto Frontier: Cost (USD) vs pass^1 / pass^4',
@@ -515,8 +518,8 @@ const I18N = {
     noReplay: 'No verified trajectories available yet. Run a real model evaluation to inspect turn-by-turn replays.'
   },
   bn: {
-    title: 'BanglaTau-2000 🇧🇩 v20.0 ফেডারেটেড লিভিং অবজারভেটরি ও ট্র্যাজেক্টরি রিপ্লে',
-    sub: '৮টি ডোমেইন ও C0–C23 শর্তে ২,০৭১ যাচাইকৃত টাস্ক · ফেডারেটেড রেজিস্ট্রি ও BanglaTau-Agent-v2 (4B/9B) · কোনো কাল্পনিক সংখ্যা নেই',
+    title: 'BanglaTau-AgriFin 🇧🇩 v21.0 কৃষি-অর্থনীতি অবজারভেটরি ও ট্র্যাজেক্টরি রিপ্লে',
+    sub: '৯টি ডোমেইন + cross_domain ও C0–C24 শর্তে ২,৮৭১ যাচাইকৃত টাস্ক · ফেডারেটেড রেজিস্ট্রি, KrishiLoan ও BanglaTau-Agent-v2 (4B/9B) · কোনো কাল্পনিক সংখ্যা নেই',
     empty: 'এখনও কোনো যাচাইকৃত ফলাফল নেই। প্রতিটি সংখ্যা results/*.json (dry_run=false) এর আসল রান থেকে স্বয়ংক্রিয়ভাবে তৈরি। Mock রান সম্পূর্ণ বাদ দেওয়া হয়।',
     heatmap: 'ডোমেইন × শর্ত হিটম্যাপ (pass^1)',
     pareto: 'প্যারেটো ফ্রন্টিয়ার: খরচ (USD) বনাম pass^1 / pass^4',

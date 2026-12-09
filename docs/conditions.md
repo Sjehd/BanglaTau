@@ -1,4 +1,4 @@
-# Conditions (`C0`–`C23` · `BanglaTau-2000` `v20.0.0`)
+# Conditions (`C0`–`C24` · `BanglaTau-AgriFin` `v21.0.0`)
 
 | ID | Slug | User Modality / Dialogue | Policy + Tool Environment |
 |---|---|---|---|

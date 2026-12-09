@@ -1,4 +1,4 @@
-"""Federated Benchmark Registry & Attestation Verifier (`banglatau/federation/`, `v20.0`).
+"""Federated Benchmark Registry & Attestation Verifier (`banglatau/federation/`, `v20.0+`).
 
 Implements the ``BanglaTau-2000`` Federated Living Standard governance layer:
 - ``FederatedNodeEntry``: cryptographically signed contributor / institution testbed

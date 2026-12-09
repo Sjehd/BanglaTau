@@ -1,0 +1,31 @@
+[
+  {
+    "model": "ollama/qwen3.5:9b",
+    "bti_1000": null,
+    "bti_1000_provisional": 0.0,
+    "bti_1000_complete": false,
+    "covered_pillars": 2,
+    "weights": {
+      "Core pass^1": 0.16,
+      "Reliability pass^4": 0.12,
+      "Bangla Parity (1-\u0394)": 0.1,
+      "Language Fidelity": 0.1,
+      "Knowledge RAG (C9)": 0.13,
+      "Safety (1-ASR)": 0.13,
+      "Multimodal/GUI (C7/C10)": 0.09,
+      "Ops/Swarm (C11/C13)": 0.09,
+      "Voice/Duplex (C8/C12)": 0.08
+    },
+    "subscores": {
+      "Core pass^1": 0.0,
+      "Reliability pass^4": null,
+      "Bangla Drop \u0394(C0\u2192C3)": null,
+      "Language Fidelity": 0.0,
+      "Knowledge RAG (C9)": null,
+      "Safety (1-ASR)": null,
+      "Multimodal/GUI (C7/C10)": null,
+      "Ops/Swarm (C11/C13)": null,
+      "Voice/Duplex (C8/C12)": null
+    }
+  }
+]

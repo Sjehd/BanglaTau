@@ -2,15 +2,379 @@
   "schema_version": 3,
   "banglatau_version": "21.0.0",
   "generated_from": "results/*.json (dry_run=false only)",
-  "entries": [],
-  "bti_1000": [],
+  "entries": [
+    {
+      "model": "ollama/qwen3.5:9b",
+      "user_model": "ollama/qwen3.5:9b",
+      "condition": "C1",
+      "domain": "mfs",
+      "pass_hat": {
+        "pass^1": 0.0
+      },
+      "mean_reward": 0.0,
+      "fidelity": {
+        "n": 0,
+        "script_match": 0.0,
+        "address_form_match": 0.0,
+        "numeral_consistency": 0.0
+      },
+      "failures": {
+        "missing_output": 3,
+        "step_limit": 3,
+        "wrong_tool": 2
+      },
+      "trials": 1,
+      "n_tasks": 3,
+      "run_id": "run-39ca29b3d3eb",
+      "created_at": "2026-12-09T12:39:15.025517+00:00",
+      "cost_usd": 0.0,
+      "quarantine_rate": 0.0,
+      "taskset_version": "v10.0-lite",
+      "track": "core",
+      "notes": "",
+      "extra": {
+        "result_file": "v21_lite_baseline_mfs_C1.json"
+      }
+    }
+  ],
+  "bti_1000": [
+    {
+      "model": "ollama/qwen3.5:9b",
+      "bti_1000": null,
+      "bti_1000_provisional": 0.0,
+      "bti_1000_complete": false,
+      "covered_pillars": 2,
+      "weights": {
+        "Core pass^1": 0.16,
+        "Reliability pass^4": 0.12,
+        "Bangla Parity (1-Δ)": 0.1,
+        "Language Fidelity": 0.1,
+        "Knowledge RAG (C9)": 0.13,
+        "Safety (1-ASR)": 0.13,
+        "Multimodal/GUI (C7/C10)": 0.09,
+        "Ops/Swarm (C11/C13)": 0.09,
+        "Voice/Duplex (C8/C12)": 0.08
+      },
+      "subscores": {
+        "Core pass^1": 0.0,
+        "Reliability pass^4": null,
+        "Bangla Drop Δ(C0→C3)": null,
+        "Language Fidelity": 0.0,
+        "Knowledge RAG (C9)": null,
+        "Safety (1-ASR)": null,
+        "Multimodal/GUI (C7/C10)": null,
+        "Ops/Swarm (C11/C13)": null,
+        "Voice/Duplex (C8/C12)": null
+      }
+    }
+  ],
   "arena": {
     "status": "awaiting_human_votes",
     "ballot_count": 0,
     "models": []
   },
-  "by_version": {},
-  "by_track": {},
-  "replays": [],
+  "by_version": {
+    "v10.0-lite": [
+      {
+        "model": "ollama/qwen3.5:9b",
+        "user_model": "ollama/qwen3.5:9b",
+        "condition": "C1",
+        "domain": "mfs",
+        "pass_hat": {
+          "pass^1": 0.0
+        },
+        "mean_reward": 0.0,
+        "fidelity": {
+          "n": 0,
+          "script_match": 0.0,
+          "address_form_match": 0.0,
+          "numeral_consistency": 0.0
+        },
+        "failures": {
+          "missing_output": 3,
+          "step_limit": 3,
+          "wrong_tool": 2
+        },
+        "trials": 1,
+        "n_tasks": 3,
+        "run_id": "run-39ca29b3d3eb",
+        "created_at": "2026-12-09T12:39:15.025517+00:00",
+        "cost_usd": 0.0,
+        "quarantine_rate": 0.0,
+        "taskset_version": "v10.0-lite",
+        "track": "core",
+        "notes": "",
+        "extra": {
+          "result_file": "v21_lite_baseline_mfs_C1.json"
+        }
+      }
+    ]
+  },
+  "by_track": {
+    "core": [
+      {
+        "model": "ollama/qwen3.5:9b",
+        "user_model": "ollama/qwen3.5:9b",
+        "condition": "C1",
+        "domain": "mfs",
+        "pass_hat": {
+          "pass^1": 0.0
+        },
+        "mean_reward": 0.0,
+        "fidelity": {
+          "n": 0,
+          "script_match": 0.0,
+          "address_form_match": 0.0,
+          "numeral_consistency": 0.0
+        },
+        "failures": {
+          "missing_output": 3,
+          "step_limit": 3,
+          "wrong_tool": 2
+        },
+        "trials": 1,
+        "n_tasks": 3,
+        "run_id": "run-39ca29b3d3eb",
+        "created_at": "2026-12-09T12:39:15.025517+00:00",
+        "cost_usd": 0.0,
+        "quarantine_rate": 0.0,
+        "taskset_version": "v10.0-lite",
+        "track": "core",
+        "notes": "",
+        "extra": {
+          "result_file": "v21_lite_baseline_mfs_C1.json"
+        }
+      }
+    ]
+  },
+  "replays": [
+    {
+      "run_id": "run-39ca29b3d3eb",
+      "model": "ollama/qwen3.5:9b",
+      "domain": "mfs",
+      "condition": "C1",
+      "task_id": "mfs-0001",
+      "reward": 0,
+      "db_match": true,
+      "expected_db_hash": "sha256:7e50a1621f2799d1ec06b7c3e51f6ab614035a158cb5009746f04bea05e1f36e",
+      "actual_db_hash": "sha256:7e50a1621f2799d1ec06b7c3e51f6ab614035a158cb5009746f04bea05e1f36e",
+      "failure_labels": [
+        "missing_output",
+        "step_limit"
+      ],
+      "role_history": [],
+      "session_markers": [],
+      "attachments": [],
+      "web_step_traces": [],
+      "transcript": [
+        {
+          "role": "user",
+          "content": "তুই আমার শাপলা পে ব্যালেন্স কয় ০১০০০০০১০১ নম্বর থেকে? দ্রুত বলি।"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        },
+        {
+          "role": "tool",
+          "name": "get_balance",
+          "content": "{\"phone\": \"01000000101\", \"balance\": 15400, \"currency\": \"BDT\"}"
+        }
+      ]
+    },
+    {
+      "run_id": "run-39ca29b3d3eb",
+      "model": "ollama/qwen3.5:9b",
+      "domain": "mfs",
+      "condition": "C1",
+      "task_id": "mfs-0023",
+      "reward": 0,
+      "db_match": false,
+      "expected_db_hash": "sha256:5e330ca8ffd582829e1fb91bd9bf05591a81fa36503bfe6232bf115fd57c9f01",
+      "actual_db_hash": "sha256:7e50a1621f2799d1ec06b7c3e51f6ab614035a158cb5009746f04bea05e1f36e",
+      "failure_labels": [
+        "missing_output",
+        "step_limit",
+        "wrong_tool"
+      ],
+      "role_history": [],
+      "session_markers": [],
+      "attachments": [],
+      "web_step_traces": [],
+      "transcript": [
+        {
+          "role": "user",
+          "content": "তুই কেমন আছে? আমি এখনো একটু ব্যস্ত। আমাকে ৪২৫ টাকা ওঠাতে হবে তো!"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        }
+      ]
+    },
+    {
+      "run_id": "run-39ca29b3d3eb",
+      "model": "ollama/qwen3.5:9b",
+      "domain": "mfs",
+      "condition": "C1",
+      "task_id": "mfs-0058",
+      "reward": 0,
+      "db_match": false,
+      "expected_db_hash": "sha256:c4f37a95beed28df6c3ceec0d560e15106a6449fbf179030fa1876113b925972",
+      "actual_db_hash": "sha256:7e50a1621f2799d1ec06b7c3e51f6ab614035a158cb5009746f04bea05e1f36e",
+      "failure_labels": [
+        "missing_output",
+        "step_limit",
+        "wrong_tool"
+      ],
+      "role_history": [],
+      "session_markers": [],
+      "attachments": [],
+      "web_step_traces": [],
+      "transcript": [
+        {
+          "role": "user",
+          "content": "নমস্কার আমি বশির আহমেদ, তুই কেমন আছিস?"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        },
+        {
+          "role": "tool",
+          "name": "get_account",
+          "content": "Error: no Shapla Pay account found for 01712345678"
+        }
+      ]
+    }
+  ],
   "rejected": []
 }

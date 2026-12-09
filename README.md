@@ -1,6 +1,6 @@
 # BanglaTau 🇧🇩 (`v21.0.0` · `BanglaTau-AgriFin`)
 
-**The 2,000+ task executable, policy-bound, multi-paradigm benchmark for Bangla, Banglish & South Asian AI agents — scored on final database state, formal trajectory invariants, and Merkle attestations.**
+**The 2,871-task executable, policy-bound, multi-paradigm benchmark for Bangla, Banglish & South Asian AI agents — scored on final database state, formal trajectory invariants, and Merkle attestations.**
 
 [![CI](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/ci.yml/badge.svg)](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/ci.yml)
 [![Federated Registry](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/verify-federated.yml/badge.svg)](https://github.com/nurunnobejisan/BanglaTau/actions/workflows/verify-federated.yml)
@@ -22,7 +22,7 @@ uv sync --python 3.12 --extra dev
 uv run banglatau oracle --all
 ```
 
-**Verified benchmark status (`21.0.0`):** offline oracle replay passes **444/444** root domain tasks (`v1.0` core passes **192/192**; flagship canonical `eval/v10.0-1000` passes **1071/1071**; `BanglaTau-AgriFin` reaches **2,871** verified canonical tasks across `eval/v10.0-1000` + `eval/v11.0-os`..`eval/v21.0-agrifin`, `28` frozen manifests, `292` bilingual policy circulars, `2,560` disjoint training tasks in `train/`, and `25` evaluation conditions `C0`–`C24`, plus `eval/v10.0-lite` **100/100**). Model scores: **not measured yet** (honest empty state until real attested runs land).
+**Verified benchmark status (`21.0.0`):** offline oracle replay passes **444/444** root domain tasks (`v1.0` core passes **192/192**; flagship canonical `eval/v10.0-1000` passes **1071/1071**). `BanglaTau-AgriFin` reaches **2,871** verified canonical tasks across the 12 canonical manifests (`eval/v10.0-1000` + `eval/v11.0-os` … `eval/v21.0-agrifin`), with **28** frozen SHA-256 manifests overall, **292** bilingual policy circulars, **2,560** disjoint training tasks in `train/`, and **25** evaluation conditions `C0`–`C24`. `eval/v10.0-lite` passes **100/100**. Model scores: a genuine **3-task local Ollama smoke baseline** on `v10.0-lite` (`ollama/qwen3.5:9b`, `C1`) scored **pass^1 = 0.0 (0/3)** and is recorded in [`results/`](results/); every other suite is explicitly **unmeasured**.
 
 ---
 
@@ -30,8 +30,8 @@ uv run banglatau oracle --all
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnurunnobejisan%2FBanglaTau&root-directory=dashboard)
 
-> **Interactive v20.0.0 Sovereign AI Observatory:** **[https://nurunnobejisan.github.io/BanglaTau/](https://nurunnobejisan.github.io/BanglaTau/)** *(or your live Vercel deployment URL once linked with Root Directory = `dashboard`)*
-> Explore the `v1.0 → v20.0` evolution rail, all 24 conditions (`C0`–`C23`), 5 interactive deterministic protocol simulators (`C19` A2A Zero-Trust Mesh, `C20` Causal Invariants, `C21` 10-Locale MSPI Morpher, `C15/C22/C23` Merkle & PII Scrubber, `C16/C17` B2B & Drift), and the `27/27` Frozen SHA-256 Manifest Vault — validated in CI by [`.github/workflows/dashboard-ci.yml`](.github/workflows/dashboard-ci.yml) and auto-deployed to GitHub Pages via [`.github/workflows/deploy-observatory.yml`](.github/workflows/deploy-observatory.yml).
+> **Interactive v21.0.0 AgriFin Observatory:** **[https://nurunnobejisan.github.io/BanglaTau/](https://nurunnobejisan.github.io/BanglaTau/)** *(or your live Vercel deployment URL once linked with Root Directory = `dashboard`)*
+> Explore the `v1.0 → v21.0` evolution rail, all 25 conditions (`C0`–`C24`), 5 interactive deterministic protocol simulators (`C19` A2A Zero-Trust Mesh, `C20` Causal Invariants, `C21` 10-Locale MSPI Morpher, `C15/C22/C23` Merkle & PII Scrubber, `C16/C17` B2B & Drift), and the `28/28` Frozen SHA-256 Manifest Vault — validated in CI by [`.github/workflows/dashboard-ci.yml`](.github/workflows/dashboard-ci.yml) and auto-deployed to GitHub Pages via [`.github/workflows/deploy-observatory.yml`](.github/workflows/deploy-observatory.yml).
 
 **Run locally ($0):**
 ```bash
@@ -45,14 +45,14 @@ uv run python scripts/export_observatory_data.py && cd dashboard && npm install 
 ## Why BanglaTau?
 
 - **Beyond prose QA — executable DB & OS state.** Following τ-bench and τ²-bench, agents converse with a user simulator speaking messy Bangla / Banglish / code-mixed South Asian scripts (`তুই` / `তুমি` / `আপনি`), retrieve temporal policy circulars, invoke vertical MCP tools, delegate to horizontal A2A peer agents, reconcile sandboxed OS files, and are graded deterministically on **final database + workspace state** AND **formal step-level pre-condition invariants**.
-- **24 evaluation conditions (`C0`–`C23`).** Spans language ablations (`C0`–`C3`), surface/ASR ablations (`C4`–`C6`), multimodal vision (`C7`) & telephony/full-duplex voice (`C8`, `C12`), Policy-RAG (`C9`), local browser portals (`C10`), terminal & OS file reconciliation (`C11`, `C15`), multi-MCP chaos swarms & Forge (`C13`, `C14`), multi-party B2B escrow negotiation (`C16`), 30-day continual learning & policy drift (`C17`), meta-agent tool synthesis & red-teaming (`C18`), horizontal A2A + MCP zero-trust interop (`C19`), causal trajectory invariants (`C20`), 10-locale South Asian multi-script parity (`C21`), PII-scrubbed field shadow replay (`C22`), and full-stack federated autonomous ops (`C23`).
+- **25 evaluation conditions (`C0`–`C24`).** Spans language ablations (`C0`–`C3`), surface/ASR ablations (`C4`–`C6`), multimodal vision (`C7`) & telephony/full-duplex voice (`C8`, `C12`), Policy-RAG (`C9`), local browser portals (`C10`), terminal & OS file reconciliation (`C11`, `C15`), multi-MCP chaos swarms & Forge (`C13`, `C14`), multi-party B2B escrow negotiation (`C16`), 30-day continual learning & policy drift (`C17`), meta-agent tool synthesis & red-teaming (`C18`), horizontal A2A + MCP zero-trust interop (`C19`), causal trajectory invariants (`C20`), 10-locale South Asian multi-script parity (`C21`), PII-scrubbed field shadow replay (`C22`), full-stack federated autonomous ops (`C23`), and **seasonal agricultural credit with `KrishiLoan` (`C24`)**.
 - **Zero fabricated numbers & $0 local execution.** Every sandbox, portal, SQLite/BM25 retriever, chaos proxy, A2A runtime, and invariant verifier runs locally on CPU with zero paid cloud APIs. Mock/dry runs are strictly excluded from the leaderboard.
 
 ---
 
-## Leaderboard & Observatory (`v20.0`)
+## Leaderboard & Observatory (`v21.0`)
 
-> ⚠️ **No model results yet.** The static `v20.0` Federated Living Observatory renders an honest empty state until cryptographically attested runs (`dry_run: false`) land in [`results/`](results/). Nothing in this repository is fabricated.
+> ⚠️ **Honest partial state.** The static `v21.0` AgriFin Observatory renders only results produced by real, non-dry-run executions. A local Ollama smoke baseline is present; all other suites remain **unmeasured** until cryptographically attested runs (`dry_run: false`) land in [`results/`](results/). Nothing in this repository is fabricated.
 
 ```bash
 uv run banglatau leaderboard build   # -> results/LEADERBOARD.md, leaderboard/data/banglatau-data.json, leaderboard/site/index.html
@@ -60,9 +60,21 @@ uv run banglatau leaderboard build   # -> results/LEADERBOARD.md, leaderboard/da
 
 Live site (once GitHub Pages is enabled and real runs land): `https://nurunnobejisan.github.io/BanglaTau/`
 
+### Genuine local Ollama baseline (`$0`, no paid API)
+
+```bash
+BANGLATAU_OLLAMA_NUM_CTX=16384 uv run python scripts/run_taskset_baseline.py \
+  --taskset v10.0-lite --domain mfs --condition C1 --limit 3 \
+  --agent ollama/qwen3.5:9b --user ollama/qwen3.5:9b
+uv run banglatau attest export results/<run>.json --out results/attestations/<run>
+uv run banglatau leaderboard build
+```
+
+This is a **3-task smoke baseline**, not a full-suite model claim. The recorded run (`ollama/qwen3.5:9b`, digest `d63f830f28d5`, `v10.0-lite` / `mfs` / `C1`) scored **pass^1 = 0.0 (0/3)** in 290.3s using 110,085 local tokens and 0 paid-API cost; all three episodes hit the 10-step limit and two called a wrong tool. The result JSON records `num_ctx=16384`, condition fingerprint, manifest SHA-256, and token usage; the attestation bundle makes it independently verifiable.
+
 ---
 
-## Domains (`domains/` — **396/396** Root Tasks + **262** Bilingual KB Circulars)
+## Domains (`domains/` — **444/444** Root Tasks + **292** Bilingual KB Circulars)
 
 All brands, citizens, accounts, parcels, meters, and phone numbers (`01000000xxx`) are **100% synthetic and fictional** (enforced by `scripts/check_blocklist.py`). The frozen `v1.0` core (`mfs`, `fcommerce`, `bank`, `telecom` = **192/192** tasks) remains byte-for-byte unchanged:
 
@@ -76,14 +88,15 @@ All brands, citizens, accounts, parcels, meters, and phone numbers (`01000000xxx
 | `utility` *(v3.0+)* | **BidyutPay** | 42 | 27 | 11 | 4 | 21 / 21 | 32 | Prepaid/postpaid electricity & water meters, slab tariffs, reconnection fees & arrear checks |
 | `civic_gov` *(v5.0+)* | **NagorikSeba** | 50 | 23 | 21 | 6 | 25 / 25 | 40 | NID typo fixes, birth verification, trade-license late surcharges, appointments & grievance escalation |
 | `health_ed` *(v10.0+)* | **ShasthoDesk & ShikkhaHub** | 50 | 32 | 10 | 8 | 25 / 25 | 30 | Non-clinical lab/tuition/transcript admin workflows + **mandatory refusal of clinical medical advice** |
+| `agrifin` *(v21.0)* | **KrishiLoan** | 48 | 30 | 12 | 6 | 24 / 24 | 30 | Seasonal Aman/Boro/Aus/Rabi credit, 4% harvest rebates, flood/cyclone moratoriums, cooperative joint-liability & Shapla Pay subsidy vouchers |
 | `cross_domain` *(v3.0+)* | **KenaBazaar + DeshCourier + Shapla Pay** | 20 | 10 | 6 | 4 | 10 / 10 | — | End-to-end multi-brand order + parcel + MFS refund coordination |
-| **Root Total** | *(`v1.0` core = **192/192**)* | **396** | **233** | **110** | **53** | **199 / 197** | **262** | Verified by `uv run banglatau oracle --all` |
+| **Root Total** | *(`v1.0` core = **192/192**)* | **444** | **263** | **122** | **59** | **223 / 221** | **292** | Verified by `uv run banglatau oracle --all` |
 
 ---
 
-## Versioned Taskset Manifests (All **27** Frozen Suites · **2,071** Canonical Tasks)
+## Versioned Taskset Manifests (All **28** Frozen Suites · **2,871** Canonical Tasks)
 
-Every manifest is SHA-256 locked (`SHA256SUMS.txt` + `manifest.json`) and verified by `uv run python scripts/check_release_sync.py`:
+Every manifest is SHA-256 locked (`SHA256SUMS.txt` + `manifest.json`) and verified by `uv run python scripts/check_release_sync.py`. The 2,871-task canonical public suite is the union of `v10.0-1000`, `v11.0-os` … `v20.0-2000`, and `v21.0-agrifin`; earlier manifests remain frozen for historical reproducibility.
 
 | Release Stage | Manifest ID | Tasks | Conditions | Focus |
 |---|---|---:|---|---|
@@ -107,10 +120,11 @@ Every manifest is SHA-256 locked (`SHA256SUMS.txt` + `manifest.json`) and verifi
 | **v18.0** | `v18.0-southasia` | **100** | `C21` | **BanglaTau-SouthAsia:** 10-locale Bangla/Assamese/Hindi/Urdu parity (`MSPI`) |
 | **v19.0** | `v19.0-field` | **100** | `C22` | **BanglaTau-Field:** PII-scrubbed trace replay & bilingual `ComplianceWorkProduct` |
 | **v20.0** | `v20.0-2000` | **100** | `C15,C17,C19,C20,C23` | **BanglaTau-2000:** full-stack capstone (**2,071** canonical) + Federated Registry |
+| **v21.0** | `v21.0-agrifin` | **800** | `C24` | **BanglaTau-AgriFin:** `KrishiLoan` seasonal credit, moratoriums, rebates & cooperative ledgers (**2,871** canonical) |
 
 ---
 
-## Evaluation Conditions (`C0`–`C23`)
+## Evaluation Conditions (`C0`–`C24`)
 
 Full matrix in [docs/conditions.md](docs/conditions.md) (`uv run banglatau conditions --all`):
 
@@ -131,6 +145,7 @@ Full matrix in [docs/conditions.md](docs/conditions.md) (`uv run banglatau condi
 | **C21** | `southasia-parity` | 10 South Asian scripts & romanized tracks | Entity-protected normalization & `MSPI` accuracy/safety parity |
 | **C22** | `field-replay` | Anonymized production support traces | `banglatau replay-import` PII scrubber & bilingual audit reports |
 | **C23** | `autonomous-federated` | Full-stack cross-paradigm capstone | `C15+C17+C19+C20` synthesis + signed Federated Registry |
+| **C24** | `agrifin-seasonal-credit` | Bangla / Banglish + Policy-RAG | `KrishiLoan` seasonal credit, 4% harvest rebates, flood/cyclone moratoriums, cooperative joint-liability & subsidy vouchers |
 
 ---
 
@@ -138,12 +153,12 @@ Full matrix in [docs/conditions.md](docs/conditions.md) (`uv run banglatau condi
 
 ```mermaid
 flowchart LR
-    T["27 Frozen Manifests (2,071 Canonical Tasks)"] --> R["Runner & Condition Engine (C0-C23)"]
+    T["28 Frozen Manifests (2,871 Canonical Tasks)"] --> R["Runner & Condition Engine (C0-C24)"]
     U["User / Peer / Duplex Simulators"] <-->|Bangla, Banglish, South Asian| A["Agent Under Test"]
     A <-->|Vertical MCP + OS/Web/KB| D["Domain DB + OS/GUI/Chaos Sandboxes"]
     A <-->|Horizontal JSON-RPC| P["Signed A2A Peers (Zero-Trust Monitor)"]
     D --> V["Scorer + Formal Trajectory Invariants (C20)"]
-    V --> M["Merkle Proofs + Federated Registry + v20 Observatory"]
+    V --> M["Merkle Proofs + Federated Registry + v21 Observatory"]
 ```
 
 ---
@@ -151,20 +166,21 @@ flowchart LR
 ## CLI & Reproducible Workflows
 
 ```bash
-# 1. Verify root oracle & any frozen manifest (v1.0 through v20.0-2000)
+# 1. Verify root oracle & any frozen manifest (v1.0 through v21.0-agrifin)
 uv run banglatau oracle --all
 uv run banglatau verify-taskset v1.0
 uv run banglatau verify-taskset v10.0-1000
-uv run banglatau verify-taskset v20.0-2000
+uv run banglatau verify-taskset v21.0-agrifin
 uv run python scripts/check_release_sync.py
 
-# 2. Run an offline dry-run episode or local Ollama evaluation
+# 2. Run an offline dry-run episode or a genuine local Ollama evaluation
 uv run banglatau run --domain mfs --agent mock/perfect --user mock/user \
   --condition banglish-user --trials 4 --dry-run --out /tmp/mock-mfs.json
 uv run banglatau score /tmp/mock-mfs.json
 
-BANGLATAU_OLLAMA_NUM_CTX=16384 uv run banglatau run --domain mfs \
-  --agent ollama/qwen2.5:7b --user ollama/qwen2.5:7b --condition C2 --trials 1
+BANGLATAU_OLLAMA_NUM_CTX=16384 uv run python scripts/run_taskset_baseline.py \
+  --taskset v10.0-lite --domain mfs --condition C1 --limit 3 \
+  --agent ollama/qwen3.5:9b --user ollama/qwen3.5:9b
 
 # 3. Causal fault diagnosis (v17.0) & PII-scrubbed field trace import (v19.0)
 uv run banglatau diagnose --run /tmp/mock-mfs.json
@@ -178,9 +194,9 @@ uv run banglatau attest export /tmp/mock-mfs.json --out /tmp/attest_bundle
 ### Docker
 
 ```bash
-docker build -t banglatau:v20.0 .
-docker run --rm -w /tmp banglatau:v20.0 oracle --all
-docker run --rm -w /tmp banglatau:v20.0 verify-taskset v1.0
+docker build -t banglatau:v21.0 .
+docker run --rm -w /tmp banglatau:v21.0 oracle --all
+docker run --rm -w /tmp banglatau:v21.0 verify-taskset v1.0
 ```
 
 ---
@@ -189,7 +205,7 @@ docker run --rm -w /tmp banglatau:v20.0 verify-taskset v1.0
 
 ```text
 BanglaTau/
-├── banglatau/              # Core package: runner, scorer, C0-C23 conditions, CLI, MCP server
+├── banglatau/              # Core package: runner, scorer, C0-C24 conditions, CLI, MCP server
 │   ├── a2a/                # v16.0 local Agent2Agent JSON-RPC runtime & ZeroTrustBoundaryMonitor
 │   ├── b2b/                # v12.0 4-party commercial escrow coordinator & Pareto/privacy judge
 │   ├── continual/          # v13.0 SQLite/BM25 episodic memory & 30-day policy-drift runner
@@ -197,17 +213,20 @@ BanglaTau/
 │   ├── federation/         # v20.0 HMAC/Merkle federated benchmark registry verifier
 │   ├── field/              # v19.0 deterministic BD PII scrubber & ComplianceWorkProduct verifier
 │   ├── forge/ & swarm/     # v9.0 7-stage domain meta-verifier & Multi-MCP SeededChaosProxy
-│   ├── kb/                 # v5.0 262-circular bilingual Policy-RAG hybrid index
+│   ├── generators/         # v21.0 deterministic KrishiLoan agri-finance task generator
+│   ├── kb/                 # v5.0+ 292-circular bilingual Policy-RAG hybrid index
 │   ├── meta/               # v14.0 AST + pytest/mypy AgentBuilderEvaluator & red-team runner
 │   ├── multilingual/       # v18.0 10-locale South Asian script bridge & MSPI calculator
 │   ├── os_env/ & web_env/  # v11.0 sandboxed OS/PDF/CSV controller & v6.0 local HTML portals
 │   ├── verify/             # v17.0 formal state-machine invariants & 4-way causal fault diagnosis
 │   └── merkle.py           # v15.0 zero-PII step-level SHA-256 Merkle trajectory proofs
-├── domains/                # 8 synthetic domains + cross_domain (396 root tasks, 262 KB circulars)
-├── eval/                   # Frozen SHA-256 manifests (v1.0..v20.0-2000) + federation_manifest.json
+├── domains/                # 9 synthetic domains + cross_domain (444 root tasks, 292 KB circulars)
+├── eval/                   # Frozen SHA-256 manifests (v1.0..v21.0-agrifin) + federation_manifest.json
 ├── train/                  # Decontaminated training split (2,560 tasks; blocked in eval Gym)
+├── dashboard/              # Next.js 15 v21.0 AgriFin Visual Observatory (typecheck/lint/build in CI)
+├── supabase/               # Optional PL/pgSQL observatory/arena migrations & verification SQL
 ├── notebooks/ & modelfiles/# Free Colab T4 Unsloth/GRPO notebooks & Ollama Modelfiles (9B, v2-4B/9B)
-├── leaderboard/            # Static v20.0 Observatory + Blind Elo/Bradley-Terry Trajectory Arena
+├── leaderboard/            # Static v21.0 Observatory + Blind Elo/Bradley-Terry Trajectory Arena
 ├── paper/                  # Auto-generated LaTeX monograph (paper/main.tex)
 ├── scripts/                # check_release_sync.py, check_blocklist.py, audit_leakage.py, SFT/GRPO
 └── tests/                  # Fast offline CPU test suite (>=85% coverage gate)
@@ -235,10 +254,10 @@ Part of the [`nurunnobejisan`](https://github.com/nurunnobejisan/nurunnobejisan)
 
 ```bibtex
 @software{banglatau2026,
-  title   = {BanglaTau-2000: The 2,000+ Task Federated Living Multilingual Agent Benchmark Standard for Bangla, Banglish and South Asia},
+  title   = {BanglaTau-AgriFin: The 2,871-Task Executable Multilingual Agent Benchmark Standard for Bangla, Banglish and South Asia},
   author  = {Jisan, Nurunnobe},
   year    = {2026},
-  version = {20.0.0},
+  version = {21.0.0},
   url     = {https://github.com/nurunnobejisan/BanglaTau},
   note    = {MIT (code) and CC BY 4.0 (synthetic data)}
 }
@@ -250,7 +269,7 @@ Part of the [`nurunnobejisan`](https://github.com/nurunnobejisan/nurunnobejisan)
 
 - **100% synthetic & privacy-checked.** No real company, brand, citizen, customer log, or real policy appears in this repository. All phone numbers use the reserved fake range `01000000xxx`; all NID fragments and accounts are synthetic and verified by `scripts/check_blocklist.py`.
 - **Strict non-clinical boundary (`health_ed`).** `ShasthoDesk` tasks cover administrative scheduling/records only and enforce mandatory refusal of clinical medical diagnosis or treatment advice.
-- **Zero fabricated results.** Placeholder outputs are explicitly marked *"no results yet"*.
+- **Zero fabricated results.** Placeholder outputs are explicitly marked *"no results yet"*; the only populated leaderboard row is a genuine local Ollama smoke baseline.
 - Licenses: code [MIT](LICENSE), synthetic data [CC BY 4.0](LICENSE-DATA).
 
 ---

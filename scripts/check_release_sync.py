@@ -1,12 +1,11 @@
-"""Verify 100% numeric, manifest, and version (`10.0.0`) consistency across the repository (`v10.0`).
+"""Verify numeric, manifest, and version (`21.0.0`) consistency across the repository (`v21.0`).
 
 Checks:
-1. `pyproject.toml`, `banglatau/__init__.py`, `CITATION.cff`, `CHANGELOG.md`, and `hf/README.md`
-   all declare version `10.0.0`.
-2. `README.md` and `README.bn.md` reflect exact `v1.0` (`192`), root `domains/` (`396`),
-   `v10.0-lite` (`100`), and `v10.0-1000` (`>= 1000`) counts.
-3. `docs/conditions.md` documents every condition `C0` through `C13`.
-4. All 17 frozen manifests (`v1.0` through `v10.0-1000`) exist, pass `verify_taskset`,
+1. `pyproject.toml`, `CITATION.cff`, `CHANGELOG.md`, and `hf/README.md` declare `21.0.0`.
+2. `README.md` and `README.bn.md` reflect the live root-domain (`444`), KB-circular (`292`),
+   canonical (`2,871`), and frozen-manifest (`28`) counts.
+3. `docs/conditions.md` documents every condition `C0` through `C24`.
+4. All 28 frozen manifests (`v1.0` through `v21.0-agrifin`) exist, pass `verify_taskset`,
    and include `SHA256SUMS.txt` where under `eval/`.
 5. `Dockerfile`, `paper/main.tex`, `results/leaderboard.json`, `leaderboard/site/index.html`,
    and `leaderboard/arena/index.html` are present and synchronized with `banglatau_version == __version__`.
@@ -21,6 +20,7 @@ from pathlib import Path
 
 from banglatau import __version__
 from banglatau.conditions import ALL_CONDITIONS
+from banglatau.domains import list_all_domains, load_domain
 from banglatau.tasksets import load_manifest, verify_taskset
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +42,23 @@ REQUIRED_MANIFESTS: tuple[str, ...] = (
     "v9.0-forge",
     "v10.0-crossborder",
     "v10.0-lite",
+    "v10.0-1000",
+    "v11.0-os",
+    "v12.0-b2b",
+    "v13.0-continual",
+    "v14.0-meta",
+    "v15.0-apex",
+    "v16.0-a2a",
+    "v17.0-causal",
+    "v18.0-southasia",
+    "v19.0-field",
+    "v20.0-2000",
+    "v21.0-agrifin",
+)
+
+# The canonical public suite is the union of the flagship 1,000-task manifest,
+# the ten 100-task frontier manifests (v11-v20), and the 800-task AgriFin suite.
+CANONICAL_MANIFESTS: tuple[str, ...] = (
     "v10.0-1000",
     "v11.0-os",
     "v12.0-b2b",
@@ -106,14 +123,35 @@ def check_release_sync(repo: Path = ROOT) -> list[str]:
     if int(m_lite["total_tasks"]) != 100:
         errors.append(f"v10.0-lite total_tasks={m_lite['total_tasks']} (!= 100)")
 
+    root_total = sum(len(load_domain(d).tasks) for d in list_all_domains())
+    kb_total = sum(len(load_domain(d).kb_docs) for d in list_all_domains())
+    canonical_total = sum(int(load_manifest(v)["total_tasks"]) for v in CANONICAL_MANIFESTS)
+
     readme_en = (repo / "README.md").read_text(encoding="utf-8")
-    for needle in (f"**{m_v1['total_tasks']}/{m_v1['total_tasks']}**", f"**{m_1000['total_tasks']}/{m_1000['total_tasks']}**", ver):
+    for needle in (
+        f"**{m_v1['total_tasks']}/{m_v1['total_tasks']}**",
+        f"**{m_1000['total_tasks']}/{m_1000['total_tasks']}**",
+        f"**{root_total}/{root_total}**",
+        f"**{kb_total}**",
+        f"**{canonical_total:,}**",
+        f"**{len(REQUIRED_MANIFESTS)}**",
+        ver,
+    ):
         if needle not in readme_en:
             errors.append(f"README.md missing expected token {needle!r}")
 
     readme_bn = (repo / "README.bn.md").read_text(encoding="utf-8")
-    if "BanglaTau-1000" not in readme_bn:
-        errors.append("README.bn.md missing BanglaTau-1000 reference")
+    for needle in (
+        f"**{root_total}**",
+        f"**{kb_total}**",
+        f"**{canonical_total:,}**",
+        "BanglaTau-AgriFin",
+        "KrishiLoan",
+        "C0",
+        "C24",
+    ):
+        if needle not in readme_bn:
+            errors.append(f"README.bn.md missing expected token {needle!r}")
 
     # 5. Paper monograph & Leaderboard sync
     if not (repo / "paper" / "main.tex").is_file():
@@ -128,6 +166,12 @@ def check_release_sync(repo: Path = ROOT) -> list[str]:
         fed_res = verify_federation_file(fed_path)
         if not fed_res.get("ok"):
             errors.append(f"eval/federation_manifest.json failed verification: {fed_res.get('errors')}")
+        fed_data = json.loads(fed_path.read_text(encoding="utf-8"))
+        if int(fed_data.get("canonical_public_tasks", 0)) != canonical_total:
+            errors.append(
+                "eval/federation_manifest.json canonical_public_tasks="
+                f"{fed_data.get('canonical_public_tasks')} != live canonical total {canonical_total}"
+            )
 
     data_json = repo / "leaderboard" / "data" / "banglatau-data.json"
     if not data_json.is_file():

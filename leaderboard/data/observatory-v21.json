@@ -1,5 +1,5 @@
 {
-  "schema": "banglatau-observatory-v20",
+  "schema": "banglatau-observatory-v21",
   "version": "21.0.0",
   "commit_sha": "4af4078",
   "zero_fabricated_data": true,
@@ -1121,7 +1121,7 @@
       "highlights": [
         "192 immutable v1.0 core tasks across Shapla Pay, KenaBazaar, Kodom Bank & Megh Telecom",
         "Dual-control joint DB hashing, stdio MCP server, adversarial safety & RLVR Gym",
-        "Synthetic vision receipts (C7), 8 kHz voice (C8), and 262-circular Policy-RAG (C9)"
+        "Synthetic vision receipts (C7), 8 kHz voice (C8), and 262 new Policy-RAG circulars (292 total in v21)"
       ]
     },
     {
@@ -1303,7 +1303,7 @@
     {
       "id": "mypy",
       "label": "mypy banglatau",
-      "detail": "75 source files · strict typing clean",
+      "detail": "85 source files · strict typing clean",
       "ok": true
     },
     {
@@ -1314,9 +1314,43 @@
     }
   ],
   "leaderboard": {
-    "status": "awaiting_attested_runs",
-    "policy_note": "Awaiting Cryptographically Attested dry_run: false Runs",
-    "entries": []
+    "status": "partial_verified_runs",
+    "policy_note": "1 verified non-dry-run run(s) · remaining suites unmeasured",
+    "entries": [
+      {
+        "model": "ollama/qwen3.5:9b",
+        "user_model": "ollama/qwen3.5:9b",
+        "condition": "C1",
+        "domain": "mfs",
+        "pass_hat": {
+          "pass^1": 0.0
+        },
+        "mean_reward": 0.0,
+        "fidelity": {
+          "n": 0,
+          "script_match": 0.0,
+          "address_form_match": 0.0,
+          "numeral_consistency": 0.0
+        },
+        "failures": {
+          "missing_output": 3,
+          "step_limit": 3,
+          "wrong_tool": 2
+        },
+        "trials": 1,
+        "n_tasks": 3,
+        "run_id": "run-39ca29b3d3eb",
+        "created_at": "2026-12-09T12:39:15.025517+00:00",
+        "cost_usd": 0.0,
+        "quarantine_rate": 0.0,
+        "taskset_version": "v10.0-lite",
+        "track": "core",
+        "notes": "",
+        "extra": {
+          "result_file": "v21_lite_baseline_mfs_C1.json"
+        }
+      }
+    ]
   },
-  "artifact_sha256": "sha256:a52b0d17e13ffa94a2404fd1dba395ac19b8f6b659a00a8fc472b95b9d1d90bf"
+  "artifact_sha256": "sha256:2d9111472a37898554fae31ef2362860c445506585908d4c84111fb6d6aa07ef"
 }

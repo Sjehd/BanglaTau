@@ -30,11 +30,11 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Verify observatory-v20.json is fresh and deterministic
+      - name: Verify observatory-v21.json is fresh and deterministic
         run: |
           uv sync --python 3.12 --frozen
           uv run python scripts/export_observatory_data.py
-          git diff --exit-code dashboard/public/data/observatory-v20.json
+          git diff --exit-code dashboard/public/data/observatory-v21.json
 
       - name: Set up Node.js 22
         uses: actions/setup-node@v4

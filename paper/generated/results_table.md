@@ -1,3 +1,5 @@
-# Main Benchmark & BTI-1000 Results
+# Main Benchmark Results
 
-> **WARNING — Honest Empty State:** Zero verified non-dry-run result files were found in `results/*.json`. No model scores are fabricated.
+| Model | Domain | Condition | pass^1 | pass^4 | Script Fidelity | Quarantine | Cost (USD) |
+|---|---|---|---:|---:|---:|---:|---:|
+| `ollama/qwen3.5:9b` | `mfs` | `C1` | 0.000 | --- | 0.000 | 0.000 | $0.0000 |

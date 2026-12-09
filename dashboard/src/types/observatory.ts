@@ -70,7 +70,7 @@ export const FederatedNodeSchema = z.object({
 });
 
 export const ObservatoryPayloadSchema = z.object({
-  schema: z.literal("banglatau-observatory-v20"),
+  schema: z.literal("banglatau-observatory-v21"),
   version: z.string(),
   commit_sha: z.string(),
   zero_fabricated_data: z.literal(true),

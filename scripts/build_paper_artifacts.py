@@ -1,7 +1,7 @@
-"""Generate Markdown/LaTeX tables in `paper/generated/` and full LaTeX monograph `paper/main.tex` (`v10.0`).
+"""Generate Markdown/LaTeX tables in `paper/generated/` and full LaTeX monograph `paper/main.tex` (`v21.0`).
 
 Never fabricates numbers: derives dataset & manifest tables deterministically from
-repository manifests (`v1.0` through `v10.0-1000`), and writes an explicit honest
+repository manifests (`v1.0` through `v21.0-agrifin`), and writes an explicit honest
 empty-state notice when `results/` contains zero verified runs.
 """
 
@@ -38,6 +38,17 @@ ALL_MANIFESTS: tuple[str, ...] = (
     "v10.0-crossborder",
     "v10.0-lite",
     "v10.0-1000",
+    "v11.0-os",
+    "v12.0-b2b",
+    "v13.0-continual",
+    "v14.0-meta",
+    "v15.0-apex",
+    "v16.0-a2a",
+    "v17.0-causal",
+    "v18.0-southasia",
+    "v19.0-field",
+    "v20.0-2000",
+    "v21.0-agrifin",
 )
 
 
@@ -60,7 +71,7 @@ def build_paper_artifacts(
     out_dir.mkdir(parents=True, exist_ok=True)
     entries = collect_results(results_path, validate_provenance=True)
 
-    # 1. Root Domains Inventory Table (all 8 domains + cross_domain)
+    # 1. Root Domains Inventory Table (9 domains + cross_domain)
     inv_md = [
         "# Dataset Statistics (Derived from Repository Task Files)",
         "",
@@ -93,9 +104,9 @@ def build_paper_artifacts(
     (out_dir / "dataset_table.md").write_text("\n".join(inv_md) + "\n", encoding="utf-8")
     (out_dir / "dataset_table.tex").write_text("\n".join(inv_tex), encoding="utf-8")
 
-    # 2. Frozen Manifest Matrix (`v1.0` -> `v10.0-1000`)
+    # 2. Frozen Manifest Matrix (`v1.0` -> `v21.0-agrifin`)
     man_md = [
-        "# Frozen Taskset Manifest Matrix (`v1.0` -> `v10.0-1000`)",
+        "# Frozen Taskset Manifest Matrix (`v1.0` -> `v21.0-agrifin`)",
         "",
         "| Manifest | Tasks | Conditions | Domains |",
         "|---|---:|---|---:|",
@@ -170,18 +181,18 @@ def build_paper_artifacts(
         status = "populated"
 
     # 4. Complete LaTeX Monograph (`paper/main.tex`)
-    monograph_tex = f"""% Auto-generated flagship monograph skeleton (`BanglaTau-1000` v{__version__})
+    monograph_tex = f"""% Auto-generated flagship monograph skeleton (`BanglaTau-AgriFin` v{__version__})
 \\documentclass[11pt]{{article}}
 \\usepackage[margin=1in]{{geometry}}
 \\usepackage{{amsmath,booktabs,hyperref}}
-\\title{{BanglaTau-1000: An Executable Multilingual Agent Benchmark across Tool, Policy-RAG, Web GUI, Terminal, Full-Duplex Voice, and Multi-MCP Swarm Sandboxes}}
+\\title{{BanglaTau-AgriFin: A 2,871-Task Executable Multilingual Agent Benchmark across Tool, Policy-RAG, OS, A2A, Causal, and Seasonal Agricultural Credit Sandboxes}}
 \\author{{Nurunnobe Jisan}}
 \\date{{December 2026 (v{__version__})}}
 \\begin{{document}}
 \\maketitle
 
 \\begin{{abstract}}
-We introduce \\textbf{{BanglaTau-1000}} (v{__version__}), a 1,000+-task executable agent benchmark for Bangla, Banglish, and code-switched customer-service and operational workflows across 8 synthetic domains (\\texttt{{mfs}}, \\texttt{{fcommerce}}, \\texttt{{bank}}, \\texttt{{telecom}}, \\texttt{{logistics}}, \\texttt{{utility}}, \\texttt{{civic\\_gov}}, \\texttt{{health\\_ed}}), cross-domain suites, paired \\texttt{{bn-BD}} vs.\\ \\texttt{{bn-IN}} tasks, and conditions \\texttt{{C0}}--\\texttt{{C13}}. Every task is deterministically verified by an offline state-hash oracle with zero fabricated scores.
+We introduce \\textbf{{BanglaTau-AgriFin}} (v{__version__}), a 2,871-task executable agent benchmark for Bangla, Banglish, and code-switched customer-service and operational workflows across 9 synthetic domains (\\texttt{{mfs}}, \\texttt{{fcommerce}}, \\texttt{{bank}}, \\texttt{{telecom}}, \\texttt{{logistics}}, \\texttt{{utility}}, \\texttt{{civic\\_gov}}, \\texttt{{health\\_ed}}, \\texttt{{agrifin}}), cross-domain suites, paired \\texttt{{bn-BD}} vs.\\ \\texttt{{bn-IN}} tasks, 292 bilingual policy circulars, and conditions \\texttt{{C0}}--\\texttt{{C24}}. Every task is deterministically verified by an offline state-hash oracle with zero fabricated scores.
 \\end{{abstract}}
 
 \\section{{Domains and Frozen Manifest Hierarchy}}
@@ -190,8 +201,11 @@ We introduce \\textbf{{BanglaTau-1000}} (v{__version__}), a 1,000+-task executab
 \\bigskip
 \\input{{generated/manifest_matrix.tex}}
 
-\\section{{Conditions C0--C13 and the BTI-1000 Composite Index}}
-BanglaTau-1000 evaluates language ablations (\\texttt{{C0}}--\\texttt{{C6}}), multimodal vision receipts (\\texttt{{C7}}), 8\\,kHz telephony speech (\\texttt{{C8}}), temporal Policy-RAG over 260+ bilingual circulars (\\texttt{{C9}}), local browser GUI portals with Set-of-Marks (\\texttt{{C10}}), sandboxed CLI/SQLite ops (\\texttt{{C11}}), 40\\,ms frame-clock barge-in voice with spoken-entity capture (\\texttt{{C12}}), and multi-MCP chaos swarms plus 7-stage Forge domain verification (\\texttt{{C13}}). The \\textbf{{BTI-1000}} index reports nine mandatory non-hidden sub-scores alongside overall performance.
+\\section{{Conditions C0--C24 and the BTI-1000 Composite Index}}
+BanglaTau-AgriFin evaluates language ablations (\\texttt{{C0}}--\\texttt{{C6}}), multimodal vision receipts (\\texttt{{C7}}), 8\\,kHz telephony speech (\\texttt{{C8}}), temporal Policy-RAG over 292 bilingual circulars (\\texttt{{C9}}), local browser GUI portals with Set-of-Marks (\\texttt{{C10}}), sandboxed CLI/SQLite and OS reconciliation (\\texttt{{C11}}, \\texttt{{C15}}), 40\\,ms frame-clock barge-in voice with spoken-entity capture (\\texttt{{C12}}), multi-MCP chaos swarms plus 7-stage Forge domain verification (\\texttt{{C13}}--\\texttt{{C14}}), multi-party B2B escrow (\\texttt{{C16}}), 30-day continual drift (\\texttt{{C17}}), meta-agent synthesis (\\texttt{{C18}}), A2A zero-trust interop (\\texttt{{C19}}), causal trajectory invariants (\\texttt{{C20}}), 10-locale South Asian parity (\\texttt{{C21}}), PII-scrubbed field replay (\\texttt{{C22}}), federated autonomous operations (\\texttt{{C23}}), and seasonal agricultural credit with \\texttt{{KrishiLoan}} (\\texttt{{C24}}). The \\textbf{{BTI-1000}} index reports nine mandatory non-hidden sub-scores alongside overall performance.
+
+\\section{{Seasonal Agricultural Credit (C24, KrishiLoan)}}
+The \\texttt{{agrifin}} domain adds 30 bilingual circulars and 800 oracle-verified tasks covering Aman/Boro/Aus/Rabi repayment schedules, 4\\% harvest rebates, flood and cyclone moratoriums, cooperative joint-liability ledgers, and Shapla Pay subsidy vouchers. Identity verification is a mandatory pre-condition before every mutation.
 
 \\section{{Empirical Evaluation Results}}
 \\input{{generated/results_table.tex}}

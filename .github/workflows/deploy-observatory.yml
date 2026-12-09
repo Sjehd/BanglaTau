@@ -36,7 +36,7 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Export observatory-v20.json from live repository
+      - name: Export observatory-v21.json from live repository
         run: |
           uv sync --python 3.12 --frozen
           uv run python scripts/export_observatory_data.py

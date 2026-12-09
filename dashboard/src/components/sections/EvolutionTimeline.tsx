@@ -47,7 +47,7 @@ export function EvolutionTimeline({ data }: { data: ObservatoryPayload }) {
     <section id="evolution" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="mb-8">
         <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#006A4E]">
-          v1.0 → v20.0 Longitudinal Growth
+          v1.0 → v21.0 Longitudinal Growth
         </span>
         <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#0F1E1A] sm:text-4xl">
           Evolution Rail &amp; Cumulative Scale

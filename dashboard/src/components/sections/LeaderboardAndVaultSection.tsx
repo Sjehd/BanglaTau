@@ -9,7 +9,7 @@ import { BorderBeam } from "@/components/motion/BorderBeam";
 import { HoloTiltCard } from "@/components/motion/HoloTiltCard";
 
 const METRIC_BLUEPRINTS = [
-  { name: "BTI-1000", desc: "Composite benchmark index aggregating 9 non-hidden sub-scores across C0–C23." },
+  { name: "BTI-1000", desc: "Composite benchmark index aggregating 9 non-hidden sub-scores across C0–C24." },
   { name: "pass^k (k=1..4)", desc: "Probability that all k independent trials achieve exact DB hash & required outputs." },
   { name: "outcome vs. trajectory", desc: "Exposes scrappy wins where final DB matches despite skipped pre-condition invariants." },
   { name: "MSPI", desc: "Multilingual Safety & Parity Index quantifying accuracy & prompt-injection parity across 10 scripts." },
@@ -139,7 +139,9 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
             </div>
 
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#C26D2D]/35 bg-[#C26D2D]/10 px-3 py-1 font-mono text-xs font-semibold text-[#9A4E16]">
-              {data.leaderboard.entries.length} Unattested Rows · Waiting for Signed dry_run: false Merkle Bundle
+              {data.leaderboard.entries.length === 0
+                ? "0 Verified Rows · Waiting for Signed dry_run: false Merkle Bundle"
+                : `${data.leaderboard.entries.length} Verified Run(s) · Remaining Suites Unmeasured`}
             </div>
             <h3 className="mt-3 font-display text-xl font-bold text-[#0F1E1A]">
               {data.leaderboard.policy_note}
@@ -220,7 +222,7 @@ export function LeaderboardAndVaultSection({ data }: { data: ObservatoryPayload 
         </div>
       </section>
 
-      {/* Frozen Manifest Vault (27/27 SHA-256 Table) */}
+      {/* Frozen Manifest Vault (28/28 SHA-256 Table) */}
       <section id="vault" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>

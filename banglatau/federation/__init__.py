@@ -1,4 +1,4 @@
-"""Federated Benchmark Registry & Attestation Verifier (`banglatau/federation/`, `v20.0`)."""
+"""Federated Benchmark Registry & Attestation Verifier (`banglatau/federation/`, `v20.0+`)."""
 
 from banglatau.federation.registry import (
     FederatedNodeEntry,

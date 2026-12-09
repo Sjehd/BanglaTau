@@ -14,13 +14,13 @@ export function withBasePath(relPath: string): string {
 }
 
 export function loadObservatoryDataServer(): ObservatoryPayload {
-  const filePath = path.join(process.cwd(), "public", "data", "observatory-v20.json");
+  const filePath = path.join(process.cwd(), "public", "data", "observatory-v21.json");
   const raw: unknown = JSON.parse(fs.readFileSync(filePath, "utf-8"));
   return ObservatoryPayloadSchema.parse(raw);
 }
 
 export async function fetchObservatoryDataClient(): Promise<ObservatoryPayload> {
-  const url = withBasePath("/data/observatory-v20.json");
+  const url = withBasePath("/data/observatory-v21.json");
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Failed to fetch observatory data from ${url}: ${res.status}`);

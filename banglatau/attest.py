@@ -91,8 +91,9 @@ def export_attestation_bundle(
 
         models_seen.add(str(obj.get("agent_model") or obj.get("model") or "unknown"))
         sims_seen.add(str(obj.get("user_model") or obj.get("simulator_model") or "unknown"))
-        if obj.get("ollama_digest"):
-            ollama_digests.add(str(obj["ollama_digest"]))
+        digest = obj.get("agent_model_digest") or obj.get("ollama_digest")
+        if digest:
+            ollama_digests.add(str(digest))
         if obj.get("git_commit_sha"):
             commits_seen.add(str(obj["git_commit_sha"]))
         tver = str(obj.get("taskset_version") or "v1.0")

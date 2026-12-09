@@ -52,7 +52,7 @@ export function ProtocolPlayground() {
             Live Protocol Simulators
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#4A5550]">
-            Explore BanglaTau&apos;s v11.0–v20.0 evaluation mechanics interactively. All simulations are
+            Explore BanglaTau&apos;s v11.0–v21.0 evaluation mechanics interactively. All simulations are
             deterministic protocol demonstrations — zero fabricated model scores.
           </p>
         </div>

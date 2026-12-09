@@ -55,7 +55,7 @@ export function TopBarAndPalette({
                 <ShaplaCrest className="h-7 w-7" />
               </span>
               <span className="flex flex-col leading-tight">
-                <span>BanglaTau-2000</span>
+                <span>BanglaTau-AgriFin</span>
                 <span className="font-bn text-[10px] font-medium text-[#006A4E]">বাংলা-তাউ · বাংলাদেশ 🇧🇩</span>
               </span>
             </a>
@@ -148,7 +148,7 @@ export function TopBarAndPalette({
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Jump to condition (C0–C23), manifest (v1.0–v20.0), or SHA-256..."
+                  placeholder="Jump to condition (C0–C24), manifest (v1.0–v21.0), or SHA-256..."
                   className="w-full bg-transparent text-sm text-[#0F1E1A] placeholder-slate-400 outline-none"
                 />
                 <button type="button" onClick={() => setOpen(false)} className="text-slate-400 hover:text-[#D92B3A]">
@@ -159,7 +159,7 @@ export function TopBarAndPalette({
               <div className="max-h-80 space-y-4 overflow-y-auto p-4">
                 <div>
                   <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                    Conditions (C0–C23)
+                    Conditions (C0–C24)
                   </div>
                   <div className="space-y-1">
                     {results.conds.map((c) => (
@@ -184,7 +184,7 @@ export function TopBarAndPalette({
 
                 <div>
                   <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                    Frozen Manifests (27/27)
+                    Frozen Manifests (28/28)
                   </div>
                   <div className="space-y-1">
                     {results.mans.map((m) => (

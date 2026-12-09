@@ -14,7 +14,7 @@
       ]
     },
     {
-      "source": "/data/observatory-v20.json",
+      "source": "/data/observatory-v21.json",
       "headers": [
         {
           "key": "Cache-Control",

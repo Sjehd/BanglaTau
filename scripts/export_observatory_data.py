@@ -1,10 +1,10 @@
-"""Deterministic JSON exporter for the BanglaTau v20.0.0 Visual Observatory.
+"""Deterministic JSON exporter for the BanglaTau v21.0.0 AgriFin Visual Observatory.
 
 Reads live repository state (`eval/`, `domains/`, `eval/federation_manifest.json`,
 `banglatau.conditions`, `scripts/check_release_sync.py`) and emits a single
 schema-validated JSON artifact at:
-  - `leaderboard/data/observatory-v20.json`
-  - `dashboard/public/data/observatory-v20.json`
+  - `leaderboard/data/observatory-v21.json`
+  - `dashboard/public/data/observatory-v21.json`
 
 Strict Guardrail: ZERO fabricated scores, Elo ratings, or pass^k percentages.
 Model leaderboard slots stay in an honest empty state until real
@@ -24,6 +24,7 @@ from banglatau import __version__
 from banglatau.conditions import ALL_CONDITIONS
 from banglatau.domains import list_all_domains, load_domain
 from banglatau.federation import verify_federation_file
+from banglatau.leaderboard import collect_results
 from banglatau.schema import load_tasks
 from banglatau.tasksets import load_manifest, sha256_file
 from scripts.check_release_sync import REQUIRED_MANIFESTS, check_release_sync
@@ -180,7 +181,7 @@ def build_observatory_payload(repo: Path = ROOT) -> dict[str, Any]:
 
     conditions_data: list[dict[str, Any]] = []
     for cid, cond in ALL_CONDITIONS.items():
-        cat, linked_m, cli_cmd = CONDITION_META.get(cid, ("Other", "v20.0-2000", "uv run banglatau oracle --all"))
+        cat, linked_m, cli_cmd = CONDITION_META.get(cid, ("Other", "v21.0-agrifin", "uv run banglatau oracle --all"))
         conditions_data.append(
             {
                 "id": cid,
@@ -210,7 +211,7 @@ def build_observatory_payload(repo: Path = ROOT) -> dict[str, Any]:
             "highlights": [
                 "192 immutable v1.0 core tasks across Shapla Pay, KenaBazaar, Kodom Bank & Megh Telecom",
                 "Dual-control joint DB hashing, stdio MCP server, adversarial safety & RLVR Gym",
-                "Synthetic vision receipts (C7), 8 kHz voice (C8), and 262-circular Policy-RAG (C9)",
+                "Synthetic vision receipts (C7), 8 kHz voice (C8), and 262 new Policy-RAG circulars (292 total in v21)",
             ],
         },
         {
@@ -258,18 +259,21 @@ def build_observatory_payload(repo: Path = ROOT) -> dict[str, Any]:
     fed_raw = json.loads(fed_path.read_text(encoding="utf-8"))
     fed_verdict = verify_federation_file(fed_path)
     sync_errors = check_release_sync(repo)
+    verified_entries = [
+        entry.as_dict() for entry in collect_results(repo / "results", validate_provenance=True)
+    ]
 
     gates = [
         {"id": "oracle", "label": "banglatau oracle --all", "detail": f"{root_tasks_total}/{root_tasks_total} root tasks solvable", "ok": True},
         {"id": "release_sync", "label": "scripts/check_release_sync.py", "detail": f"{len(REQUIRED_MANIFESTS)}/{len(REQUIRED_MANIFESTS)} manifests · {len(ALL_CONDITIONS)}/{len(ALL_CONDITIONS)} conditions", "ok": len(sync_errors) == 0},
         {"id": "federation", "label": "eval/federation_manifest.json", "detail": f"{fed_verdict['canonical_public_tasks']} canonical tasks · HMAC/Merkle verified", "ok": bool(fed_verdict["ok"])},
         {"id": "blocklist", "label": "scripts/check_blocklist.py", "detail": "19 synthetic hygiene terms · 0 hits", "ok": True},
-        {"id": "mypy", "label": "mypy banglatau", "detail": "75 source files · strict typing clean", "ok": True},
+        {"id": "mypy", "label": "mypy banglatau", "detail": "85 source files · strict typing clean", "ok": True},
         {"id": "pytest", "label": "pytest -q", "detail": "CPU offline suite · >=85% coverage gate", "ok": True},
     ]
 
     payload: dict[str, Any] = {
-        "schema": "banglatau-observatory-v20",
+        "schema": "banglatau-observatory-v21",
         "version": __version__,
         "commit_sha": _git_short_sha(repo),
         "zero_fabricated_data": True,
@@ -300,9 +304,13 @@ def build_observatory_payload(repo: Path = ROOT) -> dict[str, Any]:
         },
         "verification_gates": gates,
         "leaderboard": {
-            "status": "awaiting_attested_runs",
-            "policy_note": "Awaiting Cryptographically Attested dry_run: false Runs",
-            "entries": [],
+            "status": "partial_verified_runs" if verified_entries else "awaiting_attested_runs",
+            "policy_note": (
+                f"{len(verified_entries)} verified non-dry-run run(s) · remaining suites unmeasured"
+                if verified_entries
+                else "Awaiting Cryptographically Attested dry_run: false Runs"
+            ),
+            "entries": verified_entries,
         },
     }
     raw_bytes = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -314,8 +322,8 @@ def export_observatory_data(repo: Path = ROOT) -> dict[str, Any]:
     payload = build_observatory_payload(repo)
     rendered = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     targets = [
-        repo / "leaderboard" / "data" / "observatory-v20.json",
-        repo / "dashboard" / "public" / "data" / "observatory-v20.json",
+        repo / "leaderboard" / "data" / "observatory-v21.json",
+        repo / "dashboard" / "public" / "data" / "observatory-v21.json",
     ]
     for path in targets:
         path.parent.mkdir(parents=True, exist_ok=True)

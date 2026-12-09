@@ -82,8 +82,8 @@ export function HeroSection({ data }: { data: ObservatoryPayload }) {
             </motion.div>
 
             <SplitRevealHeading
-              primary="BanglaTau-2000"
-              secondary="Federated Living Standard"
+              primary="BanglaTau-AgriFin"
+              secondary="Agricultural Finance Standard"
               className="mt-4"
             />
 

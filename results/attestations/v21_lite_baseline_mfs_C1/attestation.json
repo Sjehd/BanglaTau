@@ -1,0 +1,29 @@
+{
+  "schema": "banglatau-attestation/v1",
+  "package_version": "21.0.0",
+  "git_commit_shas": [
+    "294f71eb371b9f10f36542a58eeb2eab5f72ac87"
+  ],
+  "agent_models": [
+    "ollama/qwen3.5:9b"
+  ],
+  "simulator_models": [
+    "ollama/qwen3.5:9b"
+  ],
+  "ollama_digests": [
+    "d63f830f28d5"
+  ],
+  "taskset_manifest_hashes": {
+    "v10.0-lite": "sha256:2a5b046f8370c6f837ab9b7b50a6044de392096ea8d9a600da37e37ea6cd8709"
+  },
+  "result_file_hashes": {
+    "results/v21_lite_baseline_mfs_C1.json": "sha256:33360ebc9736d209652e9d28ddddb7e0c34ad74504345acb42b855871e2ef9a7"
+  },
+  "quarantine_summary": {
+    "quarantined_episodes": 0,
+    "total_episodes": 3
+  },
+  "reproduced_in_ci": false,
+  "created_utc": "2026-12-09T12:43:00Z",
+  "bundle_root_sha256": "sha256:2c2570e4921ef657a3e36629825f050c76dd0109dc284a70ee01f96a17debb98"
+}
