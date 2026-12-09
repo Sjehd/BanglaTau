@@ -1,5 +1,8 @@
 # Task authoring guide
 
+> Have a task idea but not a full JSON line yet? Open a
+> [new-task proposal](https://github.com/nurunnobejisan/BanglaTau/issues/new?template=new-task.yml).
+
 A BanglaTau task is one JSON object per line in `domains/<domain>/tasks.jsonl`.
 Every task must be **executable**: the oracle replays its golden actions against
 a fresh copy of the domain database and the resulting state must hash to
