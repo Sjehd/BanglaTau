@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 from banglatau.cli import main as cli_main
 from banglatau.conditions import get_condition
 from banglatau.domains import load_domain
@@ -85,3 +86,29 @@ def test_v19_field_manifest_and_oracle_replay() -> None:
         for t in tasks[:2]:
             r = replay(t, dom)
             assert r.ok, r
+
+@pytest.mark.parametrize(
+    "phone",
+    [
+        "01 7123 45678",
+        "017-1234-5678",
+        "০১৭১২৩৪৫৬৭৮",
+        "+880 1712-345678",
+        "8801712345678",
+    ],
+)
+def test_phone_scrubber_handles_real_world_bangladesh_formats(phone: str) -> None:
+    from banglatau.field import DeterministicPIIScrubber
+
+    scrubber = DeterministicPIIScrubber()
+    scrubbed = scrubber.scrub_text(f"Caller {phone}; repeat {phone}.")
+
+    assert scrubbed.count("01000000900") == 2
+    assert phone not in scrubbed
+
+
+def test_phone_scrubber_preserves_reserved_synthetic_numbers() -> None:
+    from banglatau.field import DeterministicPIIScrubber
+
+    scrubber = DeterministicPIIScrubber()
+    assert scrubber.scrub_text("01000000900 and 01000000999") == "01000000900 and 01000000999"
