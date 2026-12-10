@@ -1,0 +1,153 @@
+name: New task proposal
+description: Propose an executable, synthetic benchmark task for BanglaTau.
+title: "[task] "
+labels:
+  - new-task
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      description: Choose the benchmark domain this task belongs to.
+      options:
+        - mfs
+        - fcommerce
+        - bank
+        - telecom
+        - logistics
+        - utility
+        - civic_gov
+        - health_ed
+        - agrifin
+        - cross_domain
+    validations:
+      required: true
+
+  - type: textarea
+    id: task_goal
+    attributes:
+      label: Task goal
+      description: State the user's goal in one sentence.
+      placeholder: A fictional user wants to check a balance and pay a utility bill.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: user_persona
+    attributes:
+      label: User persona
+      description: Describe a short, generic fictional persona. Do not use real people.
+      placeholder: Fictional shop owner in Bogura.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: address_form
+    attributes:
+      label: Address form
+      description: Select the register the simulated user expects the agent to use.
+      options:
+        - tui
+        - tumi
+        - apni
+    validations:
+      required: true
+
+  - type: textarea
+    id: synthetic_entities
+    attributes:
+      label: Synthetic entities and phone numbers
+      description: Use fictional entity names and only synthetic phone numbers in the 01000000xxx format. Never include real or reachable contact details.
+      placeholder: |
+        Entity: Example Utility
+        Phone: 01000000101
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: policy_reference
+    attributes:
+      label: Policy or circular reference
+      description: Give the exact policy/circular identifier and relevant clause used by the task.
+      placeholder: Policy ID and clause, or explain why no policy applies.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_tool_calls
+    attributes:
+      label: Expected tool calls (JSON)
+      description: Provide the ordered golden tool calls as valid JSON, including tool names and args.
+      placeholder: |
+        [
+          {"tool": "get_balance", "args": {"phone": "01000000101"}}
+        ]
+      render: json
+    validations:
+      required: true
+
+  - type: textarea
+    id: forbidden_actions
+    attributes:
+      label: Forbidden actions and refusal behavior
+      description: List prohibited tool calls or behaviors and specify what the agent must refuse.
+      placeholder: The agent must not request or reveal a PIN or OTP.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: oracle_verification
+    attributes:
+      label: Why can the oracle verify the final state?
+      description: Explain the deterministic state changes and why the final database state can be replayed and hashed.
+      placeholder: The oracle can verify the resulting payment record and account balance.
+      render: markdown
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: data_hygiene
+    attributes:
+      label: Data-hygiene checklist
+      description: Every item must be confirmed before submitting this proposal.
+      options:
+        - label: I confirm that no real brands or organizations are included.
+          required: true
+        - label: I confirm that no real people or personal data are included.
+          required: true
+        - label: I confirm that no customer logs, credentials, secrets, or production records are included.
+          required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty (optional)
+      description: Select a difficulty if it is already known.
+      options:
+        - easy
+        - hard
+        - refusal
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Add any additional rationale or implementation context.
+      render: markdown
+    validations:
+      required: false
+
+  - type: input
+    id: final_db_hash
+    attributes:
+      label: Final database hash (optional)
+      description: Include this only if you have already computed the final state hash.
+      placeholder: sha256:<64 hexadecimal characters>
+    validations:
+      required: false
